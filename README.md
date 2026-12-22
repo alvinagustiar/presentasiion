@@ -7,6 +7,10 @@ metafora **Radar & Penjaga Gedung**, kota mini 3D **Three.js**, beginner-friendl
 
 Live: https://alvinagustiar.github.io/presentasiion/
 
+Visual generate (palet Warm Bright Blue): `assets/hero.webp` (slide 1, kota mini radar),
+`assets/gate.webp` (slide 2, gerbang vs lorong CCTV), `assets/signature.webp` (slide 5, sidik jari).
+Strip palet tampil di slide 1.
+
 ## Pemateri
 1. Alfin Agustiar Pratama
 2. Ahlul Nazar Rajab Pulloh
