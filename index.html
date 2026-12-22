@@ -4,116 +4,136 @@
 <title>IDS, Intrusion Detection System | Keamanan Data dan Informasi</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#0B1020}
-html,body{height:100%;background:#0B1020;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;overflow:hidden}
+html,body{height:100%;background:#071426;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;overflow:hidden}
 .slide{position:absolute;inset:0;display:none}
 .slide.active{display:block}
-.visual{position:absolute;inset:0;background:#071A33}
-@keyframes panelIn{from{opacity:0;transform:translate(90px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
-.slide.active .panel{animation:panelIn .9s cubic-bezier(.22,1,.36,1) both}
-.panel{position:absolute;left:48px;top:50%;transform:translateY(-50%);width:min(540px,40vw);display:flex;flex-direction:column;justify-content:center;padding:42px 44px;gap:20px;background:rgba(4,11,24,.86);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.38);border-left:10px solid var(--acc,#2E7CF6);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:5}
-.kicker{font-size:14px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;opacity:.88;display:flex;align-items:center;gap:14px}.kicker::after{content:'';height:2px;flex:0 0 44px;background:rgba(255,255,255,.75)}
-h1,h2{font-size:clamp(38px,4.4vw,64px);line-height:1.04;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-.lead{font-size:clamp(19px,1.6vw,24px);line-height:1.45;font-weight:500;color:rgba(255,255,255,.96);max-width:34ch}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
-.chip{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55);font-weight:700;font-size:15.5px;padding:8px 15px;border-radius:999px}
-.chip.dark{background:rgba(0,0,0,.30);color:#fff}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
-button.act{flex:1 1 170px;min-height:60px;font:inherit;font-weight:800;font-size:18px;padding:15px 22px;border:2.5px solid #fff;border-radius:14px;background:rgba(0,0,0,.30);color:#fff;cursor:pointer;transition:background .15s,color .15s,transform .15s}button.act:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}button.act:focus-visible,nav button:focus-visible{outline:4px solid #FFD23F;outline-offset:3px}
+.visual{position:absolute;inset:0;background:#071426}
+.visual img.fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+body.no-webgl .visual img.fallback{display:block}
+body.no-webgl .stage3d{display:none}
+@keyframes panelIn{from{opacity:0;transform:translate(60px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+.slide.active .panel{animation:panelIn .8s cubic-bezier(.22,1,.36,1) both}
+.panel{position:absolute;left:44px;top:50%;transform:translateY(-50%);width:min(520px,39vw);display:flex;flex-direction:column;justify-content:center;padding:40px 42px;gap:19px;background:rgba(4,12,26,.9);border:1.5px solid rgba(255,255,255,.42);border-left:10px solid #2FD4C4;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:5}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.92;display:flex;align-items:center;gap:14px}.kicker::after{content:'';height:2px;flex:0 0 44px;background:rgba(255,255,255,.75)}
+h1,h2{font-size:clamp(36px,4.2vw,60px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.lead{font-size:clamp(19px,1.55vw,23px);line-height:1.45;font-weight:500;color:rgba(255,255,255,.97);max-width:34ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.55);font-weight:700;font-size:15.5px;padding:8px 15px;border-radius:999px}
+.chip.dark{background:rgba(0,0,0,.32)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+button.act{flex:1 1 170px;min-height:60px;font:inherit;font-weight:800;font-size:18px;padding:15px 22px;border:2.5px solid #fff;border-radius:14px;background:rgba(0,0,0,.32);color:#fff;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+button.act:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+button.act:focus-visible,nav button:focus-visible,input[type=range]:focus-visible,#overview button:focus-visible{outline:4px solid #FFD23F;outline-offset:3px}
 button.act.on{background:#fff;color:#0B1020}
-input[type=range]{width:100%;height:22px;accent-color:#FFD23F;cursor:pointer;margin:6px 0}
-.verdict{font-size:19px;font-weight:700;background:rgba(0,0,0,.30);color:#fff;border-left:5px solid #FFD23F;padding:14px 18px;border-radius:0 12px 12px 0;line-height:1.4}
-table{border-collapse:collapse;font-size:18px;font-weight:700;width:100%}
-td,th{border:1.5px solid rgba(255,255,255,.65);padding:11px 12px;text-align:left}
-th{background:rgba(0,0,0,.30)}
+input[type=range]{width:100%;height:26px;accent-color:#FFD23F;cursor:pointer}
+.verdict{font-size:19px;font-weight:700;background:rgba(0,0,0,.32);border-left:5px solid #FFD23F;padding:14px 18px;border-radius:0 12px 12px 0;line-height:1.4}
+table{border-collapse:collapse;font-size:17.5px;font-weight:700;width:100%}
+td,th{border:1.5px solid rgba(255,255,255,.65);padding:10px 12px;text-align:left}
+th{background:rgba(0,0,0,.32)}
 td.hl{background:#FFD23F;color:#0B1020}
-.stage3d{position:absolute;inset:0;overflow:hidden;background:#071A33}
+.stage3d{position:absolute;inset:0;overflow:hidden;background:#071426}
 .stage3d canvas{width:100%;height:100%;display:block}
-.stage3d .lab{display:none;position:absolute;top:56px;right:28px;left:auto;background:rgba(11,16,32,.88);color:#fff;font-weight:700;font-size:14.5px;letter-spacing:.04em;padding:7px 13px;border-radius:999px;z-index:2}
-.term{position:absolute;right:28px;width:min(640px,54vw);bottom:92px;z-index:6;background:#02060F;border:1.5px solid rgba(47,212,196,.8);border-radius:14px;padding:16px 20px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;line-height:1.55;color:#E6F4FF;min-height:150px}
-.term .t{color:#7FD8FF}.term .w{color:#FFB02E;font-weight:700}.term .c{color:#FF7A5C;font-weight:700}.term .ok{color:#3DDC84;font-weight:700}
-header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:16px 28px;pointer-events:none;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.term{position:absolute;right:28px;width:min(620px,52vw);bottom:92px;z-index:6;background:#02060F;border:1.5px solid rgba(47,212,196,.85);border-radius:14px;padding:15px 20px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16.5px;line-height:1.55;color:#E6F4FF;min-height:148px}
+.term .t{color:#7FD8FF}.term .w{color:#FFB02E;font-weight:700}.term .c{color:#FF7A5C;font-weight:700}.term .ok{color:#3DDC84;font-weight:700}.term .sim{color:#FFD23F;font-weight:700;letter-spacing:.08em}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:16px 28px;pointer-events:none;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;pointer-events:none}
-nav button{pointer-events:auto;min-height:54px;font:inherit;font-weight:800;font-size:16.5px;padding:13px 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);background:rgba(11,16,32,.88);color:#fff;cursor:pointer}
-#count{font-weight:700;font-size:15.5px;background:rgba(11,16,32,.88);padding:9px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8)}
-#bar{position:fixed;top:0;left:0;height:5px;background:#FFD23F;z-index:30;transition:width .3s}
+nav button{pointer-events:auto;min-height:54px;font:inherit;font-weight:800;font-size:16.5px;padding:13px 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);background:rgba(7,18,36,.92);color:#fff;cursor:pointer}
+#count{font-weight:700;font-size:15.5px;background:rgba(7,18,36,.92);padding:9px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85)}
+#bar{position:fixed;top:0;left:0;height:5px;background:#2FD4C4;z-index:30;transition:width .3s}
 #notes{position:fixed;left:28px;right:28px;bottom:92px;z-index:25;display:none;background:#02060F;border:3px solid #FFD23F;color:#fff;border-radius:16px;padding:20px 24px;font-size:19px;line-height:1.5}
-#overview{position:fixed;inset:0;z-index:40;display:none;background:#0B1020;padding:40px;overflow:auto}
+#overview{position:fixed;inset:0;z-index:40;display:none;background:#071426;padding:40px;overflow:auto}
 #overview h3{font-size:34px;margin-bottom:24px}
 #overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-#overview figure{cursor:pointer;border:4px solid #fff;border-radius:16px;overflow:hidden;background:#fff;color:#0B1020}
+#overview button{cursor:pointer;border:4px solid #fff;border-radius:16px;overflow:hidden;background:#fff;color:#0B1020;padding:0;text-align:left;font:inherit}
 #overview img{width:100%;height:140px;object-fit:cover;display:block}
 #overview figcaption{padding:12px 14px;font-weight:800;font-size:16px}
 body.hideui header,body.hideui nav{display:none}
-@media(max-height:700px){.panel{padding:26px 32px;gap:12px}h1,h2{font-size:38px}.lead{font-size:17px}button.act{min-height:48px}}
-@media(max-width:820px){.panel{left:16px;right:16px;width:auto;top:auto;bottom:84px;transform:none;padding:24px;gap:12px}h1,h2{font-size:34px}.lead{font-size:17px}.term{left:16px;right:16px;width:auto;bottom:auto;top:52px;font-size:13px;min-height:0}}
+@media(max-height:700px){.panel{padding:24px 30px;gap:11px}h1,h2{font-size:36px}.lead{font-size:17px}button.act{min-height:48px}}
+@media(max-width:820px){.panel{left:16px;right:16px;width:auto;top:auto;bottom:84px;transform:none;padding:22px;gap:11px;animation:none}h1,h2{font-size:32px}.lead{font-size:17px}.term{left:16px;right:16px;width:auto;bottom:auto;top:52px;font-size:13px;min-height:0}}
+@media(prefers-reduced-motion:reduce){.slide.active .panel{animation:none}#bar{transition:none}}
 </style></head><body>
 <div id="bar"></div>
 <header><div>Keamanan Data dan Informasi</div><div>IDS</div></header>
 <main id="deck"></main>
-<div id="notes"></div>
-<div id="overview"><h3>Daftar slide</h3><div class="grid" id="ovgrid"></div></div>
-<nav><button id="prev">Sebelumnya</button><div id="count"></div><button id="next">Berikutnya</button></nav>
+<div id="notes" role="note" aria-label="Catatan pemateri"></div>
+<div id="overview" role="dialog" aria-label="Daftar slide"><h3>Daftar slide</h3><div class="grid" id="ovgrid"></div></div>
+<nav><button id="prev" aria-label="Slide sebelumnya">Sebelumnya</button><div id="count" aria-live="polite"></div><button id="next" aria-label="Slide berikutnya">Berikutnya</button></nav>
 <script>
 const S=[
-{c:"#0B4FD6",img:"assets/v2-01-radar.webp",k:"Intrusion Detection System",t:"Mata yang tidak tidur",lead:"IDS mengawasi lalu lintas jaringan dan membunyikan alarm saat ada yang mencurigakan.",chips:["Sensor","Alarm","Bukti log"],note:"Hari ini saya memaparkan IDS: sensor yang mengawasi lalu lintas jaringan dan membunyikan alarm saat ada yang mencurigakan. Firewall itu penjaga gerbang; IDS itu radar dan CCTV di dalamnya."},
-{c:"#C81E1E",img:"assets/v2-02-gate-cctv.webp",k:"Kenapa IDS dibutuhkan",t:"Gerbang terkunci, lorong gelap",lead:"Firewall menjaga pintu. Tanpa IDS, penyusup yang sudah lolos bergerak tanpa terlihat.",chips:["Firewall: memblokir","IDS: melihat + alarm"],btns:[["Tanpa IDS","tanpa"],["Dengan IDS","dengan"]],verdict:"Pilih mode di atas: lihat bedanya.",note:"Firewall menyaring siapa yang boleh masuk di gerbang. Tapi kalau penyusup sudah lolos, atau ancaman datang dari dalam, tanpa IDS geraknya tak terlihat. Dengan sensor IDS, tiap paket terbaca dan pola serangan jadi alarm plus bukti log."},
-{c:"#B45309",img:"assets/v2-03-capture.webp",k:"Cara kerja IDS",t:"Tangkap. Analisis. Alarm.",lead:"Tiga tahap, berurutan, untuk setiap paket yang melintas.",chips:["1 Capture","2 Analyze","3 Alert"],note:"Capture: menyalin dan membaca paket. Analyze: membandingkan dengan signature dan baseline normal. Alert: mencatat bukti dan memberi peringatan ke admin. IDS bersifat passive: mendeteksi dan mencatat, bukan langsung memutus koneksi."},
-{c:"#0F766E",img:"assets/v2-04-ring.webp",k:"Alur trafik",t:"Semua paket lewat sensor",lead:"Paket normal biru berjalan. Satu paket oranye ikut terbaca sensor, di situlah alarm lahir.",chips:["Paket normal","Paket mencurigakan","Server"],note:"Paket berjalan dari gerbang firewall, melewati ring sensor IDS, menuju server. Sensor membaca salinan trafik tanpa menghentikan alurnya."},
-{c:"#5B21B6",img:"assets/v2-05-fingerprint.webp",k:"Metode 1: Signature-based",t:"Cocokkan sidik jari serangan",lead:"Pola serangan yang sudah dikenal dicocokkan. Cocok, alarm berbunyi.",chips:["Cepat","Presisi","Buta serangan baru"],note:"Setiap serangan yang sudah dikenal punya pola khas di database aturan. Paket dibandingkan satu-satu; cocok berarti alarm. Cepat dan presisi untuk ancaman yang dikenal, seperti mencocokkan sidik jari dengan database. Kelemahannya: buta terhadap serangan baru yang belum tercatat."},
-{c:"#B45309",img:"assets/v2-06-anomaly.webp",k:"Metode 2: Anomaly-based",t:"Yang menyimpang dari kebiasaan",lead:"IDS mempelajari trafik normal. Lonjakan melewati ambang memicu alarm, walau polanya belum dikenal.",slider:["Ambang rendah","Ambang tinggi"],verdict:"Geser ambangnya.",note:"Anomaly-based mempelajari baseline trafik normal. Lonjakan melewati threshold memicu alarm walau polanya belum dikenal. Ambang terlalu tinggi: serangan lolos. Ambang terlalu rendah: trafik ramai yang wajar ikut ditandai."},
-{c:"#0B4FD6",img:"assets/v2-07-two-methods.webp",k:"Dua metode",t:"Saling menutup celah",lead:"Signature presisi untuk yang dikenal. Anomaly menangkap yang menyimpang. Dipakai bersama.",chips:["Signature: dikenal","Anomaly: menyimpang"],note:"Signature sangat cepat dan presisi, tapi buta zero-day dan perlu update database. Anomaly bisa menangkap zero-day dari penyimpangan perilaku, tapi perlu baseline dan tuning, rawan false positive. Keduanya saling melengkapi."},
-{c:"#065F46",img:"assets/v2-08-nids-hids.webp",k:"Penempatan sensor",t:"Di jalur, atau di mesin?",lead:"NIDS melihat trafik antar-perangkat. HIDS melihat isi satu server dari dalam.",chips:["NIDS: di jaringan","HIDS: di host"],note:"NIDS: sensor di jalur utama jaringan, melihat trafik antar-perangkat sekaligus. HIDS: agen di dalam server, melihat file, proses, dan log di mesin itu, termasuk yang tak terlihat dari jaringan."},
-{c:"#C81E1E",img:"assets/v2-09-portscan.webp",k:"Demo",t:"Lihat alarmnya bekerja",lead:"Satu alamat mencoba semua pintu. Sensor melihat polanya, alarm berbunyi.",btns:[["Port scan","scan"],["Signature hit","hit"]],term:true,note:"Port scan: satu alamat menyentuh banyak port dalam hitungan detik, jauh di atas baseline, alarm anomali. Signature hit: payload cocok pola reverse-shell, intrusi kritis, admin dipanggil."},
-{c:"#B45309",img:"assets/v2-10-false-alarm.webp",k:"False positive dan tuning",t:"Terlalu peka pun bermasalah",lead:"Alarm berbunyi karena kucing lewat: analis lelah, alarm sungguhan terabaikan.",slider:["Terlalu longgar","Terlalu peka"],verdict:"Geser sensitivitasnya.",table:true,note:"True positive: serangan tertangkap. False positive: alarm palsu pada trafik normal. False negative: serangan lolos diam-diam, paling berbahaya. True negative: normal dan diam. Tuning menjaga titik seimbang agar analis tidak kelelahan oleh alarm palsu."},
-{c:"#0B4FD6",img:"assets/v2-11-response.webp",k:"Dari alarm jadi respons",t:"IDS memberi tahu, IPS menghentikan",lead:"IDS mencatat dan mengorelasikan bukti ke SIEM. IPS bisa memblokir otomatis.",chips:["IDS: alarm","SIEM: korelasi","IPS: blokir"],note:"Sensor IDS mendeteksi dan mencatat bukti, SIEM mengumpulkan dan mengorelasikan log dari banyak sumber, analis melakukan triage, IPS bisa memblokir otomatis. IDS alert only; IPS auto-block, cepat tapi salah blokir bisa mengganggu layanan sah."},
-{c:"#065F46",img:"assets/v2-12-closing.webp",k:"Kesimpulan",t:"Tiga hal dibawa pulang",lead:"IDS mata di dalam jaringan. Dua metode satu tim. Tuning kunci keseimbangan.",chips:["Mata di jaringan","Signature + anomaly","Tuning"],note:"Tiga takeaway: IDS adalah mata di dalam jaringan, firewall menjaga gerbang. Dua metode satu tim: signature presisi untuk yang dikenal, anomaly menangkap yang menyimpang. Tuning adalah kunci keseimbangan. Langkah lanjut: praktik Snort atau Suricata di lab. Terima kasih, sesi tanya jawab dibuka."}
+{img:"assets/fallback-01.webp",k:"Intrusion Detection System",t:"CCTV jaringan yang selalu siaga",lead:"IDS mengawasi lalu lintas jaringan dan membunyikan alarm saat ada yang mencurigakan.",chips:["Sensor","Alarm","Bukti log"],note:"Hari ini saya memaparkan IDS: sensor yang mengawasi lalu lintas jaringan dan membunyikan alarm saat ada yang mencurigakan. Firewall itu penjaga gerbang; IDS itu CCTV dan alarm di dalamnya."},
+{img:"assets/fallback-02.webp",k:"Kenapa IDS dibutuhkan",t:"Gerbang terkunci, lorong gelap",lead:"Firewall menjaga pintu. Tanpa IDS, penyusup yang sudah lolos bergerak tanpa terlihat.",chips:["Firewall: memblokir","IDS: melihat + alarm"],btns:[["Tanpa IDS","tanpa"],["Dengan IDS","dengan"]],verdict:"Pilih mode di atas: lihat bedanya di lorong.",note:"Firewall menyaring siapa yang boleh masuk di gerbang. Tapi kalau penyusup sudah lolos, atau ancaman datang dari dalam, tanpa IDS geraknya tak terlihat. Dengan sensor IDS, tiap paket terbaca dan pola serangan jadi alarm plus bukti log."},
+{img:"assets/fallback-03.webp",k:"Cara kerja IDS",t:"Tangkap. Analisis. Alarm.",lead:"Tiga tahap, berurutan, untuk setiap paket yang melintas.",chips:["1 Capture","2 Analyze","3 Alert"],note:"Capture: menyalin dan membaca paket. Analyze: membandingkan dengan signature dan baseline normal. Alert: mencatat bukti dan memberi peringatan ke admin. IDS bersifat passive: mendeteksi dan mencatat, bukan langsung memutus koneksi."},
+{img:"assets/fallback-04.webp",k:"Alur trafik",t:"Semua paket lewat sensor",lead:"Salinan semua paket dibaca sensor lewat SPAN/TAP, trafik asli jalan terus. Paket oranye ikut terbaca, di situlah alarm lahir.",chips:["Paket normal","Paket mencurigakan","Server"],note:"Paket berjalan dari gerbang firewall, melewati portal sensor IDS, menuju server. Sensor membaca salinan trafik, misalnya dari port SPAN atau TAP, tanpa menghentikan alurnya."},
+{img:"assets/fallback-05.webp",k:"Metode 1: Signature-based",t:"Cocokkan sidik jari serangan",lead:"Pola serangan yang sudah dikenal dicocokkan. Cocok, alarm berbunyi.",chips:["Cepat","Presisi","Buta serangan baru"],note:"Setiap serangan yang sudah dikenal punya pola khas di database aturan. Paket dibandingkan satu-satu; cocok berarti alarm. Cepat dan presisi untuk ancaman yang dikenal, seperti mencocokkan sidik jari dengan database. Kelemahannya: buta terhadap serangan baru yang belum tercatat."},
+{img:"assets/fallback-06.webp",k:"Metode 2: Anomaly-based",t:"Yang menyimpang dari kebiasaan",lead:"IDS mempelajari trafik normal. Lonjakan melewati ambang memicu alarm, walau polanya belum dikenal.",slider:["Ambang rendah","Ambang tinggi","Geser ambang deteksi anomali"],verdict:"Geser ambangnya, garis merah di monitor ikut bergerak.",note:"Anomaly-based mempelajari baseline trafik normal. Lonjakan melewati threshold memicu alarm walau polanya belum dikenal. Ambang terlalu tinggi: serangan lolos. Ambang terlalu rendah: trafik ramai yang wajar ikut ditandai."},
+{img:"assets/fallback-07.webp",k:"Dua metode",t:"Saling menutup celah",lead:"Signature presisi untuk yang dikenal. Anomaly menangkap yang menyimpang. Dipakai bersama.",chips:["Signature: dikenal","Anomaly: menyimpang"],note:"Signature sangat cepat dan presisi, tapi buta zero-day dan perlu update database. Anomaly bisa menangkap zero-day dari penyimpangan perilaku, tapi perlu baseline dan tuning, rawan false positive. Keduanya saling melengkapi."},
+{img:"assets/fallback-08.webp",k:"Penempatan sensor",t:"Di jalur, atau di mesin?",lead:"NIDS melihat trafik antar-perangkat. HIDS melihat isi satu server dari dalam.",chips:["NIDS: di jaringan","HIDS: di host"],note:"NIDS: sensor di jalur utama jaringan, melihat trafik antar-perangkat sekaligus. HIDS: agen di dalam server, melihat file, proses, dan log di mesin itu, termasuk yang tak terlihat dari jaringan."},
+{img:"assets/fallback-09.webp",k:"Demo",t:"Lihat alarmnya bekerja",lead:"Satu alamat mencoba semua pintu. Sensor melihat polanya, alarm berbunyi.",btns:[["Port scan","scan"],["Signature hit","hit"]],term:true,note:"Port scan: satu alamat menyentuh banyak port dalam hitungan detik, jauh di atas baseline, alarm anomali. Signature hit: payload cocok pola reverse-shell, intrusi kritis, admin dipanggil. Log di layar adalah simulasi untuk demo kelas."},
+{img:"assets/fallback-10.webp",k:"False positive dan tuning",t:"Terlalu peka pun bermasalah",lead:"Alarm berbunyi karena kucing lewat: analis lelah, alarm sungguhan terabaikan.",slider:["Terlalu longgar","Terlalu peka","Geser sensitivitas alarm"],verdict:"Geser sensitivitasnya, kenop dan bel ikut berubah.",table:true,note:"True positive: serangan tertangkap. False positive: alarm palsu pada trafik normal. False negative: serangan lolos diam-diam, paling berbahaya. True negative: normal dan diam. Tuning menjaga titik seimbang agar analis tidak kelelahan oleh alarm palsu."},
+{img:"assets/fallback-11.webp",k:"Dari alarm jadi respons",t:"IDS memberi tahu, IPS menghentikan",lead:"IDS mencatat dan mengirim bukti ke SIEM, SIEM yang mengorelasikannya. IPS bisa memblokir otomatis.",chips:["IDS: alarm","SIEM: korelasi","IPS: blokir"],note:"Sensor IDS mendeteksi dan mencatat bukti, SIEM mengumpulkan dan mengorelasikan log dari banyak sumber, analis melakukan triage, IPS bisa memblokir otomatis. IDS alert only; IPS auto-block, cepat tapi salah blokir bisa mengganggu layanan sah."},
+{img:"assets/fallback-12.webp",k:"Kesimpulan",t:"Tiga hal dibawa pulang",lead:"IDS CCTV di dalam jaringan. Dua metode satu tim. Tuning kunci keseimbangan.",chips:["CCTV di jaringan","Signature + anomaly","Tuning"],note:"Tiga takeaway: IDS adalah CCTV di dalam jaringan, firewall menjaga gerbang. Dua metode satu tim: signature presisi untuk yang dikenal, anomaly menangkap yang menyimpang. Tuning adalah kunci keseimbangan. Langkah lanjut: praktik Snort atau Suricata di lab. Terima kasih, sesi tanya jawab dibuka."}
 ];
+window.__idsAct={mode:null,threshold:50,sensitivity:50,demo:null,demoStart:0};
 const deck=document.getElementById('deck'),notes=document.getElementById('notes'),count=document.getElementById('count'),bar=document.getElementById('bar');
 S.forEach((s,i)=>{
- const el=document.createElement('section');el.className='slide'+(i?'':' active');
+ const el=document.createElement('section');el.className='slide'+(i?'':' active');el.setAttribute('aria-label','Slide '+(i+1)+': '+s.t);
  let extra='';
  if(s.chips)extra+='<div class="chips">'+s.chips.map(c=>'<span class="chip">'+c+'</span>').join('')+'</div>';
- if(s.btns)extra+='<div class="btns">'+s.btns.map(b=>'<button class="act" data-mode="'+b[1]+'">'+b[0]+'</button>').join('')+'</div>';
- if(s.slider)extra+='<input type="range" min="0" max="100" value="50"><div class="chips"><span class="chip dark">'+s.slider[0]+'</span><span class="chip dark">'+s.slider[1]+'</span></div>';
- if(s.table)extra+='<table><tr><th></th><th>Alarm</th><th>Diam</th></tr><tr><th>Serangan</th><td>True positive</td><td data-cell="fn">False negative</td></tr><tr><th>Normal</th><td data-cell="fp">False positive</td><td>True negative</td></tr></table>';
- if(s.verdict)extra+='<div class="verdict">'+s.verdict+'</div>';
- el.innerHTML='<div class="panel" style="--acc:'+s.c+'"><div class="kicker">'+s.k+'</div>'+(i?'<h2>':'<h1>')+s.t+(i?'</h2>':'</h1>')+'<p class="lead">'+s.lead+'</p>'+extra+'</div>'
-  +'<div class="visual'+(s.term?' has-term':'')+'"><div class="stage3d"><span class="lab">3D: '+s.t+'</span></div>'+(s.term?'<div class="term" id="term"></div>':'')+'</div>';
+ if(s.btns)extra+='<div class="btns">'+s.btns.map(b=>'<button class="act" data-mode="'+b[1]+'" aria-pressed="false" aria-label="'+b[0]+'">'+b[0]+'</button>').join('')+'</div>';
+ if(s.slider)extra+='<input type="range" min="0" max="100" value="50" aria-label="'+s.slider[2]+'"><div class="chips"><span class="chip dark">'+s.slider[0]+'</span><span class="chip dark">'+s.slider[1]+'</span></div>';
+ if(s.table)extra+='<table aria-label="Matriks hasil deteksi"><tr><th></th><th>Alarm</th><th>Diam</th></tr><tr><th>Serangan</th><td>True positive</td><td data-cell="fn">False negative</td></tr><tr><th>Normal</th><td data-cell="fp">False positive</td><td>True negative</td></tr></table>';
+ if(s.verdict)extra+='<div class="verdict" aria-live="polite">'+s.verdict+'</div>';
+ el.innerHTML='<div class="panel"><div class="kicker">'+s.k+'</div>'+(i?'<h2>':'<h1>')+s.t+(i?'</h2>':'</h1>')+'<p class="lead">'+s.lead+'</p>'+extra+'</div>'
+  +'<div class="visual"><img class="fallback" src="'+s.img+'" alt="Ilustrasi cadangan: '+s.t+'"><div class="stage3d"></div>'+(s.term?'<div class="term" id="term" aria-label="Terminal log simulasi demo IDS"></div>':'')+'</div>';
  deck.appendChild(el);
 });
 const slides=[...deck.children];let cur=0;
 function show(i){cur=Math.max(0,Math.min(S.length-1,i));slides.forEach((el,j)=>el.classList.toggle('active',j===cur));
  count.textContent=(cur+1)+' / '+S.length;bar.style.width=((cur+1)/S.length*100)+'%';
- notes.innerHTML='<b>Catatan pemateri:</b> '+S[cur].note;location.hash=cur+1;}
+ notes.innerHTML='<b>Catatan pemateri:</b> '+S[cur].note;
+ if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
+ if(window.__idsGoto)window.__idsGoto(cur);}
 document.getElementById('next').onclick=()=>show(cur+1);
 document.getElementById('prev').onclick=()=>show(cur-1);
 addEventListener('keydown',e=>{
- if(e.key==='ArrowRight'||e.key===' ')show(cur+1);
- else if(e.key==='ArrowLeft')show(cur-1);
+ const tag=(e.target&&e.target.tagName)||'';
+ if(tag==='INPUT'){if(e.key==='Escape')e.target.blur();return;}
+ if(e.key===' '&&(tag==='BUTTON'||tag==='A'))return;
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+ else if(e.key==='Escape'){document.getElementById('overview').style.display='none';notes.style.display='none';}
  else if(e.key==='n'||e.key==='N')notes.style.display=notes.style.display==='block'?'none':'block';
  else if(e.key==='h'||e.key==='H')document.body.classList.toggle('hideui');
  else if(e.key==='f'||e.key==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
  else if(e.key==='o'||e.key==='O'){const o=document.getElementById('overview');o.style.display=o.style.display==='block'?'none':'block';}
 });
-let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
-addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(d<-60)show(cur+1);if(d>60)show(cur-1);tx=null;});
+let tx=null,ty=null;
+addEventListener('touchstart',e=>{if(e.target.closest('input,button,.panel')){tx=null;return;}tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+ if(Math.abs(d)>60&&Math.abs(d)>Math.abs(dy)*1.4)show(cur+(d<0?1:-1));tx=null;},{passive:true});
 const ov=document.getElementById('ovgrid');
-S.forEach((s,i)=>{const f=document.createElement('figure');f.innerHTML='<div style="height:140px;background:'+s.c+'"></div><figcaption>'+(i+1)+'. '+s.t+'</figcaption>';
+S.forEach((s,i)=>{const f=document.createElement('button');f.setAttribute('aria-label','Buka slide '+(i+1)+': '+s.t);
+ f.innerHTML='<figure><img src="'+s.img+'" alt=""><figcaption>'+(i+1)+'. '+s.t+'</figcaption></figure>';
  f.onclick=()=>{document.getElementById('overview').style.display='none';show(i);};ov.appendChild(f);});
-function log(lines){const t=document.getElementById('term');if(!t)return;t.innerHTML='';
- lines.forEach((l,i)=>setTimeout(()=>{const d=document.createElement('div');d.innerHTML=l;t.appendChild(d);},i*420));}
-log(['<span class="t">ids-sensor-01</span> /var/log/suricata/fast.log','<span class="ok">[OK]</span> sensor aktif, menunggu trafik...']);
+let logTimers=[];
+function log(lines){const t=document.getElementById('term');if(!t)return;logTimers.forEach(clearTimeout);logTimers=[];
+ t.innerHTML='<div><span class="sim">SIMULASI DEMO</span> <span class="t">ids-sensor-01</span> /var/log/suricata/fast.log</div>';
+ lines.forEach((l,i)=>logTimers.push(setTimeout(()=>{const d=document.createElement('div');d.innerHTML=l;t.appendChild(d);},(i+1)*450)));}
+log(['<span class="ok">[OK]</span> sensor aktif, menunggu trafik...']);
 document.querySelectorAll('button.act').forEach(b=>b.onclick=()=>{
- b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ b.parentElement.querySelectorAll('button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+ b.classList.add('on');b.setAttribute('aria-pressed','true');
  const v=b.closest('.panel').querySelector('.verdict'),m=b.dataset.mode;
- if(v&&m==='tanpa')v.textContent='Tanpa IDS: penyusup di lorong gelap, tidak ada alarm, tidak ada bukti.';
- if(v&&m==='dengan')v.textContent='Dengan IDS: kamera menyorot penyusup, alarm berbunyi, log tercatat.';
+ if(m==='tanpa'||m==='dengan')window.__idsAct.mode=m;
+ if(m==='scan'||m==='hit'){window.__idsAct.demo=m;window.__idsAct.demoStart=performance.now();}
+ if(v&&m==='tanpa')v.textContent='Tanpa IDS: lampu lorong redup, CCTV mati, penyusup lewat tanpa alarm dan tanpa bukti.';
+ if(v&&m==='dengan')v.textContent='Dengan IDS: lampu menyala, CCTV menyorot penyusup, alarm berbunyi, log tercatat.';
  if(m==='scan')log(['<span class="t">00:00:01</span> <span class="w">[WARN]</span> 40 port disentuh 1 alamat dalam 3 detik','<span class="t">00:00:02</span> <span class="w">[WARN]</span> pola menyimpang dari baseline','<span class="t">00:00:03</span> <span class="c">[CRIT]</span> ALARM: port scan terdeteksi']);
- if(m==='hit')log(['<span class="t">00:00:01</span> payload dibandingkan ke database signature','<span class="t">00:00:02</span> <span class="c">[CRIT]</span> cocok: pola reverse-shell','<span class="t">00:00:03</span> <span class="c">[CRIT]</span> ALARM: intrusi, admin dipanggil']);
+ if(m==='hit')log(['<span class="t">00:00:01</span> payload dibandingkan ke database signature','<span class="t">00:00:02</span> <span class="c">[CRIT]</span> cocok: pola reverse-shell','<span class="t">00:00:03</span> <span class="c">[CRIT]</span> ALARM: intrusi di port 443, admin dipanggil']);
 });
 document.querySelectorAll('input[type=range]').forEach((r,idx)=>r.oninput=()=>{
  const p=r.closest('.panel'),v=p.querySelector('.verdict'),val=+r.value;
+ if(idx===0)window.__idsAct.threshold=val;else window.__idsAct.sensitivity=val;
  if(idx===0)v.textContent=val<35?'Ambang terlalu rendah: trafik ramai yang wajar ikut jadi alarm.':val>70?'Ambang terlalu tinggi: lonjakan serangan bisa lolos di bawah ambang.':'Ambang seimbang: lonjakan asing tertangkap, trafik normal tenang.';
  else{v.textContent=val<35?'Terlalu longgar: serangan lolos diam-diam (false negative).':val>70?'Terlalu peka: alarm palsu membanjir (false positive).':'Sensitivitas seimbang: alarm bisa dipercaya.';
   p.querySelectorAll('td').forEach(td=>td.classList.toggle('hl',(val<35&&td.dataset.cell==='fn')||(val>70&&td.dataset.cell==='fp')));}
@@ -122,187 +142,977 @@ const h=parseInt(location.hash.slice(1));show(isNaN(h)?0:h-1);
 </script><script src="assets/three.min.js"></script>
 <script>
 (function(){
- if(!window.THREE)return;
- var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- if(THREE.SRGBColorSpace)renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
- var C={white:0xF7FAFF,navy:0x0B1020,blue:0x2E7CF6,cyan:0x2FD4C4,amber:0xFFB02E,orange:0xFF7A00,coral:0xD9230F,green:0x12B76A,yellow:0xFFD23F,steel:0x9FB6CC};
- var BG=[0x0A2E63,0x5C0E12,0x5E3403,0x06423C,0x2E1060,0x5E3403,0x0A2E63,0x06423C,0x5C0E12,0x5E3403,0x0A2E63,0x06423C];
- var scene,camera,group,anims=[],packets=[];
- function M(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r==null?.42:r,metalness:.06});}
- function mesh(geo,c,x,y,z,rx,ry,rz){var m=new THREE.Mesh(geo,M(c));m.position.set(x||0,y||0,z||0);m.rotation.set(rx||0,ry||0,rz||0);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;}
- function box(w,h,d,c,x,y,z,rz){return mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z,0,0,rz||0);}
- function sph(r,c,x,y,z){return mesh(new THREE.SphereGeometry(r,44,30),c,x,y,z);}
- function cyl(rt,rb,h,c,x,y,z,rz,rx){return mesh(new THREE.CylinderGeometry(rt,rb,h,36),c,x,y,z,rx||0,0,rz||0);}
- function torus(r,t,c,x,y,z,rx){return mesh(new THREE.TorusGeometry(r,t,18,72),c,x,y,z,rx||0,0,0);}
- function cone(r,h,c,x,y,z,rz){return mesh(new THREE.ConeGeometry(r,h,40),c,x,y,z,0,0,rz||0);}
- function eye(x,y,s){var g=new THREE.Group();g.position.set(x,y,0);group.add(g);
-  var w=new THREE.Mesh(new THREE.SphereGeometry(1.05*s,44,30),M(C.white,.3));w.scale.z=.72;w.castShadow=true;g.add(w);
-  var ir=new THREE.Mesh(new THREE.SphereGeometry(.52*s,36,24),M(C.blue,.25));ir.position.z=.62*s;ir.scale.z=.55;g.add(ir);
-  var pu=new THREE.Mesh(new THREE.SphereGeometry(.27*s,28,20),M(C.navy,.2));pu.position.z=.92*s;pu.scale.z=.5;g.add(pu);
-  var gl=new THREE.Mesh(new THREE.SphereGeometry(.1*s,16,12),M(C.white,.1));gl.position.set(.16*s,.2*s,1.05*s);g.add(gl);
-  anims.push(function(t){g.position.y=y+Math.sin(t*1.1)*.07;pu.position.x=Math.sin(t*.7)*.14*s;ir.position.x=pu.position.x*.7;});return g;}
- function bell(x,y,s,c){var g=new THREE.Group();g.position.set(x,y,0);group.add(g);
-  var dome=new THREE.Mesh(new THREE.SphereGeometry(.95*s,40,26,0,Math.PI*2,0,Math.PI*.62),M(c||C.coral,.32));dome.castShadow=true;g.add(dome);
-  var skirt=new THREE.Mesh(new THREE.CylinderGeometry(.95*s,1.08*s,.34*s,40),M(c||C.coral,.32));skirt.position.y=-.42*s;skirt.castShadow=true;g.add(skirt);
-  var cl=new THREE.Mesh(new THREE.SphereGeometry(.27*s,24,18),M(C.yellow,.3));cl.position.y=-.78*s;g.add(cl);
-  var knob=new THREE.Mesh(new THREE.SphereGeometry(.2*s,20,14),M(C.navy,.35));knob.position.y=.98*s;g.add(knob);
-  anims.push(function(t){g.rotation.z=Math.sin(t*2.6)*.07;cl.position.x=Math.sin(t*2.6)*.3*s;});return g;}
- function packet(c,x,y,z){var m=box(.66,.66,.66,c,x,y,z||0,.5);packets.push(m);return m;}
- function server(x,y,s){box(1.7*s,3.1*s,1.15*s,C.navy,x,y,-.3);
-  box(1.86*s,.18*s,1.3*s,C.steel,x,y+1.64*s,-.3);
-  box(1.3*s,.72*s,.07,C.cyan,x,y+1.02*s,.31);
-  var lights=[];
-  for(var k=0;k<4;k++){box(1.34*s,.1*s,.06,C.steel,x,y+(.28-k*.52)*s,.32);
-   lights.push(sph(.09*s,k===1?C.amber:C.green,x+.52*s,y+(.28-k*.52)*s,.36));}
-  anims.push(function(t){lights.forEach(function(l,k){var on=Math.sin(t*3.2+k*1.7)>-0.2;l.scale.setScalar(on?1:.45);});});}
- function buildStation(i){
-  var disc=cyl(7.4,7.7,.22,0x0E1C30,0,-2.42,-.6);disc.material=M(0x0E1C30,1);disc.receiveShadow=true;
-  torus(7.4,.05,C.cyan,0,-2.3,-.6,Math.PI/2);
-  torus(4.9,.035,C.steel,0,-2.3,-.6,Math.PI/2);
-  server(4.35,-.72,1.05);
-  if(i===0){eye(-1.9,.35,1.6);
-   var ring=torus(2.45,.09,C.yellow,-1.9,.35,-1.1);
-   anims.push(function(t){ring.rotation.z=t*.35;var s=1+Math.sin(t*1.6)*.03;ring.scale.set(s,s,1);});
-   packet(C.orange,2.6,.5);packet(C.blue,4.1,-.6);packet(C.cyan,1.5,-1.25);}
-  else if(i===1){for(var k=0;k<6;k++)box(.26,4.6,.42,C.white,-4.3+k*.82,0,0);
-   box(4.6,.3,.42,C.white,-2.25,2.15,0);sph(.5,C.yellow,-2.25,-.1,.55);
-   cyl(.5,.68,1.6,C.white,3.1,1.85,0,1.05);
-   var beam=cone(1.7,3.9,C.yellow,2.45,-.35,-.35,.32);beam.material.transparent=true;beam.material.opacity=.5;
-   sph(.46,C.navy,1.75,-1.15,.5);box(.62,1.3,.62,C.navy,1.75,-1.95,.5,.3);
-   anims.push(function(t){beam.material.opacity=.38+Math.sin(t*2.2)*.14;});}
-  else if(i===2){torus(1.5,.15,C.white,-3.3,.3,0);packet(C.orange,-3.3,.3);
-   torus(1.3,.2,C.navy,-.1,.55,.2);cyl(.15,.15,1.8,C.navy,.8,-.7,.2,-.7);
-   sph(.34,C.cyan,-.1,.55,.45);bell(3.4,.45,1.3);
-   box(1.5,.18,.18,C.white,-1.75,.3,.2);box(1.5,.18,.18,C.white,1.65,.3,.2);}
-  else if(i===3){var r1=torus(2.1,.3,C.yellow,0,.3,0);torus(1.58,.1,C.white,0,.3,.3);
-   anims.push(function(t){r1.rotation.z=t*.5;});
-   packet(C.orange,0,.3);packet(C.blue,-3.8,.3);packet(C.blue,-5.3,-.7);server(4.2,-.55,.95);}
-  else if(i===4){[1.7,1.3,.9,.5].forEach(function(r,k){torus(r,.16,k%2?C.white:C.coral,-2.3,.3,k*.14);});
-   box(2.4,3.05,.34,C.white,2.3,.15,-.2);
-   [1.08,.74,.42].forEach(function(r){torus(r,.12,C.navy,2.3,.45,.12);});
-   sph(.72,C.green,.15,-1.45,.75);
-   box(.2,.8,.2,C.white,-.02,-1.5,1.3,.65);box(.2,1.2,.2,C.white,.4,-1.3,1.3,-.65);}
-  else if(i===5){[-4,-2.9,-1.8,-.7].forEach(function(x){box(.78,.85,.72,C.blue,x,-1.85,0);});
-   box(.84,3.7,.78,C.orange,.75,-.45,0);
-   box(9,.15,.26,C.white,-.5,.62,.6);bell(3.9,1,1.1);
-   anims.push(function(t){});}
-  else if(i===6){box(2.8,3.9,.62,C.white,-1.85,.05,0);box(2.8,3.9,.62,C.navy,1.85,.05,.25);
-   [1.08,.72,.4].forEach(function(r){torus(r,.13,0x5B21B6,-1.85,.25,.5);});
-   [[-.72,-.55],[0,.68],[.78,-.5]].forEach(function(p,k){box(1,.2,.2,C.yellow,1.85+p[0],p[1],.78,k===1?.8:-.8);});}
-  else if(i===7){cyl(.85,1.05,2.5,C.white,-3.1,.95,0,1.25);sph(.6,C.blue,-1.85,.95,.45);
-   cyl(.5,.64,1.5,C.navy,-3.1,1.9,0,1.25);
-   box(5.2,.4,.4,C.navy,-.5,-1.6,0);server(3.3,-.35,1.05);eye(3.3,.75,.62);}
-  else if(i===8){for(var k2=0;k2<5;k2++){var open=k2===3;
-     box(1.28,3.85,.34,open?C.coral:C.white,-3.2+k2*1.72,-.15,0,open?.3:0);
-     sph(.11,C.navy,-2.78+k2*1.72,-.15,.3);}
-   var scan=cone(1.55,4.4,C.yellow,-4.2,-.35,.55,1.25);scan.material.transparent=true;scan.material.opacity=.45;
-   sph(.58,0xFFC49B,-4.65,-.15,.85);
-   anims.push(function(t){scan.rotation.z=1.25+Math.sin(t*1.5)*.16;scan.material.opacity=.34+Math.sin(t*3)*.12;});}
-  else if(i===9){bell(-1.9,.85,1.7);
-   sph(1,C.navy,2.1,-1.3,.3);sph(.6,C.navy,1.15,-.85,.55);
-   cone(.3,.66,C.navy,.92,-.12,.55);cone(.3,.66,C.navy,1.4,-.12,.55);
-   cyl(.13,.13,1.9,C.navy,3.3,-.85,.3,-.85);
-   sph(.13,C.yellow,1.02,-.8,1.05);sph(.13,C.yellow,1.3,-.8,1.05);}
-  else if(i===10){bell(-3,.45,1.5);
-   for(var k3=0;k3<4;k3++)box(1.08,.44,.52,k3%2?C.white:C.coral,-.35+k3*1.08,.35,.2);
-   box(.56,2.6,.72,C.white,4,-.85,0);sph(.44,C.coral,4,.82,.48);
-   box(.34,1.5,.34,C.navy,4,-2.15,.2);}
-  else{box(3.2,4.05,.68,C.navy,-1.35,.05,0);eye(-1.35,.45,1.08);
-   box(1.8,2.65,.95,C.white,2.6,-.7,-.4);
-   box(.34,1.3,.34,C.green,1.9,-1.25,.85,.65);box(.34,2.25,.34,C.green,2.72,-.82,.85,-.65);
-   sph(.3,C.cyan,3.6,1.15,.4);sph(.22,C.yellow,-3.9,1.6,.2);}
+"use strict";
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var renderer=null;
+try{
+ if(!window.THREE)throw new Error('three tidak termuat');
+ renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+ if(!renderer.getContext())throw new Error('webgl tidak tersedia');
+}catch(err){
+ document.body.classList.add('no-webgl');
+ window.__idsGoto=function(){};
+ return;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
+renderer.domElement.setAttribute('role','img');
+renderer.domElement.setAttribute('aria-label','Visual 3D lorong data center: CCTV, rak server, dan paket data');
+
+var C={navy:0x071426,wall:0x081A33,floor:0x161D26,floorLine:0x39434F,road:0x0C1119,
+ graphite:0x2B333E,steel:0xA8B6C4,steelD:0x5C6B7A,white:0xEDF2F7,black:0x12161C,
+ blue:0x1550B8,blueD:0x1753A8,cyan:0x2FD4C4,amber:0xFFB02E,orange:0xD94800,
+ red:0xE8321E,green:0x12B76A,yellow:0xFFD23F,glass:0x9ADCF5,brass:0xC9973F,
+ skin:0xE8B98A,hair:0x22242C,cat:0x6E747E,catD:0x333943,pink:0xE58AA5,card:0xF2E8D5};
+var scene=new THREE.Scene();scene.background=new THREE.Color(C.navy);
+scene.fog=new THREE.Fog(C.navy,30,72);
+var camera=new THREE.PerspectiveCamera(38,1.6,.1,220);
+scene.add(new THREE.HemisphereLight(0xD7E8FF,0x101A26,.4));
+var key=new THREE.DirectionalLight(0xFFFFFF,1.18);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);
+key.shadow.camera.left=-11;key.shadow.camera.right=11;
+key.shadow.camera.top=10;key.shadow.camera.bottom=-6;
+key.shadow.camera.near=1;key.shadow.camera.far=45;key.shadow.bias=-0.0004;
+scene.add(key);scene.add(key.target);
+var fill=new THREE.PointLight(C.cyan,.34,34);scene.add(fill);
+var alarmLight=new THREE.PointLight(C.red,0,17);scene.add(alarmLight);
+
+/* material dan geometri bersama */
+var matCache={},geoCache={};
+function M(c,r,e,ei){
+ var k=c+'|'+(r==null?.55:r)+'|'+(e||0)+'|'+(ei||0);
+ if(!matCache[k]){var m=new THREE.MeshStandardMaterial({color:c,roughness:r==null?.55:r,metalness:.18});
+  if(e){m.emissive=new THREE.Color(e);m.emissiveIntensity=ei||.85;}
+  matCache[k]=m;}
+ return matCache[k];}
+function ownMat(c,r,e,ei){var m=new THREE.MeshStandardMaterial({color:c,roughness:r==null?.5:r,metalness:.15});
+ if(e){m.emissive=new THREE.Color(e);m.emissiveIntensity=ei==null?.9:ei;}return m;}
+function boxGeo(w,h,d){var k=w+','+h+','+d;
+ if(!geoCache[k])geoCache[k]=new THREE.BoxGeometry(w,h,d);return geoCache[k];}
+function B(p,w,h,d,mat,x,y,z,rx,ry,rz){
+ var m=new THREE.Mesh(boxGeo(w,h,d),typeof mat==='number'?M(mat):mat);
+ m.position.set(x||0,y||0,z||0);m.rotation.set(rx||0,ry||0,rz||0);
+ m.castShadow=true;m.receiveShadow=true;p.add(m);return m;}
+function CY(p,rt,rb,h,mat,x,y,z,rx,ry,rz,seg){
+ var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||20),typeof mat==='number'?M(mat):mat);
+ m.position.set(x||0,y||0,z||0);m.rotation.set(rx||0,ry||0,rz||0);
+ m.castShadow=true;m.receiveShadow=true;p.add(m);return m;}
+function SP(p,r,mat,x,y,z,sx,sy,sz){
+ var m=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),typeof mat==='number'?M(mat,.42):mat);
+ m.position.set(x||0,y||0,z||0);m.scale.set(sx||1,sy||1,sz||1);
+ m.castShadow=true;p.add(m);return m;}
+function TO(p,r,t,mat,x,y,z,rx,ry,arc){
+ var m=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,44,arc||Math.PI*2),typeof mat==='number'?M(mat,.38):mat);
+ m.position.set(x||0,y||0,z||0);m.rotation.set(rx||0,ry||0,0);
+ m.castShadow=true;p.add(m);return m;}
+function cable(p,pts,r,mat){
+ var curve=new THREE.CatmullRomCurve3(pts.map(function(q){return new THREE.Vector3(q[0],q[1],q[2]);}));
+ var m=new THREE.Mesh(new THREE.TubeGeometry(curve,28,r||.035,8),typeof mat==='number'?M(mat,.6):mat);
+ m.castShadow=true;p.add(m);return m;}
+function grp(p,x,y,z,ry){var g=new THREE.Group();g.position.set(x||0,y||0,z||0);
+ if(ry)g.rotation.y=ry;p.add(g);return g;}
+function screws(p,w,h,z){
+ [[-w/2,-h/2],[w/2,-h/2],[-w/2,h/2],[w/2,h/2]].forEach(function(q){
+  CY(p,.028,.028,.03,M(C.steel,.3),q[0],q[1],z,Math.PI/2);});}
+function led(p,c,x,y,z,s){
+ var m=B(p,s||.055,s||.055,.03,ownMat(c,.3,c,1),x,y,z);m.castShadow=false;return m;}
+function canvasTex(w,h,draw){
+ var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+ draw(cv.getContext('2d'),w,h);
+ var tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;return tx;}
+function plate(p,text,w,x,y,z,bg,fg,ry){
+ var tex=canvasTex(512,Math.round(512*(w>1.4?.3:.42)),function(g,cw,ch){
+  g.fillStyle=bg||'#0B1B33';g.fillRect(0,0,cw,ch);
+  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=8;g.strokeRect(6,6,cw-12,ch-12);
+  g.fillStyle=fg||'#FFFFFF';g.textAlign='center';g.textBaseline='middle';
+  var fs=text.length>12?54:text.length>7?72:96;
+  g.font='800 '+fs+'px Inter,system-ui,sans-serif';
+  while(g.measureText(text).width>cw-44&&fs>20){fs-=4;
+   g.font='800 '+fs+'px Inter,system-ui,sans-serif';}
+  g.fillText(text,cw/2,ch/2+4);});
+ var h=w*(w>1.4?.3:.42);
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  new THREE.MeshBasicMaterial({map:tex}));
+ m.position.set(x,y,z);if(ry)m.rotation.y=ry;p.add(m);return m;}
+function screenPlane(p,w,h,tex,x,y,z,rx,ry){
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  new THREE.MeshBasicMaterial({map:tex}));
+ m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);p.add(m);return m;}
+var graphTex=canvasTex(512,340,function(g,w,h){
+ g.fillStyle='#06182E';g.fillRect(0,0,w,h);
+ g.strokeStyle='rgba(127,216,255,.35)';g.lineWidth=2;
+ for(var i=1;i<5;i++){g.beginPath();g.moveTo(30,i*h/5);g.lineTo(w-20,i*h/5);g.stroke();}
+ var vals=[.3,.38,.34,.44,.4,.92,.5];
+ vals.forEach(function(v,i){g.fillStyle=i===5?'#FF7A00':'#2E7CF6';
+  g.fillRect(52+i*62,h-34-v*(h-80),40,v*(h-80));});
+ g.strokeStyle='#2FD4C4';g.lineWidth=6;g.beginPath();
+ vals.forEach(function(v,i){var x=72+i*62,y=h-40-v*(h-80);i?g.lineTo(x,y):g.moveTo(x,y);});
+ g.stroke();
+ g.fillStyle='#FFFFFF';g.font='700 30px Inter,system-ui,sans-serif';
+ g.fillText('trafik / menit',34,42);});
+var fingerTex=canvasTex(420,420,function(g,w,h){
+ g.fillStyle='#0A2A44';g.fillRect(0,0,w,h);
+ g.strokeStyle='#7FD8FF';g.lineWidth=9;g.lineCap='round';
+ for(var r=26;r<185;r+=26){g.beginPath();
+  g.arc(w/2,h/2+34,r,Math.PI*1.08,Math.PI*1.94);g.stroke();
+  g.beginPath();g.arc(w/2,h/2+34,r*.82,Math.PI*.06,Math.PI*.72);g.stroke();}
+ g.fillStyle='#FFFFFF';g.font='800 34px Inter,system-ui,sans-serif';
+ g.textAlign='center';g.fillText('COCOK',w/2,h-34);});
+var logTex=canvasTex(512,340,function(g,w,h){
+ g.fillStyle='#02060F';g.fillRect(0,0,w,h);
+ g.font='700 27px ui-monospace,monospace';g.textAlign='left';
+ var rows=[['#7FD8FF','sensor-01  SPAN aktif'],['#3DDC84','[OK]  443  trafik normal'],
+  ['#FFB02E','[WARN] 22  9x gagal login'],['#FF7A5C','[CRIT] 443 signature hit'],
+  ['#FFFFFF','log tersimpan: bukti-041']];
+ rows.forEach(function(r,i){g.fillStyle=r[0];g.fillText(r[1],26,58+i*56);});});
+var siemTex=canvasTex(640,400,function(g,w,h){
+ g.fillStyle='#06182E';g.fillRect(0,0,w,h);
+ for(var r=0;r<3;r++)for(var c=0;c<4;c++){
+  var x=18+c*156,y=18+r*128;
+  g.fillStyle='#0C2A4A';g.fillRect(x,y,140,112);
+  g.strokeStyle=(r===1&&c===2)?'#FF7A00':'#2FD4C4';g.lineWidth=5;
+  g.beginPath();for(var i=0;i<=6;i++){var px=x+12+i*19,
+   py=y+88-((i*37+r*23+c*13)%58)-((r===1&&c===2&&i>3)?34:0);
+   i?g.lineTo(px,py):g.moveTo(px,py);}g.stroke();}
+ g.fillStyle='#FFFFFF';g.font='800 30px Inter,system-ui,sans-serif';
+ g.fillText('SIEM  korelasi log',22,h-14);});
+
+/* ===== kit benda nyata ===== */
+function rack(p,x,z,ry,openDoor){
+ var g=grp(p,x,0,z,ry),leds=[];
+ B(g,1.55,.12,.92,C.graphite,0,.06,0);
+ B(g,.09,3.35,.92,C.graphite,-.73,1.78,0);B(g,.09,3.35,.92,C.graphite,.73,1.78,0);
+ B(g,1.55,.1,.92,C.graphite,0,3.48,0);B(g,1.4,3.3,.07,0x1A212B,0,1.78,-.43);
+ for(var v=0;v<6;v++)B(g,1.25,.035,.05,C.black,0,3.54,-.32+v*.13);
+ for(var i=0;i<8;i++){
+  var y=.42+i*.38;
+  B(g,1.34,.32,.8,i%2?0x323D4A:0x28323F,0,y,.02);
+  for(var s2=0;s2<5;s2++)B(g,.5,.028,.02,C.black,-.32,y-.09+s2*.045,.43);
+  leds.push(led(g,i%3===0?C.amber:C.green,.48,y+.07,.43));
+  leds.push(led(g,C.cyan,.58,y+.07,.43,.04));
+  CY(g,.025,.025,.03,M(C.steel,.3),-.62,y,.43,Math.PI/2);
+  CY(g,.025,.025,.03,M(C.steel,.3),.62,y-.1,.43,Math.PI/2);}
+ var scr=B(g,.72,.5,.05,C.black,-.2,2.72,.45);
+ screenPlane(g,.64,.42,graphTex,-.2,2.72,.485);
+ cable(g,[[.45,1.15,.45],[.72,.9,.62],[.5,.55,.5],[.3,.42,.45]],.032,M(C.blue,.55));
+ cable(g,[[.55,1.9,.45],[.82,1.62,.6],[.55,1.32,.48]],.032,M(C.yellow,.55));
+ cable(g,[[.4,2.55,.45],[.78,2.3,.58],[.5,2.05,.46]],.03,M(C.orange,.55));
+ if(openDoor){
+  var door=grp(g,-.73,1.78,.46);door.rotation.y=-1.85;
+  B(door,1.42,3.25,.05,M(0x2E3947,.45),.71,0,0);
+  B(door,1.1,2.7,.02,new THREE.MeshStandardMaterial({color:C.glass,transparent:true,opacity:.28,roughness:.15}),.71,0,.04);
+  CY(door,.035,.035,.5,M(C.steel,.3),1.32,0,.1);
+  [-1.2,0,1.2].forEach(function(hy){CY(g,.045,.045,.34,M(C.steel,.3),-.73,1.78+hy,.46);});
  }
- var keyLight,stations=[],bgTarget=new THREE.Color(BG[0]);
- function textSprite(text){
-  var cv=document.createElement('canvas');cv.width=1024;cv.height=220;
-  var g=cv.getContext('2d');
-  g.fillStyle='rgba(4,11,24,.88)';
-  g.beginPath();g.roundRect(6,6,1012,208,42);g.fill();
-  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=5;g.stroke();
-  g.fillStyle='#fff';g.font='800 74px Inter,system-ui,sans-serif';
-  g.textAlign='center';g.textBaseline='middle';
-  var words=text.split(' '),lines=[''];
-  words.forEach(function(w){var t=(lines[lines.length-1]+' '+w).trim();
-   if(g.measureText(t).width>920&&lines[lines.length-1])lines.push(w);else lines[lines.length-1]=t;});
-  lines.forEach(function(l,k){g.fillText(l,512,110+(k-(lines.length-1)/2)*84);});
-  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));
-  sp.scale.set(5.4,1.16,1);return sp;}
- function buildWorld(){
-  scene=new THREE.Scene();scene.background=new THREE.Color(BG[0]);
-  scene.fog=new THREE.Fog(BG[0],18,42);
-  camera=new THREE.PerspectiveCamera(42,1.6,.1,140);
-  anims=[];packets=[];
-  scene.add(new THREE.HemisphereLight(0xffffff,0x1a2438,.78));
-  keyLight=new THREE.DirectionalLight(0xffffff,1.9);keyLight.castShadow=true;
-  keyLight.shadow.mapSize.set(2048,2048);
-  keyLight.shadow.camera.left=-11;keyLight.shadow.camera.right=11;
-  keyLight.shadow.camera.top=11;keyLight.shadow.camera.bottom=-11;scene.add(keyLight);scene.add(keyLight.target);
-  var rim=new THREE.PointLight(C.cyan,30,60);rim.position.set(-7,4,-5);scene.add(rim);
-  var floor=new THREE.Mesh(new THREE.BoxGeometry(12*18+16,.24,7),M(0x0E1C30,1));
-  floor.position.set(5.5*18,-3.62,-.6);floor.receiveShadow=true;scene.add(floor);
-  for(var i=0;i<12;i++){
-   group=new THREE.Group();group.scale.set(1.22,1.22,1.22);
-   group.position.set(i*18+3.3,-.35,0);scene.add(group);stations.push(group);
-   buildStation(i);
-   var lab=textSprite(S[i].t);lab.position.set(.9,3.55,0);group.add(lab);
+ plate(g,'42U',.42,.42,3.28,.48,'#12263F');
+ return {g:g,leds:leds};
+}
+function cctvBullet(p,x,y,z,ry,tilt){
+ var g=grp(p,x,y,z,ry),body=grp(g,0,0,0);body.rotation.x=tilt||.32;
+ B(g,.34,.1,.34,C.steelD,0,.28,-.3);
+ CY(g,.045,.045,.62,M(C.steelD,.4),0,.05,-.28,.7);
+ B(body,.34,.36,.95,C.white,0,0,0);
+ B(body,.42,.07,1.06,C.graphite,0,.22,.05);
+ B(body,.36,.3,.08,C.graphite,0,0,-.5);
+ TO(body,.145,.035,M(C.graphite,.35),0,0,.49);
+ var lens=CY(body,.125,.125,.05,ownMat(0x0A2E52,.12,0x155E8A,.55),0,0,.49,Math.PI/2);
+ SP(body,.045,ownMat(C.glass,.1,C.cyan,.8),.04,.05,.53);
+ var lamp=led(body,C.red,.13,.13,.49,.06);
+ for(var i=0;i<4;i++)B(body,.36,.025,.3,C.steelD,0,-.1+i*.07,-.34);
+ cable(g,[[0,.1,-.45],[.12,-.35,-.62],[.05,-.95,-.55]],.03,M(C.black,.65));
+ return {g:g,body:body,lamp:lamp,lens:lens};
+}
+function cctvDome(p,x,y,z){
+ var g=grp(p,x,y,z);
+ CY(g,.3,.34,.14,M(C.white,.4),0,.12,0);
+ var dome=SP(g,.3,new THREE.MeshStandardMaterial({color:0x1B2B3D,transparent:true,opacity:.72,roughness:.15}),0,-.04,0,1,.78,1);
+ SP(g,.17,C.black,0,-.08,.05);
+ CY(g,.075,.09,.12,ownMat(0x0A2E52,.12,0x155E8A,.6),0,-.12,.16,1.1);
+ var lamp=led(g,C.red,.2,.02,.2,.055);
+ cable(g,[[0,.2,0],[.1,.55,-.1],[.05,.95,-.2]],.028,M(C.black,.65));
+ return {g:g,lamp:lamp,dome:dome};
+}
+function cctvPole(p,x,z,h){
+ var g=grp(p,x,0,z);
+ CY(g,.34,.42,.22,M(C.graphite,.6),0,.11,0);
+ CY(g,.07,.09,h||3.6,M(C.steelD,.4),0,(h||3.6)/2,0);
+ B(g,.5,.72,.16,C.graphite,.32,.85,0);plate(g,'IDS',.34,.32,.95,.09,'#12263F');
+ cable(g,[[.1,.5,.05],[.06,1.6,.08],[.02,(h||3.6)-.3,.05]],.03,M(C.black,.65));
+ var cam=cctvBullet(g,.18,(h||3.6)-.15,.35,.55,.38);
+ return {g:g,cam:cam};
+}
+function barrier(p,x,z,ry,label){
+ var g=grp(p,x,0,z,ry);
+ B(g,.62,1.15,.55,C.white,0,.58,0);
+ B(g,.5,.86,.04,C.steelD,0,.58,.29);
+ B(g,.66,.09,.6,C.graphite,0,1.2,0);
+ CY(g,.17,.17,.12,M(C.graphite,.4),0,1.02,.32,Math.PI/2);
+ CY(g,.05,.05,.16,M(C.steel,.3),0,1.02,.36,Math.PI/2);
+ var warn=SP(g,.11,ownMat(C.amber,.3,C.amber,1),0,1.42,0);
+ CY(g,.035,.035,.22,M(C.steelD,.4),0,1.28,0);
+ var arm=grp(g,0,1.02,.36);
+ for(var i=0;i<6;i++)B(arm,.56,.15,.07,i%2?C.white:C.red,.3+i*.56,0,0);
+ B(arm,.34,.24,.12,C.graphite,-.28,0,0);
+ B(g,.55,.1,.5,C.graphite,0,.05,.1);
+ if(label)plate(g,label,1.05,0,.62,.315,'#7A1408');
+ return {g:g,arm:arm,warn:warn};
+}
+function fence(p,x,z,len,ry){
+ var g=grp(p,x,0,z,ry),n=Math.max(3,Math.round(len/.55));
+ for(var i=0;i<=n;i++)CY(g,.035,.035,1.5,M(C.steelD,.45),-len/2+i*len/n,.75,0);
+ B(g,len,.06,.05,C.steelD,0,1.42,0);B(g,len,.06,.05,C.steelD,0,.78,0);B(g,len,.06,.05,C.steelD,0,.18,0);
+ return g;
+}
+function booth(p,x,z,ry){
+ var g=grp(p,x,0,z,ry);
+ B(g,1.5,2.25,1.3,0xD8DEE6,0,1.13,0);
+ B(g,1.72,.14,1.52,C.graphite,0,2.34,0);
+ B(g,1.14,.78,.05,M(0x9ADCF5,.15,0x2A5A78,.35),0,1.62,.67);
+ B(g,.05,.78,.9,M(0x9ADCF5,.15,0x2A5A78,.3),.76,1.62,0);
+ B(g,.62,1.55,.05,C.steelD,-.36,.8,.67);
+ SP(g,.045,M(C.steel,.3),-.12,.85,.72);
+ plate(g,'POS',.55,.36,2.02,.67,'#12263F');
+ return g;
+}
+function packet(p,color,addr,s){
+ var g=new THREE.Group(),k=s||1;
+ B(g,.62*k,.5*k,.5*k,color,0,0,0);
+ B(g,.64*k,.1*k,.52*k,C.white,0,.13*k,0);
+ B(g,.1*k,.52*k,.52*k,0xFFFFFF,0,0,0);
+ plate(g,addr||'192.168.1.10',.52*k,0,-.08*k,.26*k,'#FFFFFF','#12263F');
+ g.position.y=.42;p.add(g);return g;
+}
+function desk(p,x,z,ry,w){
+ var g=grp(p,x,0,z,ry),ww=w||2.2;
+ B(g,ww,.09,.95,0x8A6B4A,0,.98,0);
+ [[-ww/2+.12,-.38],[ww/2-.12,-.38],[-ww/2+.12,.38],[ww/2-.12,.38]].forEach(function(q){
+  B(g,.08,.95,.08,C.graphite,q[0],.48,q[1]);});
+ B(g,ww-.3,.5,.06,C.graphite,0,.62,-.42);
+ return g;
+}
+function monitor(p,x,y,z,ry,w,tex){
+ var g=grp(p,x,y,z,ry),ww=w||1.5,hh=ww*.62;
+ B(g,ww+.12,hh+.12,.08,C.black,0,hh/2+.28,0);
+ screenPlane(g,ww,hh,tex||graphTex,0,hh/2+.28,.05);
+ CY(g,.05,.05,.3,M(C.graphite,.45),0,.14,-.05);
+ B(g,.62,.05,.4,C.graphite,0,.03,0);
+ led(g,C.green,ww/2-.08,.24,.05,.04);
+ return g;
+}
+function chair(p,x,z,ry){
+ var g=grp(p,x,0,z,ry);
+ B(g,.62,.09,.58,0x24344A,0,.62,0);
+ B(g,.6,.85,.09,0x24344A,0,1.18,-.28,-.1);
+ CY(g,.045,.045,.58,M(C.steelD,.4),0,.3,0);
+ for(var i=0;i<5;i++){var a=i/5*Math.PI*2;
+  B(g,.42,.05,.07,C.graphite,Math.cos(a)*.24,.06,Math.sin(a)*.24,0,-a);
+  SP(g,.055,C.black,Math.cos(a)*.44,.055,Math.sin(a)*.44);}
+ B(g,.07,.07,.5,C.graphite,-.36,.92,0);B(g,.07,.07,.5,C.graphite,.36,.92,0);
+ return g;
+}
+function personSeated(p,x,z,ry){
+ var g=grp(p,x,0,z,ry);
+ B(g,.52,.78,.34,C.blueD,0,1.12,0,-.08);
+ SP(g,.24,C.skin,0,1.78,.03);
+ SP(g,.25,C.hair,0,1.87,-.03,1,.82,1);
+ B(g,.16,.62,.16,C.blueD,-.36,1.12,.22,.85,0,.25);
+ B(g,.16,.62,.16,C.blueD,.36,1.12,.22,.85,0,-.25);
+ SP(g,.09,C.skin,-.28,.92,.52);SP(g,.09,C.skin,.28,.92,.52);
+ B(g,.19,.62,.19,0x24344A,-.17,.68,.3,1.25);
+ B(g,.19,.62,.19,0x24344A,.17,.68,.3,1.25);
+ B(g,.17,.5,.17,0x24344A,-.17,.28,.58);
+ B(g,.17,.5,.17,0x24344A,.17,.28,.58);
+ B(g,.2,.09,.34,C.black,-.17,.05,.68);B(g,.2,.09,.34,C.black,.17,.05,.68);
+ return g;
+}
+function intruder(p){
+ var g=new THREE.Group();p.add(g);
+ var cloak=CY(g,.3,.52,1.25,M(0x151A24,.8),0,.82,0,0,0,0,18);
+ B(g,.5,.62,.34,0x1C222E,0,1.28,0);
+ SP(g,.27,0x11151E,0,1.86,0,1,1.12,1);
+ SP(g,.19,0x0B0D12,0,1.8,.1);
+ var peak=new THREE.Mesh(new THREE.ConeGeometry(.3,.5,18),M(0x11151E,.8));
+ peak.position.set(0,2.08,-.06);peak.rotation.x=-.5;peak.scale.set(1,.72,1);peak.castShadow=true;g.add(peak);
+ var armL=B(g,.15,.72,.16,0x151A24,-.38,1.18,.05),armR=B(g,.15,.72,.16,0x151A24,.38,1.18,.05);
+ SP(g,.085,C.skin,-.4,.8,.08);SP(g,.085,C.skin,.4,.8,.08);
+ var legL=B(g,.18,.62,.2,0x171B23,-.16,.32,0),legR=B(g,.18,.62,.2,0x171B23,.16,.32,0);
+ B(g,.2,.09,.34,C.black,-.16,.05,.07);B(g,.2,.09,.34,C.black,.16,.05,.07);
+ g.userData={armL:armL,armR:armR,legL:legL,legR:legR};
+ return g;
+}
+function walkPose(g,t,sp){
+ var u=g.userData,s=Math.sin(t*(sp||6));
+ u.legL.rotation.x=s*.6;u.legR.rotation.x=-s*.6;
+ u.armL.rotation.x=-s*.45;u.armR.rotation.x=s*.45;
+ g.position.y=Math.abs(Math.cos(t*(sp||6)))*.05;
+}
+function bell(p,x,y,z,s){
+ var g=grp(p,x,y,z);g.scale.setScalar(s||1);
+ B(g,.16,.7,.12,C.graphite,-.42,.18,-.05);
+ B(g,.78,.11,.12,C.graphite,-.05,.5,-.05);
+ CY(g,.035,.035,.3,M(C.steelD,.4),.28,.36,-.05);
+ var pts=[];[[.02,.32],[.2,.3],[.3,.18],[.34,.02],[.42,-.2],[.48,-.3],[.4,-.36],[.18,-.34]]
+  .forEach(function(q){pts.push(new THREE.Vector2(q[0],q[1]));});
+ var dome=new THREE.Mesh(new THREE.LatheGeometry(pts,26),ownMat(C.brass,.32,0x6E4A10,.25));
+ dome.position.set(.28,0,-.05);dome.castShadow=true;g.add(dome);
+ SP(g,.09,C.graphite,.28,-.42,-.05);
+ var lamp=SP(g,.1,ownMat(C.red,.3,C.red,1),.28,.62,-.05);
+ return {g:g,dome:dome,lamp:lamp};
+}
+function siren(p,x,y,z){
+ var g=grp(p,x,y,z);
+ CY(g,.24,.28,.16,M(C.graphite,.45),0,0,0);
+ var dome=SP(g,.23,ownMat(C.red,.25,C.red,.9),0,.16,0,1,.85,1);
+ CY(g,.04,.04,.3,M(C.steelD,.4),0,-.22,0);
+ return {g:g,dome:dome};
+}
+function magnifier(p,x,y,z,rz){
+ var g=grp(p,x,y,z);g.rotation.z=rz||-.6;
+ TO(g,.52,.07,M(C.brass,.3),0,0,0);
+ var glass=new THREE.Mesh(new THREE.CircleGeometry(.5,36),
+  new THREE.MeshStandardMaterial({color:C.glass,transparent:true,opacity:.3,roughness:.1,side:THREE.DoubleSide}));
+ g.add(glass);
+ CY(g,.055,.07,.85,M(0x5B4632,.55),0,-.92,0);
+ CY(g,.075,.075,.18,M(C.brass,.3),0,-.55,0);
+ return g;
+}
+function knobBox(p,x,y,z,ry,label){
+ var g=grp(p,x,y,z,ry);
+ B(g,.78,.52,.34,C.graphite,0,.26,0);
+ B(g,.68,.42,.03,C.steelD,0,.26,.18);
+ for(var i=0;i<=6;i++){var a=-2.2+i*.73;
+  B(g,.025,.09,.02,C.white,Math.sin(a)*.27,.3+Math.cos(a)*.27,.2,0,0,-a);}
+ var knob=grp(g,0,.3,.22);
+ CY(knob,.17,.19,.14,M(C.black,.4),0,0,0,Math.PI/2);
+ B(knob,.045,.15,.03,M(C.yellow,.35,C.yellow,.7),0,.1,.08);
+ if(label)plate(g,label,.62,0,-.08,.19,'#12263F');
+ return {g:g,knob:knob};
+}
+function archive(p,x,z,ry){
+ var g=grp(p,x,0,z,ry);
+ B(g,1.25,2.5,.62,0x6E7B8A,0,1.25,0);
+ for(var i=0;i<5;i++){var y=.32+i*.47;
+  B(g,1.08,.38,.04,0x8593A3,0,y,.32);
+  B(g,.42,.05,.05,C.graphite,0,y+.08,.36);
+  plate(g,'SIG-'+(i+1),.4,-.3,y-.09,.345,'#F2E8D5','#24344A');
+  if(i===2)B(g,.5,.34,.02,C.card,.18,y+.3,.3,.18);}
+ B(g,1.35,.09,.7,C.graphite,0,2.55,0);
+ return g;
+}
+function fingerprintUnit(p,x,y,z,ry,s){
+ var g=grp(p,x,y,z,ry);g.scale.setScalar(s||1);
+ B(g,.95,.18,.8,C.graphite,0,.09,0);
+ var panel=grp(g,0,.52,-.08);panel.rotation.x=-.42;
+ B(panel,1.0,1.05,.1,C.black,0,0,0);
+ screenPlane(panel,.86,.9,fingerTex,0,0,.06);
+ TO(panel,.34,.025,M(C.cyan,.3,C.cyan,.9),0,.05,.07);
+ var lamp=led(g,C.green,.36,.2,.42,.06);
+ cable(g,[[.3,.12,-.35],[.55,-.25,-.55],[.4,-.8,-.45]],.03,M(C.black,.65));
+ return {g:g,lamp:lamp,panel:panel};
+}
+function graphMonitor(p,x,y,z,ry,w){
+ var g=grp(p,x,y,z,ry),ww=w||2.3,hh=ww*.64;
+ B(g,ww+.16,hh+.16,.1,C.black,0,hh/2+.34,0);
+ screenPlane(g,ww,hh,graphTex,0,hh/2+.34,.06);
+ var line=B(g,ww-.08,.045,.03,ownMat(C.red,.3,C.red,1),0,hh/2+.34,.09);
+ line.castShadow=false;
+ var tag=plate(g,'AMBANG',.62,ww/2-.34,0,.1,'#7A1408');
+ CY(g,.06,.06,.36,M(C.graphite,.45),0,.17,-.06);
+ B(g,.8,.06,.48,C.graphite,0,.03,0);
+ var lamp=led(g,C.green,ww/2-.1,.3,.06,.05);
+ return {g:g,line:line,tag:tag,hh:hh,lamp:lamp,
+  setThreshold:function(v){var yy=.42+ (v/100)*(hh-.18);
+   line.position.y=yy;tag.position.y=yy;}};
+}
+function cat(p){
+ var g=new THREE.Group();p.add(g);
+ var body=SP(g,.42,M(C.cat,.8),0,.52,0,1.45,.88,.82);
+ SP(g,.34,M(0x9AA0A8,.8),.42,.58,0,1,.92,.86);
+ for(var i=0;i<4;i++)TO(g,.35-i*.015,.028,M(C.catD,.8),-.28+i*.24,.54,0,0,Math.PI/2,Math.PI*.9)
+  .rotation.z=Math.PI*.05;
+ var head=grp(g,.82,.82,0);
+ SP(head,.3,M(C.cat,.8),0,0,0,1,.92,.94);
+ SP(head,.17,M(0xB9BEC6,.8),.2,-.1,0,1,.72,.9);
+ var nose=new THREE.Mesh(new THREE.ConeGeometry(.045,.07,10),M(C.pink,.55));
+ nose.position.set(.36,-.05,0);nose.rotation.z=-Math.PI/2;head.add(nose);
+ [-1,1].forEach(function(sd){
+  var ear=new THREE.Mesh(new THREE.ConeGeometry(.11,.28,12),M(C.cat,.8));
+  ear.position.set(-.08,.3,sd*.17);ear.rotation.x=sd*.22;ear.castShadow=true;head.add(ear);
+  var inner=new THREE.Mesh(new THREE.ConeGeometry(.055,.16,10),M(C.pink,.7));
+  inner.position.set(-.03,.29,sd*.19);inner.rotation.x=sd*.22;head.add(inner);
+  SP(head,.055,ownMat(C.amber,.25,C.amber,.55),.24,.07,sd*.14);
+  SP(head,.022,C.black,.285,.07,sd*.14);
+  for(var w2=0;w2<3;w2++)
+   CY(head,.006,.006,.42,M(C.white,.5),.34,-.1+w2*.045,sd*.24,sd*(1.25-w2*.14),0,1.35);
+ });
+ var legs=[];
+ [[.42,.2],[.42,-.2],[-.42,.2],[-.42,-.2]].forEach(function(q){
+  var leg=grp(g,q[0],.42,q[1]);
+  CY(leg,.075,.06,.44,M(C.cat,.8),0,-.2,0);
+  SP(leg,.09,M(0xB9BEC6,.8),.05,-.42,0,1.25,.55,1);
+  legs.push(leg);});
+ cable(g,[[-.58,.62,0],[-1.0,.78,.12],[-1.22,1.18,.05],[-1.08,1.52,-.08]],.055,M(C.cat,.8));
+ SP(g,.075,M(C.catD,.8),-1.08,1.52,-.08);
+ g.userData={legs:legs,head:head};
+ return g;
+}
+function shield(p,x,y,z,s){
+ var sh=new THREE.Shape();
+ sh.moveTo(0,1.05);sh.lineTo(.78,.82);sh.lineTo(.78,.1);
+ sh.quadraticCurveTo(.78,-.62,0,-1.05);
+ sh.quadraticCurveTo(-.78,-.62,-.78,.1);sh.lineTo(-.78,.82);sh.closePath();
+ var geo=new THREE.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:true,bevelThickness:.07,bevelSize:.06,bevelSegments:3});
+ var g=grp(p,x,y,z);g.scale.setScalar(s||1);
+ var m=new THREE.Mesh(geo,ownMat(0x1753A8,.34,0x0E3A6E,.35));
+ m.castShadow=true;g.add(m);
+ var inner=new THREE.Mesh(geo,ownMat(0x2E7CF6,.3,0x1753A8,.4));
+ inner.scale.set(.8,.82,.5);inner.position.z=.14;g.add(inner);
+ cable(g,[[-.36,.02,.34],[-.12,-.28,.36],[.42,.42,.34]],.085,M(C.white,.35));
+ return g;
+}
+function switchBox(p,x,y,z,ry,label){
+ var g=grp(p,x,y,z,ry);
+ B(g,1.15,.34,.62,C.graphite,0,.17,0);
+ for(var i=0;i<6;i++){B(g,.13,.13,.04,C.black,-.42+i*.17,.16,.32);
+  led(g,i%2?C.green:C.cyan,-.42+i*.17,.29,.32,.035);}
+ if(label)plate(g,label,.62,0,.52,.2,'#12263F');
+ return g;
+}
+
+/* ===== SATU TEMPAT: panggung data center yang sama untuk 12 slide.
+   Kamera perspektif tetap (CAM_POS/CAM_LOOK di bawah): tidak terbang,
+   tidak pindah stasiun, tidak pull-back, tanpa sway/parallax.
+   Tiap slide = act berbeda: props benda nyata berganti di panggung
+   yang sama (fade + slide), rak server pusat dan latar tetap. ===== */
+var stations=[],updaters=[],stageLights=[];
+var world=new THREE.Group();scene.add(world);
+var stage=new THREE.Group();world.add(stage); /* panggung tetap */
+(function corridor(){
+ var len=26,cx=0;
+ var floor=B(world,len,.24,11.5,M(C.floor,.92),cx,-.12,0);floor.castShadow=false;
+ B(world,len,6.4,.3,M(C.wall,.9),cx,3.2,-5.6).castShadow=false;
+ B(world,len,.16,1.7,M(C.road,.9),cx,.015,1.65).castShadow=false;
+ B(world,len,.035,.07,M(C.cyan,.4,C.cyan,.55),cx,.06,.86).castShadow=false;
+ B(world,len,.035,.07,M(C.cyan,.4,C.cyan,.55),cx,.06,2.44).castShadow=false;
+ [-3.4,-1.2,3.6].forEach(function(z){B(world,len,.02,.06,M(C.floorLine,.9),cx,.012,z).castShadow=false;});
+ /* cable tray di langit-langit */
+ [-1.9,-.9].forEach(function(z){
+  B(world,len,.07,.09,M(C.steelD,.5),cx,5.35,z).castShadow=false;
+  B(world,len,.07,.09,M(C.steelD,.5),cx,5.62,z).castShadow=false;});
+ for(var x=-12;x<=12;x+=2)B(world,.08,.05,1.05,M(C.steelD,.55),x,5.4,-1.4).castShadow=false;
+ cable(world,[[-13,5.52,-1.65],[cx,5.58,-1.55],[13,5.52,-1.65]],.045,M(C.blue,.6));
+ cable(world,[[-13,5.48,-1.15],[cx,5.44,-1.25],[13,5.48,-1.15]],.04,M(C.yellow,.6));
+ B(world,len,.5,.5,M(0x1B2A3F,.85),cx,.25,4.35).castShadow=false;
+})();
+function bgRack(p,x){
+ var g=grp(p,x,0,-4.55),leds=[];
+ B(g,1.7,3.5,.85,0x141E2B,0,1.75,0).castShadow=false;
+ B(g,1.5,3.25,.05,0x1B2838,0,1.72,.45).castShadow=false;
+ for(var i=0;i<7;i++){B(g,1.3,.3,.03,0x121B27,0,.45+i*.44,.49).castShadow=false;
+  leds.push(led(g,i%3?C.green:C.cyan,.52,.52+i*.44,.51,.04));}
+ return leds;
+}
+(function buildStage(){
+ [-6.4,-2.6,2.6,6.4].forEach(function(x){bgRack(stage,x);});
+ [-4.5,0,4.5].forEach(function(x){
+  B(stage,.07,.5,.07,C.steelD,x,5.65,-.4);
+  var fix=B(stage,1.7,.09,.42,ownMat(0xEAF4FF,.35,0xBFD9F2,.75),x,5.36,-.4);
+  fix.castShadow=false;fix.material.emissiveIntensity=1.15;stageLights.push(fix);});
+ rack(stage,5.35,-3.15,-.18); /* rak server pusat: tetap di semua act */
+})();
+function station(i){
+ var g=grp(world,0,0,0);g.visible=false;stations.push(g);
+ return g;
+}
+function flowPackets(p,n,z,y){
+ var arr=[];
+ for(var i=0;i<n;i++){
+  var pk=packet(p,i===n-1?C.orange:C.blue,
+   i===n-1?'10.0.0.66 :443':'192.168.1.'+(10+i*7),.92);
+  pk.position.set(-6+i*(12/Math.max(1,n-1)),y||.42,z||1.65);
+  pk.userData.off=i*2.6;arr.push(pk);}
+ return arr;
+}
+function moveFlow(arr,t,speed,span){
+ arr.forEach(function(pk,i){
+  var x=-6.5+(((t*(speed||1.5)+pk.userData.off)%(span||13))+13)%13;
+  pk.position.x=x;pk.position.y=.42+Math.sin(t*3+i*1.7)*.035;
+  pk.rotation.y=Math.sin(t*1.4+i)*.12;});
+}
+function spotCone(p,color){
+ var m=new THREE.Mesh(new THREE.ConeGeometry(1.35,4.4,26,1,true),
+  new THREE.MeshBasicMaterial({color:color||C.yellow,transparent:true,opacity:0,
+   side:THREE.DoubleSide,depthWrite:false}));
+ m.castShadow=false;p.add(m);return m;
+}
+
+/* 1 CCTV tiang + rak server + paket berlabel */
+(function(){var g=station(0);
+ var pole=cctvPole(g,-.4,1.15,3.9);pole.g.rotation.y=.25;
+ var rk=rack(g,2.7,-1.55,-.18);
+ var dome=cctvDome(g,.9,4.85,-.6);
+ var pk=flowPackets(g,5,1.65);
+ var bell1=bell(g,1.5,3.05,-2.75,.85);
+ updaters[0]=function(t){
+  moveFlow(pk,t,1.45);
+  pole.cam.body.rotation.y=Math.sin(t*.55)*.42;
+  var susX=pk[pk.length-1].position.x,alarm=susX>-1&&susX<2.4;
+  pole.cam.lamp.material.emissiveIntensity=alarm?(Math.sin(t*10)>0?2.2:.3):.8;
+  dome.lamp.material.emissiveIntensity=alarm?2:.7;
+  bell1.dome.rotation.z=alarm?Math.sin(t*16)*.14:0;
+  return alarm;};
+})();
+
+/* 2 gerbang palang + lorong rak + penyusup + CCTV */
+(function(){var g=station(1);
+ var gate=barrier(g,-.7,1.65,Math.PI/2,'FIREWALL');
+ fence(g,-.7,-1.5,5.6,Math.PI/2);fence(g,-.7,4.1,1.8,Math.PI/2);
+ booth(g,-2.1,-3.2,.25);
+ var rk=rack(g,4.1,-2.3,-.15);
+ var dome=cctvDome(g,1.2,4.85,.4);
+ var pole=cctvPole(g,3.2,3.15,3.5);pole.g.rotation.y=2.6;
+ var man=intruder(g);
+ var cone=spotCone(g);cone.position.set(1.2,2.7,.7);cone.rotation.z=.28;cone.rotation.x=-.18;
+ var bell2=bell(g,2.3,3.0,-2.7,.8);
+ updaters[1]=function(t){
+  var mode=window.__idsAct.mode,phase=(t%8)/8;
+  var x=-3.4+phase*8.6;man.position.set(x,0,1.15);man.rotation.y=Math.PI/2;
+  walkPose(man,t,6.4);
+  gate.arm.rotation.z=(x>-1.6&&x<.4)?-1.15:-.06;
+  var on=mode==='dengan'||(mode===null&&x>-1.4);
+  var dim=mode==='tanpa';
+  cone.material.opacity+=(((on&&x>-.8)?.3:0)-cone.material.opacity)*.09;
+  cone.position.x=x+.55;
+  dome.lamp.material.emissiveIntensity=dim?.05:(on?2.1:.7);
+  pole.cam.lamp.material.emissiveIntensity=dim?.05:(on?2:.7);
+  pole.cam.body.rotation.y=dim?0:Math.sin(t*.7)*.35;
+  stageLights.forEach(function(f){
+   f.material.emissiveIntensity=dim?.07:1.15;});
+  gate.warn.material.emissiveIntensity=dim?.15:1.2;
+  bell2.dome.rotation.z=(on&&x>-.6)?Math.sin(t*16)*.15:0;
+  return on&&x>-.6;};
+})();
+
+/* 3 conveyor 3 pos capture analyze alert */
+(function(){var g=station(2);
+ var conv=grp(g,1.05,0,1.15);
+ B(conv,9.6,.16,1.5,C.graphite,0,.92,0);
+ var belt=B(conv,9.5,.07,1.24,M(C.road,.85),0,1.03,0);
+ var slats=[];
+ for(var i=0;i<17;i++){var sl=B(conv,.09,.035,1.24,C.steelD,-4.5+i*.56,1.08,0);slats.push(sl);}
+ for(var r2=0;r2<9;r2++)CY(conv,.11,.11,1.3,M(C.steel,.35),-4.2+r2*1.05,.82,0,Math.PI/2);
+ [-4.4,-1.5,1.5,4.4].forEach(function(x){
+  B(conv,.1,.92,.1,C.steelD,x,.46,.62);B(conv,.1,.92,.1,C.steelD,x,.46,-.62);});
+ B(conv,9.6,.08,.08,C.steelD,0,1.22,.78);B(conv,9.6,.08,.08,C.steelD,0,1.22,-.78);
+ var stages=[['1 CAPTURE',-3.1,C.cyan],['2 ANALYZE',0,C.blue],['3 ALERT',3.1,C.red]];
+ var stageLamps=[];
+ stages.forEach(function(st,si){
+  B(conv,.12,2.15,.12,C.steelD,st[1],1.95,.82);B(conv,.12,2.15,.12,C.steelD,st[1],1.95,-.82);
+  B(conv,.16,.18,1.8,C.graphite,st[1],3.05,0);
+  var bar=B(conv,.08,.07,1.45,ownMat(st[2],.3,st[2],1),st[1],2.92,0);
+  bar.castShadow=false;stageLamps.push(bar);
+  plate(conv,st[0],si?1.55:1.3,st[1]+(si?0:.45),si?3.48:3.72,.25,'#0B2A44');});
+ var sir=siren(g,4.65,3.3,.1);sir.g.scale.setScalar(1.45);
+ CY(g,.05,.05,3.0,M(C.steelD,.45),4.65,1.5,.1);
+ var pk=[];
+ for(var j=0;j<5;j++){var q=packet(conv,j===3?C.orange:C.blue,
+   j===3?'10.0.0.66 :22':'192.168.1.'+(20+j*9),.95);
+  q.userData.off=j*2.05;pk.push(q);}
+ updaters[2]=function(t){
+  pk.forEach(function(q,i){
+   var x=-4.7+(((t*1.35+q.userData.off)%9.6)+9.6)%9.6;
+   q.position.set(x,1.36,0);q.rotation.y=0;});
+  slats.forEach(function(sl,i){sl.position.x=-4.7+(((t*1.35+i*.56)%9.5)+9.5)%9.5;});
+  var susX=pk[3].position.x,alarm=susX>2.2;
+  stageLamps.forEach(function(bar,i){
+   var active=(i===0&&susX>-3.8&&susX<-2.2)||(i===1&&susX>-.8&&susX<.9)||(i===2&&alarm);
+   bar.material.emissiveIntensity=active?2.4:.65;});
+  sir.dome.material.emissiveIntensity=alarm?(Math.sin(t*10)>0?2.4:.4):.55;
+  return alarm;};
+})();
+
+/* 4 portal scanner gantry + switch SPAN + server */
+(function(){var g=station(3);
+ var sw=switchBox(g,-2.35,1.05,-1.0,.3,'SPAN');
+ desk(g,-2.35,-1.0,.3,1.7);
+ cable(g,[[-2.0,1.5,-.9],[-1.4,2.6,-.2],[-.5,3.3,.9],[0,3.55,1.6]],.04,M(C.yellow,.55));
+ var portal=grp(g,0,0,1.65);
+ B(portal,.24,3.5,.24,C.steelD,0,1.75,1.55);B(portal,.24,3.5,.24,C.steelD,0,1.75,-1.55);
+ B(portal,.3,.3,3.4,C.graphite,0,3.58,0);
+ B(portal,.7,.16,.7,C.graphite,0,.08,1.55);B(portal,.7,.16,.7,C.graphite,0,.08,-1.55);
+ var ring=TO(portal,1.42,.11,M(C.graphite,.38),0,1.85,0,0,Math.PI/2);
+ var ringGlow=TO(portal,1.28,.035,ownMat(C.cyan,.3,C.cyan,1),0,1.85,0,0,Math.PI/2);
+ var nodes=[];
+ for(var i=0;i<10;i++){var a=i/10*Math.PI*2;
+  var nd=B(portal,.17,.17,.17,C.graphite,0,1.85+Math.sin(a)*1.42,Math.cos(a)*1.42);
+  nodes.push(led(portal,C.cyan,.11,1.85+Math.sin(a)*1.42,Math.cos(a)*1.42,.07));}
+ plate(portal,'SENSOR',1.15,.18,3.95,0,'#0B2A44');
+ var rk=rack(g,3.5,-1.7,-.18);
+ var pk=flowPackets(g,5,1.65);
+ updaters[3]=function(t){
+  moveFlow(pk,t,1.5);
+  var susX=pk[pk.length-1].position.x,near=Math.abs(susX)<1.1;
+  ringGlow.material.emissiveIntensity=near?2.6:1;
+  ringGlow.material.emissive.setHex(near?C.red:C.cyan);
+  nodes.forEach(function(n,i){n.material.emissiveIntensity=
+   (Math.floor(t*7)+i)%10<3?2.2:.55;});
+  return near;};
+})();
+
+/* 5 pemindai sidik jari + kaca pembesar + lemari arsip */
+(function(){var g=station(4);
+ desk(g,.2,.7,-.12,3.4);
+ var fp=fingerprintUnit(g,-.15,1.03,.75,.12,1.35);
+ var card=B(g,.85,.03,1.15,C.card,1.25,1.06,1.05,0,.35);
+ screenPlane(g,.68,.82,fingerTex,1.25,1.09,1.05,-Math.PI/2,.35);
+ var mag=magnifier(g,1.05,2.15,1.35,-.55);mag.rotation.x=-.5;
+ var arc=archive(g,3.15,-1.25,-.2);
+ var pk=packet(g,C.orange,'10.0.0.66 :443',.95);pk.position.set(-2.4,.42,1.95);
+ var pk2=packet(g,C.blue,'192.168.1.10',.9);pk2.position.set(-3.6,.42,1.95);
+ plate(g,'DATABASE',1.15,3.15,3.0,-.85,'#0B2A44');
+ updaters[4]=function(t){
+  var phase=(t%7)/7;
+  pk.position.x=phase<.4?-2.4+phase/.4*2.1:-.3;
+  pk.position.y=.42+Math.sin(t*3)*.03;
+  var match=phase>.55;
+  fp.lamp.material.emissive.setHex(match?C.red:C.green);
+  fp.lamp.material.emissiveIntensity=match?(Math.sin(t*10)>0?2.4:.5):1;
+  mag.position.y=2.15+Math.sin(t*1.6)*.07;
+  mag.rotation.z=-.55+Math.sin(t*1.1)*.08;
+  return match;};
+})();
+
+/* 6 monitor grafik + kenop ambang */
+(function(){var g=station(5);
+ desk(g,.4,.55,-.1,3.8);
+ var gm=graphMonitor(g,.15,1.03,.1,.08,2.75);
+ var kb=knobBox(g,2.45,1.03,1.25,-.25,'AMBANG');kb.g.scale.setScalar(1.35);
+ B(g,1.25,.05,.45,C.black,-.15,1.06,1.12,0,.06);
+ for(var i=0;i<12;i++)B(g,.07,.025,.3,C.graphite,-.62+i*.09,1.09,1.12);
+ var pk=flowPackets(g,4,2.15);
+ updaters[5]=function(t){
+  var v=window.__idsAct.threshold;
+  gm.setThreshold(v);
+  kb.knob.rotation.z=2.2-(v/100)*4.4;
+  moveFlow(pk,t,1.35);
+  var spike=92,alarm=spike>v+8;
+  gm.lamp.material.emissive.setHex(alarm?C.red:C.green);
+  gm.lamp.material.emissiveIntensity=alarm?(Math.sin(t*9)>0?2.2:.5):1;
+  return alarm&&v<70;};
+})();
+
+/* 7 dua meja metode berdampingan */
+(function(){var g=station(6);
+ desk(g,-1.15,.55,.14,3.1);desk(g,3.05,.55,-.14,3.1);
+ var fp=fingerprintUnit(g,-1.55,1.03,.45,.18,1.15);
+ archive(g,-2.95,-1.6,.12);
+ plate(g,'SIGNATURE',1.5,-1.15,3.35,-.55,'#0B2A44');
+ var gm=graphMonitor(g,2.85,1.03,.05,-.08,2.15);
+ var kb=knobBox(g,4.35,1.03,1.0,-.3,'AMBANG');kb.g.scale.setScalar(1.25);
+ plate(g,'ANOMALY',1.5,3.05,3.35,-.55,'#3A2A08');
+ var pk=flowPackets(g,4,2.3);
+ updaters[6]=function(t){
+  moveFlow(pk,t,1.3);
+  gm.setThreshold(window.__idsAct.threshold);
+  kb.knob.rotation.z=2.2-(window.__idsAct.threshold/100)*4.4;
+  fp.lamp.material.emissiveIntensity=1+Math.sin(t*4)*.6;
+  return false;};
+})();
+
+/* 8 NIDS kamera di kabel vs HIDS rak terbuka */
+(function(){var g=station(7);
+ cable(g,[[-4.6,4.35,1.3],[-1.4,3.95,1.6],[.6,4.3,1.3],[1.6,4.05,.4]],.055,M(C.black,.6));
+ var cam=cctvBullet(g,-1.35,3.45,1.65,.95,.42);
+ var sw=switchBox(g,-2.5,1.05,-.6,.3,'SPAN');
+ desk(g,-2.5,-.6,.3,1.7);
+ cable(g,[[-2.2,1.5,-.5],[-1.9,2.6,.7],[-1.45,3.35,1.45]],.04,M(C.yellow,.55));
+ plate(g,'NIDS',1.05,-1.35,4.8,1.2,'#0B2A44');
+ plate(g,'di jaringan',1.25,-1.6,.62,2.6,'#12263F');
+ var rk=rack(g,2.65,-1.15,-.22,true);
+ var module1=B(g,.95,.62,.5,ownMat(0x123E6E,.4,C.cyan,.55),2.55,1.55,-.55,0,-.22);
+ plate(g,'AGEN HIDS',1.15,2.6,2.25,-.28,'#0B3A2E');
+ plate(g,'HIDS',1.05,2.65,4.35,-1.0,'#0B3A2E');
+ plate(g,'di dalam host',1.45,2.65,.62,.65,'#12263F');
+ var pk=flowPackets(g,5,1.65);
+ updaters[7]=function(t){
+  moveFlow(pk,t,1.5);
+  cam.body.rotation.y=Math.sin(t*.6)*.4;
+  var susX=pk[pk.length-1].position.x,alarm=susX>-2.4&&susX<-.2;
+  cam.lamp.material.emissiveIntensity=alarm?2.2:.8;
+  module1.material.emissiveIntensity=.45+Math.sin(t*3.4)*.3;
+  return alarm;};
+})();
+
+/* 9 lima pintu bernomor + senter + terminal */
+(function(){var g=station(8);
+ B(g,9.4,4.5,.32,M(0x16283F,.85),0,2.25,-2.15);
+ B(g,9.4,.28,.45,C.graphite,0,4.62,-2.1);
+ var ports=[22,80,443,3389,8080],doors=[],frames=[];
+ ports.forEach(function(port,i){
+  var x=-3.55+i*1.78,dg=grp(g,x,0,-1.92);
+  var frame=B(dg,1.28,3.15,.14,ownMat(0x46566A,.45),0,1.58,0);
+  frames.push(frame);
+  var leaf=B(dg,1.08,2.95,.1,i===2?0x37506E:0x2C405A,0,1.5,.06);
+  B(dg,.62,.72,.04,M(0x9ADCF5,.15,0x2A5A78,.3),0,2.25,.12);
+  B(dg,.92,.3,.03,C.steelD,0,.22,.12);
+  [-1.05,0,1.05].forEach(function(hy){CY(dg,.045,.045,.34,M(C.steel,.3),-.56,1.5+hy,.1);});
+  CY(dg,.035,.035,.42,M(C.steel,.3),.38,1.45,.2,0,0,Math.PI/2.4);
+  SP(dg,.06,M(C.steel,.3),.47,1.32,.2);
+  plate(dg,String(port),.78,0,3.38,.1,port===443?'#3A2A08':'#0B2A44');
+  doors.push({g:dg,leaf:leaf,x:x,port:port});});
+ var torch=grp(g,-3.7,1.55,2.5);torch.rotation.y=.5;
+ CY(torch,.11,.13,.72,M(C.graphite,.4),0,0,0,Math.PI/2);
+ CY(torch,.19,.12,.3,M(C.black,.4),0,0,.48,Math.PI/2);
+ CY(torch,.15,.15,.04,ownMat(C.yellow,.2,C.yellow,1.6),0,0,.64,Math.PI/2);
+ var beam=spotCone(g,0xFFE9A8);beam.scale.set(.85,1.35,.85);
+ beam.material.opacity=0;
+ var man=intruder(g);man.position.set(-4.05,0,2.95);man.rotation.y=2.65;
+ var termDesk=desk(g,4.35,.75,-.45,1.9);
+ var termMon=monitor(g,4.35,1.03,.45,-.45,1.45,logTex);
+ var stamp=plate(g,'SIGNATURE HIT',1.9,0,3.95,-1.7,'#7A1408');
+ stamp.visible=false;
+ var pk=packet(g,C.orange,'10.0.0.66 :443',1.0);
+ pk.position.set(0,.42,.7);pk.visible=false;
+ updaters[8]=function(t,now){
+  var demo=window.__idsAct.demo;
+  var elapsed=demo?(now-window.__idsAct.demoStart)/1000:99;
+  stamp.visible=false;pk.visible=false;
+  doors.forEach(function(d){d.frameGlow=0;});
+  frames.forEach(function(f){f.material.emissive=new THREE.Color(0x000000);
+   f.material.emissiveIntensity=0;});
+  if(demo==='scan'){
+   var p=Math.min(1,elapsed/2.6),idx=Math.min(4,Math.floor(p*5));
+   var targetX=doors[idx].x;
+   beam.material.opacity=.2;
+   beam.position.set((torch.position.x+targetX)/2,1.85,.25);
+   beam.rotation.z=1.18-Math.atan2(targetX-torch.position.x,4.6)*.55;
+   beam.rotation.x=.22;
+   torch.rotation.y=.5-(targetX+3.55)*.09;
+   frames.forEach(function(f,i){
+    if(i<=idx){f.material.emissive=new THREE.Color(i===idx?C.red:C.amber);
+     f.material.emissiveIntensity=i===idx?1.5:.65;}});
+   man.userData.armR.rotation.x=-1.15+Math.sin(t*7)*.18;
+   return idx>=3;
+  }
+  if(demo==='hit'){
+   beam.material.opacity=.2;
+   beam.position.set(-2.1,1.9,.2);beam.rotation.z=.72;beam.rotation.x=.2;
+   torch.rotation.y=.18;
+   frames[2].material.emissive=new THREE.Color(C.red);
+   frames[2].material.emissiveIntensity=1.8;
+   stamp.visible=true;pk.visible=true;
+   pk.position.y=.42+Math.sin(t*4)*.05;
+   return true;
+  }
+  beam.material.opacity=.09;
+  beam.position.set(-2.6+Math.sin(t*.8)*1.4,1.85,.25);
+  beam.rotation.z=.95+Math.sin(t*.8)*.25;beam.rotation.x=.22;
+  return false;};
+})();
+
+/* 10 bel alarm + kucing + meja analis */
+(function(){var g=station(9);
+ desk(g,1.5,.35,-.12,3.6);
+ monitor(g,1.25,1.03,-.05,-.06,1.85,logTex);
+ B(g,1.15,.05,.42,C.black,1.25,1.06,.78,0,.04);
+ chair(g,1.35,1.75,Math.PI);
+ personSeated(g,1.35,1.62,Math.PI);
+ var kb=knobBox(g,3.3,1.03,1.05,-.3,'SENSITIVITAS');kb.g.scale.setScalar(1.3);
+ var bl=bell(g,-.55,3.05,-1.7,1.25);
+ CY(g,.06,.06,3.0,M(C.steelD,.45),-1.05,1.5,-1.78);
+ var dome=cctvDome(g,-1.9,4.8,.7);
+ var theCat=cat(g);theCat.scale.setScalar(1.4);
+ var pk=packet(g,C.orange,'10.0.0.66 :22',.9);
+ updaters[9]=function(t){
+  var sens=window.__idsAct.sensitivity;
+  kb.knob.rotation.z=2.2-(sens/100)*4.4;
+  var phase=(t%8)/8,x=-3.1+phase*7.8;
+  theCat.position.set(x,0,2.35);theCat.rotation.y=0;
+  theCat.userData.legs.forEach(function(leg,i){
+   leg.rotation.z=Math.sin(t*7+(i%2)*Math.PI)*.5;});
+  theCat.userData.head.rotation.y=Math.sin(t*1.8)*.18;
+  var near=x>-.4&&x<1.9;
+  var alarm=near&&sens>38;
+  var startle=near&&sens>72;
+  theCat.position.y=startle?Math.abs(Math.sin(t*9))*.16:0;
+  bl.dome.rotation.z=alarm?Math.sin(t*18)*.2:0;
+  bl.lamp.material.emissiveIntensity=alarm?(Math.sin(t*11)>0?2.6:.4):.5;
+  dome.lamp.material.emissiveIntensity=alarm?2.2:.7;
+  pk.position.set(sens<38?-2.8+phase*6.4:4.9,.42,3.25);
+  pk.visible=sens<38;
+  return alarm;};
+})();
+
+/* 11 CCTV bel analis vs palang IPS + dinding SIEM */
+(function(){var g=station(10);
+ var pole=cctvPole(g,-3.7,2.5,3.7);pole.g.rotation.y=2.4;
+ desk(g,-2.7,.2,.25,2.5);
+ monitor(g,-2.85,1.03,-.15,.2,1.5,logTex);
+ chair(g,-2.55,1.35,Math.PI+.2);
+ personSeated(g,-2.55,1.22,Math.PI+.2);
+ var bl=bell(g,-1.15,3.0,-1.8,1.05);
+ var wall=grp(g,.65,0,-2.55);
+ B(wall,4.3,3.15,.18,C.graphite,0,2.35,0);
+ screenPlane(wall,4.0,2.85,siemTex,0,2.35,.11);
+ B(wall,.16,1.0,.16,C.steelD,-1.7,.5,0);B(wall,.16,1.0,.16,C.steelD,1.7,.5,0);
+ plate(g,'SIEM',1.0,.65,4.35,-2.35,'#0B2A44');
+ var ips=barrier(g,3.15,1.65,Math.PI/2,'IPS BLOKIR');
+ fence(g,3.15,-.9,3.4,Math.PI/2);
+ var pk=flowPackets(g,4,1.65);
+ var sus=pk[pk.length-1];
+ cable(g,[[-3.4,3.6,2.2],[-1.8,4.25,-.6],[.4,4.0,-2.2]],.035,M(C.cyan,.5,C.cyan,.5));
+ cable(g,[[1.8,3.6,-2.3],[2.7,2.4,-.4],[3.1,1.55,1.2]],.035,M(C.amber,.5,C.amber,.45));
+ updaters[10]=function(t){
+  var phase=(t%8)/8;
+  pk.slice(0,3).forEach(function(q,i){
+   q.position.x=-6+(((t*1.4+i*2.7)%8.6)+8.6)%8.6;
+   q.position.y=.42+Math.sin(t*3+i)*.03;});
+  var sx=phase<.5?-4.8+phase/.5*7.55:2.75;
+  sus.position.set(sx,.42,1.65);
+  var detected=sx>-2.4,blocked=phase>=.5;
+  ips.arm.rotation.z=blocked?-.05:-1.18;
+  ips.warn.material.emissiveIntensity=blocked?(Math.sin(t*10)>0?2.4:.5):.7;
+  bl.dome.rotation.z=detected?Math.sin(t*16)*.16:0;
+  bl.lamp.material.emissiveIntensity=detected?2.2:.5;
+  pole.cam.body.rotation.y=Math.sin(t*.65)*.38;
+  pole.cam.lamp.material.emissiveIntensity=detected?2.2:.8;
+  return detected;};
+})();
+
+/* 12 act penutup di panggung yang sama + perisai di rak */
+(function(){var g=station(11);
+ var rk=rack(g,.4,-1.75,-.12);
+ var sh=shield(g,.4,2.05,-.98,1.05);
+ var pole=cctvPole(g,-1.7,2.3,3.9);pole.g.rotation.y=.5;
+ var dome=cctvDome(g,2.3,4.85,.2);
+ var bl=bell(g,2.15,2.95,-2.1,.9);
+ rack(g,3.6,-2.5,-.3);rack(g,-4.2,-2.6,.22);
+ var pk=flowPackets(g,5,1.65);
+ pk[pk.length-1].children.forEach(function(ch){});
+ updaters[11]=function(t){
+  moveFlow(pk,t,1.25);
+  sh.position.y=2.05+Math.sin(t*1.5)*.06;
+  sh.rotation.y=Math.sin(t*.7)*.14;
+  pole.cam.body.rotation.y=Math.sin(t*.5)*.34;
+  pole.cam.lamp.material.emissiveIntensity=.85;
+  dome.lamp.material.emissiveIntensity=.8;
+  bl.lamp.material.emissiveIntensity=.45;
+  return false;};
+})();
+
+/* ===== transisi act: props fade + slide, kamera diam =====
+   Material tiap act di-clone sekali agar fade satu act tidak
+   memudarkan panggung tetap atau act lain (material kit bersama). */
+var actMats=[];
+stations.forEach(function(g){
+ var map={},list=[];
+ g.traverse(function(o){
+  if(!o.material||Array.isArray(o.material))return;
+  var src=o.material;
+  if(!map[src.uuid]){
+   map[src.uuid]=src.clone();
+   list.push({m:map[src.uuid],
+    o:src.opacity==null?1:src.opacity,
+    t:!!src.transparent,d:src.depthWrite});
+  }
+  o.material=map[src.uuid];
+ });
+ actMats.push(list);
+});
+function setActFade(i,f){
+ actMats[i].forEach(function(e){
+  e.m.opacity=e.o*f;
+  e.m.transparent=e.t||f<1;
+  e.m.depthWrite=f>=1?e.d:true;
+ });
+}
+var actTrans=null; /* {from,to,start} selama crossfade act */
+function finishActTrans(){
+ if(!actTrans)return;
+ var from=actTrans.from,to=actTrans.to;actTrans=null;
+ stations[from].visible=false;stations[from].position.y=0;setActFade(from,1);
+ stations[to].visible=true;stations[to].position.y=0;setActFade(to,1);
+}
+
+/* ===== kamera PERSPEKTIF TETAP: satu sudut terbaik untuk semua slide.
+   Posisi 3/4 dari kanan-depan-atas; look digeser kiri dari hero agar
+   panggung tampil di kanan dan panel teks kiri tidak menutup act.
+   Tidak ada gerak kamera saat ganti slide, idle sway, atau parallax.
+   Satu-satunya penyesuaian: aspek potret (viewport sempit) mundur
+   lebih jauh, sama persis untuk ke-12 slide. ===== */
+var CAM_POS=[6.9,4.6,12.4],CAM_LOOK=[-1.35,1.7,-.25];
+var cur=-1,viewW=innerWidth,viewH=innerHeight;
+key.position.set(7,11,9);key.target.position.set(0,1,0);
+fill.position.set(-5,5,7);
+alarmLight.position.set(.5,4.2,2.6);
+function frameCamera(){
+ var aspect=viewW/Math.max(1,viewH),look;
+ if(aspect<1.05){
+  camera.position.set(CAM_POS[0]*.35,CAM_POS[1]+1.1,CAM_POS[2]*1.5);
+  look=[0,CAM_LOOK[1]+.7,CAM_LOOK[2]];
+ }else{
+  camera.position.set(CAM_POS[0],CAM_POS[1],CAM_POS[2]);
+  look=CAM_LOOK.slice();
+ }
+ camera.lookAt(look[0],look[1],look[2]);
+ window.__idsCamera={position:camera.position.toArray(),look:look,
+  fov:camera.fov,aspect:aspect};
+}
+function goto(i){
+ var active=document.querySelectorAll('.slide')[i];if(!active)return;
+ var stageEl=active.querySelector('.stage3d');if(!stageEl)return;
+ if(renderer.domElement.parentElement!==stageEl)stageEl.appendChild(renderer.domElement);
+ renderer.domElement.setAttribute('aria-label',
+  'Visual 3D slide '+(i+1)+' dari 12: '+active.querySelector('h1,h2').textContent);
+ viewW=stageEl.clientWidth||innerWidth;viewH=stageEl.clientHeight||innerHeight;
+ renderer.setSize(viewW,viewH,false);
+ camera.aspect=viewW/viewH;camera.updateProjectionMatrix();
+ frameCamera(); /* kamera sama di semua slide: tidak disentuh transisi act */
+ if(i!==cur){
+  finishActTrans();
+  var prev=cur;cur=i;
+  if(i!==1)stageLights.forEach(function(f){f.material.emissiveIntensity=1.15;});
+  if(prev>=0&&!reduced){
+   stations[prev].visible=true;
+   stations[i].visible=true;
+   stations[i].position.y=-.32;setActFade(i,0);
+   actTrans={from:prev,to:i,start:performance.now()};
+  }else{
+   stations.forEach(function(g,j){
+    g.visible=j===i;g.position.y=0;setActFade(j,1);});
   }
  }
- // Kamera: terbang antar stasiun dalam satu dunia 3D, transisi halus antar slide, sway + parallax ringan
- var SHOTS=[
-  {p:[1.6,1.5,9.6],l:[-.4,-.1,0]},{p:[-2.2,1.7,9.6],l:[.2,-.2,0]},
-  {p:[0,2.2,9.6],l:[0,-.2,0]},{p:[2.6,1.4,9.6],l:[.2,-.2,0]},
-  {p:[-1.8,1.6,9.6],l:[0,0,0]},{p:[1.8,2.4,9.6],l:[0,-.3,0]},
-  {p:[0,1.5,9.6],l:[0,-.1,0]},{p:[-2.4,1.8,9.6],l:[.3,-.2,0]},
-  {p:[2.2,1.6,9.6],l:[0,-.2,0]},{p:[-1.6,1.9,9.6],l:[.2,-.2,0]},
-  {p:[1.7,1.5,9.6],l:[.2,-.2,0]},{p:[0,1.7,9.6],l:[0,-.1,0]}];
- var camPos=new THREE.Vector3(-7,3.4,19),camLook=new THREE.Vector3(0,0,0);
- var fromP=camPos.clone(),fromL=camLook.clone(),toP=camPos.clone(),toL=camLook.clone(),trans=1,transStart=0;
- var mouse={x:0,y:0},par={x:0,y:0};
- addEventListener('pointermove',function(e){mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1;});
- function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
- var cur=-1;
- function attach(){
-  var active=document.querySelector('.slide.active');if(!active)return;
-  var idx=[].indexOf.call(document.querySelectorAll('.slide'),active);
-  var stage=active.querySelector('.stage3d');if(!stage)return;
-  if(renderer.domElement.parentElement!==stage)stage.appendChild(renderer.domElement);
-  var w=stage.clientWidth,h=stage.clientHeight;
-  if(w&&h){renderer.setSize(w,h,false);if(camera){camera.aspect=w/h;camera.updateProjectionMatrix();}}
-  if(idx!==cur){cur=idx;
-   fromP.copy(camPos);fromL.copy(camLook);
-   toP.set(idx*18+SHOTS[idx].p[0]+1.1,SHOTS[idx].p[1],14.8);
-   toL.set(idx*18+SHOTS[idx].l[0]+1.1,SHOTS[idx].l[1]+.25,0);
-   bgTarget.set(BG[idx]);
-   trans=reduced?1:0;transStart=performance.now();
-   if(reduced){camPos.copy(toP);camLook.copy(toL);}}
+}
+window.__idsGoto=goto;
+addEventListener('resize',function(){goto(cur<0?0:cur);});
+var startIdx=0;
+document.querySelectorAll('.slide').forEach(function(el,i){
+ if(el.classList.contains('active'))startIdx=i;});
+goto(startIdx);
+
+var t0=performance.now();
+(function loop(now){
+ requestAnimationFrame(loop);
+ var t=reduced?2.4:(now-t0)/1000;
+ if(actTrans){
+  var p=(now-actTrans.start)/650;
+  if(p>=1)finishActTrans();
+  else{
+   var e=1-Math.pow(1-p,3); /* ease-out: act baru naik + muncul */
+   setActFade(actTrans.to,e);
+   stations[actTrans.to].position.y=-.32*(1-e);
+   setActFade(actTrans.from,1-e);
+   stations[actTrans.from].position.y=.22*e;
+  }
  }
- var obs=new MutationObserver(attach);
- document.querySelectorAll('.slide').forEach(function(el){obs.observe(el,{attributes:true,attributeFilter:['class']});});
- addEventListener('resize',attach);buildWorld();attach();
- var t0=performance.now();
- (function loop(now){requestAnimationFrame(loop);
-  var t=(now-t0)/1000;
-  if(trans<1){trans=Math.min(1,(now-transStart)/1900);var e=ease(trans);
-   camPos.lerpVectors(fromP,toP,e);camPos.y+=Math.sin(e*Math.PI)*1.15;camPos.z+=Math.sin(e*Math.PI)*2.6;
-   camLook.lerpVectors(fromL,toL,e);}
-  par.x+=(mouse.x-par.x)*.045;par.y+=(mouse.y-par.y)*.045;
-  if(camera){
-   camera.position.set(
-    camPos.x+(reduced?0:Math.sin(t*.32)*.34+par.x*.85),
-    camPos.y+(reduced?0:Math.sin(t*.45)*.16-par.y*.45),
-    camPos.z);
-   camera.lookAt(camLook.x+par.x*.35,camLook.y-par.y*.2,camLook.z);}
-  if(scene){scene.background.lerp(bgTarget,.04);scene.fog.color.copy(scene.background);}
-  if(keyLight){keyLight.position.set(camPos.x+6,9,8);keyLight.target.position.set(camPos.x,0,0);}
-  stations.forEach(function(st,i){st.visible=Math.abs(i*18-camPos.x)<42;});
-  anims.forEach(function(f){f(reduced?0:t);});
-  packets.forEach(function(p,k){p.rotation.x+=.02;p.rotation.y+=.03;
-   p.position.y+=Math.sin(t*2+k*2)*.0022;});
-  if(scene&&camera)renderer.render(scene,camera);})(performance.now());
+ var alarm=false;
+ if(actTrans&&updaters[actTrans.from])updaters[actTrans.from](t,now);
+ if(updaters[cur])alarm=!!updaters[cur](t,now);
+ alarmLight.intensity=alarm?(Math.sin(t*10)>0?1.15:.25):0;
+ renderer.render(scene,camera);
+})(performance.now());
 })();
 </script>
 </body></html>
