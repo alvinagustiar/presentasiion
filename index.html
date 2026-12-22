@@ -56,6 +56,26 @@ img{pointer-events:none;user-select:none}
 .split-art img{max-height:250px;object-fit:cover}
 .split-art.compact img{max-height:118px}
 @media (max-width:900px){.hero,.split{grid-template-columns:1fr}}
+.bigimg{width:100%;height:min(52vh,460px);object-fit:cover;display:block;border-radius:20px;border:1px solid var(--border-subtle);box-shadow:0 22px 48px rgba(29,99,184,.20)}
+.labels{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.labels span{font-weight:800;padding:10px 18px;border-radius:var(--radius-pill);background:#fff;border:1px solid var(--border-subtle);box-shadow:var(--shadow-soft)}
+.labels .b{border-left:8px solid var(--brand-primary)} .labels .s{border-left:8px solid var(--sensor-radar)}
+.labels .a{border-left:8px solid var(--alert-anomaly)} .labels .c{border-left:8px solid var(--alert-critical)}
+.flow.big .card{padding:34px 20px;text-align:center}
+.flow.big .icon{width:96px;height:96px;font-size:52px;border-radius:26px;margin:0 auto 16px}
+.flow.big h3{font-size:28px}
+.bars.tall{height:230px}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.matrix div{border-radius:18px;padding:26px;font-size:21px;font-weight:800;line-height:1.4;box-shadow:var(--shadow-soft)}
+.matrix small{display:block;font-size:15px;font-weight:600;opacity:.85;margin-top:4px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.vs .panel{border-radius:20px;padding:28px;box-shadow:var(--shadow-soft);border:1px solid var(--border-subtle);background:#fff}
+.vs .panel h3{font-size:26px;margin-bottom:12px}
+.vs .panel li{list-style:none;font-size:18px;padding:7px 0;color:#27465F}
+.vs .panel.sel{outline:3px solid var(--sensor-radar)}
+.slide.glass{background:rgba(255,255,255,.62)}
+.oneline{font-size:clamp(18px,2vw,23px);font-weight:700;color:#27465F;margin-top:14px}
+@media (max-width:900px){.vs,.matrix{grid-template-columns:1fr}.bigimg{height:38vh}}
 .slide.active{display:block;animation:in .5s ease both}
 .slide.demo{background:rgba(255,255,255,.76)}
 @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -143,6 +163,35 @@ nav .btn{padding:12px 22px;pointer-events:auto}
 body.hideui header,body.hideui nav,body.hideui #progress,body.hideui #notes{display:none}
 body.hideui main{padding:24px}
 @media (max-width:640px){header,nav{padding:14px 16px}main{padding:60px 16px 88px}.arrow{display:none}}
+/* Revisi anatomy visual 22 Des: visual melambangkan pembahasan, bukan daur ulang */
+#gateImg{transition:filter .5s ease}
+#gateImg.dark{filter:grayscale(.85) brightness(.55)}
+.road{position:relative;margin-top:22px;background:linear-gradient(180deg,#EAF3FA,#fff);border:1px solid var(--border-subtle);border-radius:20px;padding:44px 28px 30px;box-shadow:var(--shadow-soft);overflow:hidden}
+.road .lane{position:absolute;left:6%;right:6%;top:58%;height:10px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--traffic-normal) 0 34px,transparent 34px 58px);opacity:.55}
+.road .stops{position:relative;display:flex;justify-content:space-between;align-items:flex-end;text-align:center}
+.road .stop{width:24%}
+.road .stop .glyph{font-size:74px;line-height:1.1}
+.road .stop b{display:block;font-size:20px;margin-top:8px}
+.road .stop small{color:var(--text-muted);font-weight:600}
+.road .ring{width:118px;height:118px;margin:0 auto;border:6px solid var(--sensor-radar);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;background:rgba(14,165,233,.10);animation:ringpulse 2.2s infinite}
+@keyframes ringpulse{0%,100%{box-shadow:0 0 0 0 rgba(14,165,233,.35)}50%{box-shadow:0 0 0 22px rgba(14,165,233,0)}}
+.packet{position:absolute;top:calc(58% - 7px);width:24px;height:24px;border-radius:50%;background:var(--traffic-normal);box-shadow:0 4px 12px rgba(56,163,232,.55);animation:travel 4.5s linear infinite}
+.packet.p2{animation-delay:1.5s}.packet.p3{animation-delay:3s;background:var(--alert-anomaly)}
+@keyframes travel{from{left:7%}to{left:90%}}
+.doors{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.door{aspect-ratio:.72;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#DCE7F2,#B9CFE4);border:3px solid #9DBBD6;position:relative;transition:all .35s ease;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-weight:800;color:#47627A}
+.door::after{content:"";position:absolute;right:10px;top:48%;width:11px;height:11px;border-radius:50%;background:#47627A}
+.door.tried{background:linear-gradient(180deg,#FEF3C7,#FDE68A);border-color:var(--alert-anomaly);transform:translateY(-4px)}
+.door.open{background:linear-gradient(180deg,#FDECE8,#F6C6BC);border-color:var(--alert-critical);color:#9C2B1B}
+.mini-visual{font-size:64px;line-height:1.15;margin:6px 0 10px}
+.pulse-line{width:100%;height:74px}
+.matrix-wrap{margin-top:20px}
+.matrix-axis{display:grid;grid-template-columns:110px 1fr 1fr;gap:14px;align-items:stretch}
+.matrix-axis .ax{display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--text-muted);text-align:center}
+.matrix-axis .cell{border-radius:18px;padding:24px;font-size:21px;font-weight:800;line-height:1.4;box-shadow:var(--shadow-soft);transition:all .35s ease}
+.matrix-axis .cell small{display:block;font-size:15px;font-weight:600;opacity:.85;margin-top:4px}
+.matrix-axis .cell.dim{opacity:.38;transform:scale(.985)}
+.matrix-axis .cell.hot{outline:4px solid currentColor;transform:scale(1.02)}
 </style>
 </head>
 <body>
@@ -153,12 +202,12 @@ body.hideui main{padding:24px}
 
 <main id="deck">
 
-<section class="slide active" data-mode="1" data-note="Hari ini saya memaparkan IDS dengan visual bertahap agar alurnya mudah diikuti.">
+<section class="slide active" data-mode="1" data-note="Hari ini saya memaparkan IDS: sensor yang mengawasi lalu lintas jaringan dan membunyikan alarm saat ada yang mencurigakan. Firewall itu penjaga gerbang; IDS itu radar + CCTV di dalamnya. Visual: kota mini jaringan, gerbang firewall di kiri, ring radar IDS di tengah, server di kanan. Oranye = anomali, koral = ancaman kritis.">
   <div class="hero">
    <div>
-  <span class="kicker">Keamanan Data &amp; Informasi · Pemateri Minggu Depan</span>
+  <span class="kicker">Keamanan Data &amp; Informasi</span>
   <h1>Radar di Dalam<br>Jaringan: <span class="hl">IDS</span></h1>
-  <p class="lead" style="margin-top:20px">Intrusion Detection System — sensor yang mengawasi lalu lintas jaringan dan membunyikan alarm saat ada yang mencurigakan. Firewall itu penjaga gerbang; IDS itu radar + CCTV di dalamnya.</p>
+  <p class="lead" style="margin-top:18px">Sensor pengawas jaringan. Penyusup lewat, alarm bunyi.</p>
   <div class="names"><span>Alfin Agustiar Pratama</span><span>Ahlul Nazar Rajab Pulloh</span><span>Ahmad Rasidi</span></div>
   <div class="btnrow">
     <button class="btn primary" data-jump="2">Konsep →</button>
@@ -168,154 +217,153 @@ body.hideui main{padding:24px}
    </div>
    <figure class="hero-art">
      <img src="assets/hero.webp" alt="Diorama kota mini jaringan: gerbang firewall, menara radar IDS di tengah, paket biru mengalir, paket anomali oranye dan ancaman koral tertangkap ring radar, gedung server di kanan">
-     <figcaption>Kota mini jaringan kita — gerbang firewall → ring radar IDS → server. Oranye = anomali, koral = ancaman.</figcaption>
    </figure>
   </div>
-  <div class="palette" aria-label="Palet Warm Bright Blue">
-    <span style="background:#1D63B8;color:#fff">Brand<small>#1D63B8</small></span>
-    <span style="background:#38A3E8;color:#fff">Trafik normal<small>#38A3E8</small></span>
-    <span style="background:#0EA5E9;color:#fff">Radar sensor<small>#0EA5E9</small></span>
-    <span style="background:#F59E0B;color:#3A2703">Anomali<small>#F59E0B</small></span>
-    <span style="background:#E85D4A;color:#fff">Kritis<small>#E85D4A</small></span>
-    <span style="background:#FEF3C7;color:#92400E">Callout<small>#FEF3C7</small></span>
+  <div class="palette" aria-label="Bahasa warna deck">
+    <span style="background:#38A3E8;color:#fff">Biru<small>trafik normal</small></span>
+    <span style="background:#0EA5E9;color:#fff">Cyan<small>sensor / radar</small></span>
+    <span style="background:#F59E0B;color:#3A2703">Oranye<small>anomali</small></span>
+    <span style="background:#E85D4A;color:#fff">Koral<small>serangan kritis</small></span>
   </div>
 </section>
 
-<section class="slide" data-mode="1" data-note="Firewall menjaga pintu masuk, tapi kita tetap perlu mata di dalam jaringan.">
+<section class="slide" data-mode="1" data-note="Firewall menyaring siapa yang boleh masuk di gerbang. Tapi kalau penyusup sudah lolos, atau ancaman datang dari dalam, tanpa IDS geraknya tak terlihat: port scan dan penyusupan berjalan tanpa alarm. Dengan sensor IDS, tiap paket di lorong terbaca dan pola serangan jadi alarm + bukti log. Analogi: firewall = satpam di gerbang, IDS = CCTV + alarm di tiap lorong.">
   <span class="kicker">02 · Mengapa IDS?</span>
-  <h2>Gerbang terkunci,<br>lorongnya <span class="hl">gelap</span></h2>
-  <p class="lead">Firewall menyaring siapa yang boleh masuk. Tapi kalau penyusup sudah lolos — atau ancaman datang dari dalam — siapa yang melihat?</p>
-  <div class="btnrow">
+  <h2>Gerbang terkunci, lorongnya <span class="hl">gelap</span></h2>
+  <img class="bigimg dark" id="gateImg" style="margin-top:18px" src="assets/gate.webp" alt="Gerbang firewall biru di kiri, lorong gedung dengan CCTV dan sensor radar mengawasi paket data, satu paket anomali oranye terdeteksi">
+  <div class="btnrow" style="align-items:center">
     <button class="btn on" id="baBefore">Firewall saja</button>
-    <button class="btn" id="baAfter">Firewall + sensor IDS</button>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="icon">🚪</div><h3 id="baTitle1">Gerbang terjaga</h3><p id="baText1">Pintu masuk disaring berdasarkan aturan: port mana yang dibuka, alamat mana yang ditolak.</p></div>
-    <div class="card"><div class="icon" id="baIcon2">🌑</div><h3 id="baTitle2">Lorong tanpa CCTV</h3><p id="baText2">Begitu seseorang di dalam, geraknya tak terlihat. Port scan dan penyusupan berjalan tanpa alarm.</p></div>
-  </div>
-  <div class="split">
-    <div class="callout" style="margin-top:0"><b>Analogi singkat:</b> firewall = satpam di gerbang, IDS = CCTV + alarm di tiap lorong. Keduanya beda tugas, saling melengkapi.</div>
-    <figure class="split-art compact"><img src="assets/gate.webp" alt="Gerbang firewall biru di kiri, lorong gedung dengan CCTV dan sensor radar mengawasi paket data, satu paket anomali oranye terdeteksi">
-    <figcaption>Gerbang terjaga saja tidak cukup — lorongnya juga harus terpantau.</figcaption></figure>
+    <button class="btn" id="baAfter">Firewall + IDS</button>
+    <span class="oneline" style="margin:0"><span id="baIcon2">🌑</span> <span id="baTitle2">Lorong tanpa CCTV</span> — <span id="baText2" style="font-weight:600">penyusup di dalam tak terlihat.</span></span>
   </div>
 </section>
 
-<section class="slide" data-mode="1" data-note="IDS fokus mendeteksi dan mencatat bukti, bukan langsung memutus koneksi.">
-  <span class="kicker">03 · Definisi &amp; Peran Inti</span>
-  <h2>Tiga tahap kerja IDS <span class="kicker" style="margin:0;vertical-align:middle">Passive</span></h2>
-  <p class="lead">Klik tiap tahap untuk melihat fungsi dan contoh output log-nya.</p>
-  <div class="flow">
-    <button class="card stage sel" data-stage="0"><div class="icon">📡</div><h3>1 · Capture</h3><p>Menyalin &amp; membaca paket yang melintas.</p></button>
+<section class="slide" data-mode="1" data-note="Tiga tahap kerja IDS. Capture: menyalin dan membaca paket yang melintas. Analyze: membandingkan paket dengan signature dan baseline perilaku normal. Alert: mencatat bukti dan memberi peringatan ke admin. IDS bersifat passive: fokus mendeteksi dan mencatat, bukan langsung memutus koneksi.">
+  <span class="kicker">03 · Cara Kerja</span>
+  <h2>Tangkap. Analisis. <span class="hl">Alarm.</span></h2>
+  <div class="flow big">
+    <button class="card stage sel" data-stage="0"><div class="icon">📡</div><h3>Capture</h3><p>salin paket lewat</p></button>
     <div class="arrow">→</div>
-    <button class="card stage" data-stage="1"><div class="icon">🔍</div><h3>2 · Analyze</h3><p>Membandingkan paket dengan pola &amp; perilaku normal.</p></button>
+    <button class="card stage" data-stage="1"><div class="icon">🔍</div><h3>Analyze</h3><p>bandingkan pola</p></button>
     <div class="arrow">→</div>
-    <button class="card stage" data-stage="2"><div class="icon">🚨</div><h3>3 · Alert</h3><p>Mencatat bukti &amp; memberi peringatan ke admin.</p></button>
+    <button class="card stage" data-stage="2"><div class="icon">🚨</div><h3>Alert</h3><p>catat + peringatkan</p></button>
   </div>
   <div class="log" id="stageLog"></div>
 </section>
 
-<section class="slide demo" data-mode="1" data-note="Ini gambaran dasar trafik normal yang setiap detik melintas.">
-  <span class="kicker">04 · Anatomi Alur Trafik</span>
-  <h2>Kota mini, <span class="hl-sky">paket biru</span> mengalir</h2>
-  <p class="lead">Di latar belakang: diorama jaringan kita. Paket normal (biru terang) berjalan dari gerbang firewall, melewati ring radar IDS, menuju server. Tekan tombol <b>1</b> kapan pun untuk kembali ke mode ini.</p>
-  <div class="grid">
-    <div class="card"><div class="icon">🚪</div><h3>Gerbang = Firewall</h3><p>Titik saring pertama di tepi jaringan.</p></div>
-    <div class="card"><div class="icon">📡</div><h3>Ring radar = Sensor IDS</h3><p>Memindai semua paket yang lewat di jalurnya.</p></div>
-    <div class="card"><div class="icon">🖥️</div><h3>Gedung = Server &amp; host</h3><p>Tujuan akhir trafik — yang kita lindungi.</p></div>
+<section class="slide demo glass" data-mode="1" data-note="Ini diorama jaringan kita di latar belakang (Three.js Mode 1). Paket normal biru terang berjalan dari gerbang firewall, melewati ring radar IDS, menuju server. Tekan tombol 1 kapan pun untuk kembali ke mode trafik normal ini.">
+  <span class="kicker">04 · Alur Trafik</span>
+  <h2>Paket biru <span class="hl-sky">mengalir</span> melewati radar</h2>
+  <div class="road" role="img" aria-label="Diagram alur: paket biru berjalan dari gerbang firewall, melewati ring sensor IDS, sampai ke gedung server">
+    <div class="lane"></div><div class="packet"></div><div class="packet p2"></div><div class="packet p3"></div>
+    <div class="stops">
+      <div class="stop"><div class="glyph">🚪</div><b>Gerbang</b><small>firewall menyaring</small></div>
+      <div class="stop"><div class="ring">📡</div><b>Ring Sensor</b><small>IDS membaca tiap paket</small></div>
+      <div class="stop"><div class="glyph">🖥️</div><b>Server</b><small>tujuan paket</small></div>
+    </div>
   </div>
+  <p class="oneline">Paket oranye ikut terbaca — di situlah alarm lahir.</p>
 </section>
 
-<section class="slide" data-mode="3" data-note="Cepat dan presisi untuk ancaman yang polanya sudah dikenal.">
-  <span class="kicker crit">05 · Signature-Based Detection</span>
+<section class="slide" data-mode="3" data-note="Signature-based: setiap serangan yang sudah dikenal punya pola khas (signature) di database aturan. Paket masuk dibandingkan satu-satu; cocok = alarm. Cepat dan presisi untuk ancaman yang polanya sudah dikenal, seperti mencocokkan sidik jari di TKP dengan database kepolisian. Kelemahannya: buta terhadap serangan baru yang belum tercatat.">
+  <span class="kicker crit">05 · Signature-Based</span>
   <h2>Cocokkan <span class="hl-coral">sidik jari</span> serangan</h2>
-  <p class="lead">Setiap serangan yang sudah dikenal punya pola khas (signature) di database aturan. Paket masuk dibandingkan satu-satu — klik untuk mencocokkan paket mencurigakan.</p>
-  <div class="btnrow"><button class="btn coral" id="matchBtn">▶ Cocokkan paket mencurigakan</button></div>
   <div class="split">
-    <div class="log" id="matchLog" style="margin-top:0"><span class="ok">[sensor]</span> menunggu paket… database berisi 48.210 signature aktif.</div>
-    <figure class="split-art"><img src="assets/signature.webp" alt="Sidik jari koral hasil pindaian radar biru dicocokkan ke deretan kartu database, kartu yang cocok menyala koral di samping lampu alarm oranye">
-    <figcaption>Sidik jari serangan dicocokkan ke database — yang cocok langsung menyala.</figcaption></figure>
+    <div>
+      <div class="btnrow" style="margin-top:0"><button class="btn coral" id="matchBtn">▶ Cocokkan paket mencurigakan</button></div>
+      <div class="log" id="matchLog"><span class="ok">[sensor]</span> menunggu paket… 48.210 signature aktif.</div>
+      <p class="oneline">Pola dikenal → cocok → alarm.</p>
+    </div>
+    <figure class="split-art"><img style="max-height:440px;height:440px;object-fit:cover" src="assets/signature.webp" alt="Sidik jari koral hasil pindaian radar biru dicocokkan ke deretan kartu database, kartu yang cocok menyala koral di samping lampu alarm oranye"></figure>
   </div>
-  <div class="callout"><b>Analogi singkat:</b> seperti mencocokkan sidik jari di TKP dengan database kepolisian — cepat &amp; presisi, asal pelakunya pernah tercatat.</div>
 </section>
 
-<section class="slide" data-mode="2" data-note="Menangkap perilaku menyimpang walau belum ada di daftar aturan.">
-  <span class="kicker warn">06 · Anomaly-Based Detection</span>
+<section class="slide" data-mode="2" data-note="Anomaly-based: IDS mempelajari baseline trafik normal. Lonjakan yang melewati ambang (threshold) berubah oranye dan memicu alarm, walau polanya belum dikenal. Geser slider: ambang terlalu tinggi membuat serangan lolos (false negative), ambang terlalu rendah menandai trafik ramai yang wajar (false positive).">
+  <span class="kicker warn">06 · Anomaly-Based</span>
   <h2>Yang <span class="hl-amber">menyimpang</span> dari kebiasaan</h2>
-  <p class="lead">IDS mempelajari baseline trafik normal. Geser ambang (threshold): lonjakan yang melewatinya berubah oranye dan memicu alarm — walau polanya belum dikenal.</p>
   <div class="sliderbox">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-      <b>Ambang alarm</b><span class="val" id="thVal">70%</span>
+      <b style="font-size:19px">Ambang alarm</b><span class="val" id="thVal">70%</span>
     </div>
     <input type="range" id="thSlider" min="20" max="100" value="70" aria-label="Ambang alarm">
-    <div class="bars" id="bars"></div>
-    <p class="muted" id="thMsg" style="margin-top:14px"></p>
+    <div class="bars tall" id="bars"></div>
+    <p class="oneline" id="thMsg"></p>
   </div>
 </section>
 
-<section class="slide" data-mode="1" data-note="Keduanya saling melengkapi; jarang dipakai salah satu saja.">
-  <span class="kicker">07 · Perbandingan Cepat</span>
-  <h2>Dua metode, <span class="hl">saling menutup celah</span></h2>
+<section class="slide" data-mode="1" data-note="Perbandingan dua metode. Signature: sangat cepat dan presisi, tapi buta terhadap zero-day dan perlu update database. Anomaly: bisa menangkap zero-day dari penyimpangan perilaku, tapi perlu baseline dan tuning berat, rawan false positive. Keduanya saling melengkapi; jarang dipakai salah satu saja.">
+  <span class="kicker">07 · Dua Metode</span>
+  <h2>Saling <span class="hl">menutup celah</span></h2>
   <div class="btnrow">
-    <button class="btn on" id="scKnown">Skenario: Known Exploit</button>
-    <button class="btn" id="scZero">Skenario: Zero-Day Probe</button>
+    <button class="btn on" id="scKnown">Known Exploit</button>
+    <button class="btn" id="scZero">Zero-Day Probe</button>
   </div>
-  <table>
-    <tr><th></th><th>Signature-Based</th><th>Anomaly-Based</th></tr>
-    <tr><td><b>Kecepatan</b></td><td data-col="sig">Sangat cepat, cocok = alarm</td><td data-col="ano">Perlu baseline &amp; tuning</td></tr>
-    <tr><td><b>Zero-day</b></td><td data-col="sig">Buta — pola belum ada di database</td><td data-col="ano">Bisa menangkap dari penyimpangan</td></tr>
-    <tr><td><b>Beban tuning</b></td><td data-col="sig">Ringan, update signature berkala</td><td data-col="ano">Berat, rawan false positive</td></tr>
-  </table>
-  <p class="lead" id="scMsg" style="margin-top:20px"></p>
+  <div class="vs">
+    <div class="panel" id="panelSig"><div class="mini-visual">🖐️🔍</div><h3>Signature</h3><ul>
+      <li>⚡ Sangat cepat</li><li>🎯 Presisi, pola dikenal</li><li>🙈 Buta zero-day</li></ul></div>
+    <div class="panel" id="panelAno"><svg class="pulse-line" viewBox="0 0 300 74" aria-hidden="true"><polyline points="0,52 40,50 70,54 100,48 130,52 160,50 185,52 205,10 225,62 245,18 265,52 300,50" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Anomaly</h3><ul>
+      <li>👀 Tangkap yang baru</li><li>🧠 Belajar baseline</li><li>🔔 Rawan alarm palsu</li></ul></div>
+  </div>
+  <p class="oneline" id="scMsg"></p>
 </section>
 
-<section class="slide demo" data-mode="4" data-note="NIDS memantau antar-perangkat; HIDS memantau aktivitas di dalam mesin.">
+<section class="slide" data-mode="4" data-note="NIDS (Network IDS): sensor di jalur utama jaringan, melihat trafik antar-perangkat sekaligus, satu sensor untuk banyak host. HIDS (Host IDS): agen terpasang di dalam server, melihat file, proses, dan log di mesin itu, termasuk yang tak terlihat dari jaringan. Kamera latar Mode 4 zoom ke node server.">
   <span class="kicker">08 · NIDS vs HIDS</span>
-  <h2>Sensor di <span class="hl">jalur</span> atau di <span class="hl-sky">mesin</span>?</h2>
-  <p class="lead">Kamera latar sekarang zoom ke node server (Mode 4). Dua penempatan sensor, dua sudut pandang:</p>
-  <div class="grid">
-    <div class="card"><div class="icon">🌐</div><h3>NIDS — Network IDS</h3><p>Sensor di jalur utama jaringan. Melihat trafik antar-perangkat sekaligus, satu sensor untuk banyak host.</p></div>
-    <div class="card"><div class="icon">🖥️</div><h3>HIDS — Host IDS</h3><p>Agen terpasang di dalam server. Melihat file, proses, dan log di mesin itu — termasuk yang tak terlihat dari jaringan.</p></div>
+  <h2>Sensor di <span class="hl">jalur</span>, atau di <span class="hl-sky">mesin</span>?</h2>
+  <img class="bigimg" style="margin-top:18px" src="assets/nids-hids.webp" alt="Kiri: menara radar NIDS mengawasi jalan jaringan antar gedung. Kanan: chip sensor HIDS di dalam gedung server mengawasi file dan proses.">
+  <div class="labels">
+    <span class="s">🌐 NIDS — antar-perangkat</span>
+    <span class="b">🖥️ HIDS — di dalam server</span>
   </div>
 </section>
 
-<section class="slide demo" data-mode="2" data-note="Di sini terlihat bedanya alarm anomali bertahap dan intrusi kritis.">
-  <span class="kicker warn">09 · Live Demo Simulasi Serangan</span>
+<section class="slide demo glass" data-mode="2" data-note="Live demo di kota mini latar belakang. Mode 2 port scan: satu alamat menyentuh 40 port dalam 3 detik, jauh di atas baseline, alarm anomali bertahap. Mode 3 signature hit: payload cocok pola reverse-shell, intrusi kritis, admin dipanggil. Tombol H menyembunyikan HUD.">
+  <span class="kicker warn">09 · Live Demo</span>
   <h2>Lihat alarmnya <span class="hl-amber">bekerja</span></h2>
-  <p class="lead">Jalankan dua skenario di kota mini latar belakang. Tombol <b>H</b> menyembunyikan HUD kalau mau layar bersih.</p>
   <div class="btnrow">
-    <button class="btn amber" id="demoScan">▶ Mode 2 · Port Scan</button>
-    <button class="btn coral" id="demoHit">▶ Mode 3 · Signature Hit</button>
-    <button class="btn" id="demoReset">↺ Trafik normal</button>
+    <button class="btn amber" id="demoScan">▶ Port Scan</button>
+    <button class="btn coral" id="demoHit">▶ Signature Hit</button>
+    <button class="btn" id="demoReset">↺ Normal</button>
   </div>
-  <div class="log" id="demoLog"><span class="ok">[ids]</span> sensor aktif · memantau jalur utama…</div>
+  <div class="split" style="align-items:start">
+    <div class="log" id="demoLog" style="margin-top:0"><span class="ok">[ids]</span> sensor aktif · memantau jalur utama…</div>
+    <div>
+      <div class="doors" id="doors" role="img" aria-label="Sepuluh pintu port: port scan mencoba semuanya berurutan, pintu terbuka menyala koral"></div>
+      <p class="oneline" style="font-size:17px">Port scan = orang asing mencoba semua pintu.</p>
+    </div>
+  </div>
 </section>
 
-<section class="slide" data-mode="1" data-note="Tantangan utamanya menjaga keseimbangan akurasi dan beban analis.">
-  <span class="kicker">10 · False Positive, False Negative &amp; Tuning</span>
+<section class="slide" data-mode="1" data-note="Empat hasil deteksi. True positive: serangan tertangkap. False positive: alarm palsu pada trafik normal. False negative: serangan lolos diam-diam, paling berbahaya. True negative: normal dan diam. Geser sensitivitas: terlalu longgar false negative naik; terlalu peka alarm palsu membanjir dan analis kelelahan (alert fatigue). Tuning menjaga titik seimbang.">
+  <span class="kicker">10 · Tuning</span>
   <h2>Terlalu peka pun <span class="hl">bermasalah</span></h2>
-  <table>
-    <tr><th></th><th>Memang serangan</th><th>Trafik normal</th></tr>
-    <tr><td><b>Alarm bunyi</b></td><td>✅ True Positive</td><td>⚠️ False Positive — alarm palsu</td></tr>
-    <tr><td><b>Alarm diam</b></td><td>❌ False Negative — lolos!</td><td>✅ True Negative</td></tr>
-  </table>
-  <div class="sliderbox">
+  <div class="matrix-wrap"><div class="matrix-axis">
+    <div class="ax"></div><div class="ax">🔔 Alarm bunyi</div><div class="ax">🔕 Alarm diam</div>
+    <div class="ax">🦹 Serangan</div>
+    <div class="cell" id="cellTP" style="background:#E3F0FC;color:#1D63B8">✅ Tertangkap<small>true positive</small></div>
+    <div class="cell" id="cellFN" style="background:#FDECE8;color:#9C2B1B">❌ Lolos!<small>false negative · paling bahaya</small></div>
+    <div class="ax">🧑 Normal</div>
+    <div class="cell" id="cellFP" style="background:#FEF3C7;color:#92400E">⚠️ Alarm palsu<small>false positive · kucing lewat</small></div>
+    <div class="cell" id="cellTN" style="background:#EBF2F7;color:#47627A">😌 Aman<small>true negative</small></div>
+  </div></div>
+  <div class="sliderbox" style="margin-top:16px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-      <b>Sensitivitas sensor</b><span class="val" id="sensVal">50%</span>
+      <b style="font-size:19px">Sensitivitas</b><span class="val" id="sensVal">50%</span>
     </div>
     <input type="range" id="sensSlider" min="0" max="100" value="50" aria-label="Sensitivitas sensor">
-    <p class="muted" id="sensMsg" style="margin-top:10px"></p>
+    <p class="oneline" id="sensMsg" style="margin-top:4px"></p>
   </div>
 </section>
 
-<section class="slide" data-mode="1" data-note="Nilai IDS maksimal saat terhubung ke korelasi log dan respons.">
-  <span class="kicker">11 · Integrasi: IDS, IPS &amp; SIEM</span>
+<section class="slide" data-mode="1" data-note="Nilai IDS maksimal saat terhubung ke korelasi log dan respons. Sensor IDS mendeteksi dan mencatat bukti, log/SIEM mengumpulkan dan mengorelasikan dari banyak sumber, analis melakukan triage, IPS bisa memblokir otomatis. Bedanya: IDS alert only, koneksi tidak diputus; IPS auto-block, cepat tapi salah blokir bisa mengganggu layanan sah.">
+  <span class="kicker">11 · IDS · IPS · SIEM</span>
   <h2>Dari alarm jadi <span class="hl">respons</span></h2>
-  <div class="flow">
-    <div class="card"><div class="icon">📡</div><h3>Sensor IDS</h3><p>Mendeteksi &amp; mencatat bukti.</p></div>
+  <div class="flow big">
+    <div class="card"><div class="icon">📡</div><h3>Sensor</h3><p>deteksi + bukti</p></div>
     <div class="arrow">→</div>
-    <div class="card"><div class="icon">🗂️</div><h3>Log / SIEM</h3><p>Mengumpulkan &amp; mengorelasikan log dari banyak sumber.</p></div>
+    <div class="card"><div class="icon">🗂️</div><h3>SIEM</h3><p>korelasi log</p></div>
     <div class="arrow">→</div>
-    <div class="card"><div class="icon">🛡️</div><h3>Triage / IPS</h3><p>Analis menilai; IPS bisa memblokir otomatis.</p></div>
+    <div class="card"><div class="icon">🛡️</div><h3>IPS</h3><p>blokir / triage</p></div>
   </div>
   <div class="btnrow">
     <button class="btn on" id="intAlert">Alert Only (IDS)</button>
@@ -324,20 +372,19 @@ body.hideui main{padding:24px}
   <div class="log" id="intLog"></div>
 </section>
 
-<section class="slide" data-mode="1" data-note="Visualisasi membantu menyamakan mental model sebelum ke tool nyata.">
-  <span class="kicker">12 · Kesimpulan &amp; Rencana Lanjutan</span>
-  <h2>Tiga hal yang <span class="hl">dibawa pulang</span></h2>
-  <div class="grid">
-    <div class="card"><div class="icon">📡</div><h3>1 · IDS = mata di dalam</h3><p>Firewall menjaga gerbang; IDS mengawasi lorong dan membunyikan alarm.</p></div>
-    <div class="card"><div class="icon">🧩</div><h3>2 · Dua metode, satu tim</h3><p>Signature presisi untuk yang dikenal, anomaly menangkap yang menyimpang.</p></div>
-    <div class="card"><div class="icon">⚖️</div><h3>3 · Tuning itu kunci</h3><p>Seimbang antara menangkap serangan dan tidak membanjiri analis alarm palsu.</p></div>
+<section class="slide" data-mode="1" data-note="Tiga takeaway: IDS adalah mata di dalam jaringan, firewall menjaga gerbang. Dua metode satu tim: signature presisi untuk yang dikenal, anomaly menangkap yang menyimpang. Tuning adalah kunci keseimbangan. Langkah lanjut: praktik tool nyata seperti Snort atau Suricata di lab. Terima kasih, sesi tanya jawab dibuka.">
+  <span class="kicker">12 · Kesimpulan</span>
+  <h2>Tiga hal <span class="hl">dibawa pulang</span></h2>
+  <div class="flow big">
+    <div class="card"><div class="icon">📡</div><h3>Mata di dalam</h3><p>gerbang ≠ lorong</p></div>
+    <div class="card"><div class="icon">🧩</div><h3>Dua metode, satu tim</h3><p>dikenal + menyimpang</p></div>
+    <div class="card"><div class="icon">⚖️</div><h3>Tuning kunci</h3><p>peka, tapi tak berisik</p></div>
   </div>
-  <p class="lead" style="margin-top:26px">Langkah lanjut: praktik tool nyata (mis. Snort/Suricata) di lab. Terima kasih — <b>sesi tanya jawab dibuka</b> 🙋</p>
+  <p class="oneline" style="font-size:26px;margin-top:26px">Terima kasih — <span class="hl">tanya jawab dibuka</span> 🙋</p>
   <div class="btnrow">
     <button class="btn primary" id="resetCam">↺ Reset kamera</button>
-    <button class="btn" data-jump="0">Kembali ke judul</button>
+    <button class="btn" data-jump="0">Ke judul</button>
   </div>
-  <p class="muted" style="margin-top:18px">Hotkey: ←/→ pindah slide · 1–4 mode Three.js · H sembunyikan HUD · N catatan pemateri · O daftar slide · F fullscreen</p>
 </section>
 
 </main>
@@ -409,11 +456,12 @@ document.addEventListener("touchend",function(e){
 var baB=document.getElementById("baBefore"),baA=document.getElementById("baAfter");
 function ba(after){
   baB.classList.toggle("on",!after);baA.classList.toggle("on",after);
+  document.getElementById("gateImg").classList.toggle("dark",!after);
   document.getElementById("baIcon2").textContent=after?"📡":"🌑";
   document.getElementById("baTitle2").textContent=after?"Lorong terpantau radar":"Lorong tanpa CCTV";
   document.getElementById("baText2").textContent=after
-    ?"Sensor IDS membaca tiap paket di jalur: port scan & pola serangan langsung jadi alarm + bukti log."
-    :"Begitu seseorang di dalam, geraknya tak terlihat. Port scan dan penyusupan berjalan tanpa alarm.";
+    ?"tiap paket terbaca, serangan jadi alarm."
+    :"penyusup di dalam tak terlihat.";
 }
 baB.onclick=function(){ba(false);};baA.onclick=function(){ba(true);};
 
@@ -453,8 +501,8 @@ function thUpdate(){
     var o=v>th;barDivs[i].classList.toggle("over",o);if(o)over++;
   });
   document.getElementById("thMsg").textContent=over===0
-    ?"Ambang terlalu tinggi — lonjakan serangan ikut lolos tanpa alarm (false negative)."
-    :over+" lonjakan melewati ambang → alarm anomali. "+(th<45?"Tapi ambang serendah ini juga menandai trafik ramai yang wajar.":"Ambang segini menangkap lonjakan tak wajar tanpa terlalu berisik.");
+    ?"⚠️ Terlalu tinggi — serangan ikut lolos."
+    :"🔔 "+over+" lonjakan → alarm anomali."+(th<45?" Tapi trafik wajar ikut tertandai.":"");
 }
 thSlider.addEventListener("input",thUpdate);thUpdate();
 
@@ -462,30 +510,40 @@ thSlider.addEventListener("input",thUpdate);thUpdate();
 var scK=document.getElementById("scKnown"),scZ=document.getElementById("scZero"),scMsg=document.getElementById("scMsg");
 function scenario(zero){
   scK.classList.toggle("on",!zero);scZ.classList.toggle("on",zero);
-  [].forEach.call(document.querySelectorAll("td[data-col]"),function(td){
-    td.classList.toggle("hit",td.dataset.col===(zero?"ano":"sig"));
-  });
+  document.getElementById("panelSig").classList.toggle("sel",!zero);
+  document.getElementById("panelAno").classList.toggle("sel",zero);
   scMsg.innerHTML=zero
-    ?"Serangan <b>zero-day</b> belum punya signature — di sinilah <span class='hl-amber'><b>anomaly-based</b></span> yang menangkapnya dari perilaku menyimpang."
-    :"Eksploit yang <b>sudah dikenal</b> paling cepat &amp; presisi ditangkap <span class='hl-coral'><b>signature-based</b></span> — cocok pola, langsung alarm.";
+    ?"Zero-day belum punya pola → <span class='hl-amber'><b>anomaly</b></span> yang menangkap."
+    :"Pola sudah dikenal → <span class='hl-coral'><b>signature</b></span>, cocok = alarm.";
 }
 scK.onclick=function(){scenario(false);};scZ.onclick=function(){scenario(true);};scenario(false);
 
 /* Slide 9: demo */
 var demoLog=document.getElementById("demoLog");
+var doorsEl=document.getElementById("doors"),doorEls=[];
+[21,22,23,25,53,80,110,443,3306,8080].forEach(function(port){
+  var d=document.createElement("div");d.className="door";d.textContent=port;
+  doorsEl.appendChild(d);doorEls.push(d);
+});
+function doorsReset(){doorEls.forEach(function(d){d.className="door";});}
 function dlog(html){demoLog.innerHTML+=html;demoLog.scrollTop=demoLog.scrollHeight;}
 document.getElementById("demoScan").onclick=function(){
-  setMode(2);demoLog.innerHTML='<span class="ok">[ids]</span> memantau jalur utama…';
+  setMode(2);doorsReset();demoLog.innerHTML='<span class="ok">[ids]</span> memantau jalur utama…';
+  doorEls.forEach(function(d,i){setTimeout(function(){
+    d.classList.add("tried");
+    if(i===5||i===7)d.classList.add("open");
+  },350+i*260);});
   setTimeout(function(){dlog('<br><span class="warn">[anomali]</span> 203.0.113.7 menyentuh 40 port dalam 3 detik — jauh di atas baseline.');},700);
   setTimeout(function(){dlog('<br><span class="warn">[alert]</span> dugaan <b>port scan</b> · alarm anomali bertahap · bukti dicatat.');},1500);
 };
 document.getElementById("demoHit").onclick=function(){
-  setMode(3);demoLog.innerHTML='<span class="ok">[ids]</span> memantau jalur utama…';
+  setMode(3);doorsReset();doorEls[7].classList.add("open");
+  demoLog.innerHTML='<span class="ok">[ids]</span> memantau jalur utama…';
   setTimeout(function(){dlog('<br><span class="warn">[paket]</span> payload dari 198.51.100.23 cocok dengan pola berbahaya…');},700);
   setTimeout(function(){dlog('<br><span class="crit">[alert]</span> <b>SIGNATURE HIT</b> SID 2024897 · intrusi kritis · admin dipanggil sekarang.');},1500);
 };
 document.getElementById("demoReset").onclick=function(){
-  setMode(1);demoLog.innerHTML='<span class="ok">[ids]</span> trafik kembali normal · sensor tetap memantau…';
+  setMode(1);doorsReset();demoLog.innerHTML='<span class="ok">[ids]</span> trafik kembali normal · sensor tetap memantau…';
 };
 
 /* Slide 10: sensitivity */
@@ -494,9 +552,15 @@ function sensUpdate(){
   var v=parseInt(sens.value,10);
   document.getElementById("sensVal").textContent=v+"%";
   document.getElementById("sensMsg").textContent=
-    v<30?"Terlalu longgar: serangan pelan lolos diam-diam (false negative naik).":
-    v>75?"Terlalu peka: alarm palsu membanjir, analis kelelahan (alert fatigue) dan alarm asli ikut terabaikan.":
-    "Zona seimbang: serangan tertangkap, alarm palsu masih terkendali. Tuning berkala menjaga titik ini.";
+    v<30?"⚠️ Terlalu longgar — serangan lolos diam-diam.":
+    v>75?"🔔 Terlalu peka — alarm palsu membanjir.":
+    "✅ Seimbang — tertangkap, tak berisik.";
+  var hot=v<30?"cellFN":(v>75?"cellFP":"cellTP");
+  ["cellTP","cellFP","cellFN","cellTN"].forEach(function(id){
+    var el=document.getElementById(id);
+    el.classList.toggle("hot",id===hot);
+    el.classList.toggle("dim",id!==hot&&id!=="cellTN");
+  });
 }
 sens.addEventListener("input",sensUpdate);sensUpdate();
 
