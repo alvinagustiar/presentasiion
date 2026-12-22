@@ -1,34 +1,27 @@
 # Presentasi IDS — Intrusion Detection System
 
-Presentasi web interaktif untuk mata kuliah **Keamanan Data & Informasi**, tema **IDS (Intrusion Detection System)**.
-Dibuat beginner-friendly: analogi sederhana, simulasi paket data, studi kasus port scanning, dan kuis penutup.
-Latar 3D jaringan dibuat dengan **Three.js**.
+Presentasi web interaktif 12 slide untuk mata kuliah **Keamanan Data & Informasi**, tema **IDS**.
+Dibangun mengikuti pedoman master spec: palet **Warm Bright Blue** (`#F4F8FB` canvas, `#1D63B8` brand,
+`#38A3E8` trafik normal, `#0EA5E9` radar, `#F59E0B` anomali, `#E85D4A` kritis, `#FEF3C7` callout),
+metafora **Radar & Penjaga Gedung**, kota mini 3D **Three.js**, beginner-friendly.
+
+Live: https://alvinagustiar.github.io/presentasiion/
 
 ## Pemateri
 1. Alfin Agustiar Pratama
 2. Ahlul Nazar Rajab Pulloh
 3. Ahmad Rasidi
 
-## Cara pakai saat presentasi
-- **→ / Spasi / klik Berikutnya**: slide selanjutnya
-- **←**: slide sebelumnya
-- **N**: tampilkan/sembunyikan catatan pemateri (speaker notes) tiap slide
-- Di HP: geser kiri/kanan
-- Slide 5: tombol simulasi paket normal vs paket serangan
-- Slide 11: tombol skenario port scanning
-- Slide 12: kuis cepat untuk audiens
+## 12 Slide
+1. Judul & Peta Materi · 2. Mengapa IDS Dibutuhkan? · 3. Definisi & Peran Inti (Capture→Analyze→Alert)
+4. Anatomi Alur Trafik · 5. Signature-Based · 6. Anomaly-Based (slider threshold)
+7. Perbandingan Dua Metode · 8. NIDS vs HIDS · 9. Live Demo (port scan & signature hit)
+10. False Positive/Negative & Tuning · 11. Integrasi IDS/IPS/SIEM · 12. Kesimpulan & Q&A
 
-## Usulan pembagian materi
-- **Alfin**: pembuka, analogi, definisi, kenapa perlu, cara kerja + simulasi (slide 1–5)
-- **Ahlul**: jenis IDS, metode deteksi, IDS vs IPS vs Firewall (slide 6–8)
-- **Ahmad**: contoh tools, kelebihan/keterbatasan, studi kasus, kuis, kesimpulan (slide 9–13)
+## Cara pakai
+- **←/→/Spasi**: pindah slide · **1–4**: mode Three.js (normal / port scan / signature hit / zoom server)
+- **H**: sembunyikan HUD · **N**: catatan pemateri · **O**: daftar slide · **F**: fullscreen
+- Di HP: geser kiri/kanan. WebGL mati → fallback latar terang, slide tetap jalan.
 
-## Menjalankan lokal
-Buka `index.html` di browser, atau:
-```bash
-npx serve .
-```
-
-## Deploy ke Vercel
-Repo ini siap deploy sebagai static site (tanpa build command, output = root).
-Import repo ini di https://vercel.com/new lalu klik Deploy.
+## Deploy
+Static site tanpa build. GitHub Pages dari branch utama; siap juga di-import ke Vercel.
