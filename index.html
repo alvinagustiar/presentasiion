@@ -57,7 +57,23 @@ nav .hint{color:var(--muted);font-size:13px}
 #counter{font-weight:800;color:var(--cyan);letter-spacing:.1em}
 #notes{position:fixed;left:50%;transform:translateX(-50%);bottom:82px;z-index:7;max-width:min(860px,92vw);background:#0b1220;border:1px solid var(--amber);border-radius:16px;padding:16px 20px;line-height:1.6;display:none;box-shadow:0 20px 50px rgba(0,0,0,.6)}
 #notes b{color:var(--amber)}
-@media(max-width:640px){header .hintTop{display:none}nav .hint{display:none}main{padding:64px 14px 84px}.arrow{transform:rotate(90deg)}}
+.card{transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.slide.active .card,.slide.active .step{animation:rise .55s ease both}
+.slide.active .card:nth-child(2),.slide.active .step:nth-child(3){animation-delay:.08s}
+.slide.active .card:nth-child(3),.slide.active .step:nth-child(5){animation-delay:.16s}
+.slide.active .card:nth-child(4),.slide.active .step:nth-child(7){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#ticker{position:fixed;left:28px;bottom:76px;z-index:5;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--green);background:rgba(7,11,20,.72);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+#ticker .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+#overview{position:fixed;inset:0;z-index:20;background:rgba(4,6,12,.94);backdrop-filter:blur(10px);display:none;padding:44px;overflow:auto}
+#overview.open{display:block}
+#overview h2{margin-bottom:24px}
+#overview .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+#overview button{text-align:left;border-radius:18px;padding:20px;line-height:1.5}
+#overview button b{color:var(--cyan);display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+@media(max-width:640px){#ticker{display:none}#overview{padding:22px}header .hintTop{display:none}nav .hint{display:none}main{padding:64px 14px 84px}.arrow{transform:rotate(90deg)}}
 </style>
 </head>
 <body>
@@ -209,10 +225,14 @@ nav .hint{color:var(--muted);font-size:13px}
 </section>
 
 </main>
+<div id="ticker"><span class="dot"></span><span id="tickerText">IDS aktif · memantau jaringan…</span></div>
+<div id="overview"><h2>Daftar slide</h2><div class="grid" id="overviewGrid"></div><div class="actions"><button onclick="toggleOverview(false)">Tutup (Esc)</button></div></div>
 <div id="notes"></div>
 <nav>
   <button onclick="move(-1)">← Sebelumnya</button>
-  <div class="hint">Klik / panah keyboard / geser untuk navigasi · tombol N = catatan pemateri</div>
+  <div class="hint">←/→ navigasi · N catatan pemateri · O daftar slide · F fullscreen</div>
+  <button onclick="toggleOverview(true)">☰ Daftar</button>
+  <button onclick="toggleFS()">⛶ Fullscreen</button>
   <div id="counter">1 / 13</div>
   <button onclick="move(1)">Berikutnya →</button>
 </nav>
@@ -229,7 +249,18 @@ function move(d){show(cur+d)}
 addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))move(1);
  if(['ArrowLeft','PageUp'].includes(e.key))move(-1);
  if(e.key.toLowerCase()==='n')notes.style.display=notes.style.display==='block'?'none':'block';
- if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);});
+ if(e.key==='Home')const tickMsgs=['IDS aktif · memantau jaringan…','Sensor: 110 node terpantau','Signature database: terbaru','Tidak ada alert kritis saat ini','Log aktivitas tercatat rapi'];
+let ti=0;setInterval(()=>{ti=(ti+1)%tickMsgs.length;document.getElementById('tickerText').textContent=tickMsgs[ti];},3400);
+function toggleOverview(open){document.getElementById('overview').classList.toggle('open',open);}
+function toggleFS(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+const og=document.getElementById('overviewGrid');
+slides.forEach((s,i)=>{const b=document.createElement('button');
+ b.innerHTML='<b>Slide '+(i+1)+' · '+(s.querySelector('.kicker')?.textContent||'')+'</b>'+(s.querySelector('h1,h2')?.textContent||'');
+ b.onclick=()=>{show(i);toggleOverview(false);};og.appendChild(b);});
+addEventListener('keydown',e=>{if(e.key==='Escape')toggleOverview(false);
+ if(e.key.toLowerCase()==='o')toggleOverview(!document.getElementById('overview').classList.contains('open'));
+ if(e.key.toLowerCase()==='f')toggleFS();});
+show(0); if(e.key==='End')show(slides.length-1);});
 let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)move(dx<0?1:-1);tx=null},{passive:true});
 function typeLines(el,lines){el.innerHTML='';lines.forEach((l,i)=>setTimeout(()=>{el.innerHTML+=(i?'\n':'')+l},i*420));}
@@ -245,6 +276,17 @@ function runCase(){typeLines(document.getElementById('caseLog'),[
 function answer(btn,ok){document.querySelectorAll('.quiz button').forEach(b=>b.classList.remove('correct','wrong'));
  btn.classList.add(ok?'correct':'wrong');
  document.getElementById('quizOut').innerHTML=ok?'<span class="ok">✅ Betul! IDS mendeteksi dan memberi peringatan (alert).</span>':'<span class="bad">❌ Belum tepat — ingat analogi CCTV + alarm. Coba lagi!</span>';}
+const tickMsgs=['IDS aktif · memantau jaringan…','Sensor: 110 node terpantau','Signature database: terbaru','Tidak ada alert kritis saat ini','Log aktivitas tercatat rapi'];
+let ti=0;setInterval(()=>{ti=(ti+1)%tickMsgs.length;document.getElementById('tickerText').textContent=tickMsgs[ti];},3400);
+function toggleOverview(open){document.getElementById('overview').classList.toggle('open',open);}
+function toggleFS(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+const og=document.getElementById('overviewGrid');
+slides.forEach((s,i)=>{const b=document.createElement('button');
+ b.innerHTML='<b>Slide '+(i+1)+' · '+(s.querySelector('.kicker')?.textContent||'')+'</b>'+(s.querySelector('h1,h2')?.textContent||'');
+ b.onclick=()=>{show(i);toggleOverview(false);};og.appendChild(b);});
+addEventListener('keydown',e=>{if(e.key==='Escape')toggleOverview(false);
+ if(e.key.toLowerCase()==='o')toggleOverview(!document.getElementById('overview').classList.contains('open'));
+ if(e.key.toLowerCase()==='f')toggleFS();});
 show(0);
 </script>
 
