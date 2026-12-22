@@ -1,8 +1,8 @@
 # Presentasi IDS — Intrusion Detection System
 
 Presentasi web interaktif 12 slide untuk mata kuliah **Keamanan Data & Informasi**, tema **IDS**.
-Dibangun mengikuti pedoman master spec: palet **Warm Bright Blue** (`#F4F8FB` canvas, `#1D63B8` brand,
-`#38A3E8` trafik normal, `#0EA5E9` radar, `#F59E0B` anomali, `#E85D4A` kritis, `#FEF3C7` callout),
+Kontras proyektor: latar **navy gelap** `#081A2E`, teks `#F4F9FF` (rasio 16,6:1), aksen jenuh
+biru/cyan sensor/amber anomali/koral kritis, panggung 3D biru langit `#6E97BA`,
 metafora **Radar & Penjaga Gedung**, kota mini 3D **Three.js**, beginner-friendly.
 
 Live: https://alvinagustiar.github.io/presentasiion/
@@ -26,7 +26,7 @@ false-alarm, ids-ips, siem, closing). Profesional tanpa emoji, tanpa strip palet
 ## Cara pakai
 - **←/→/Spasi**: pindah slide · **1–4**: mode Three.js (normal / port scan / signature hit / zoom server)
 - **H**: sembunyikan HUD · **N**: catatan pemateri · **O**: daftar slide · **F**: fullscreen
-- Di HP: geser kiri/kanan. WebGL mati → fallback latar terang, slide tetap jalan.
+- Di HP: geser kiri/kanan. WebGL mati → fallback latar biru langit, slide tetap jalan.
 
 ## Deploy
 Static site tanpa build. GitHub Pages dari branch utama; siap juga di-import ke Vercel.
