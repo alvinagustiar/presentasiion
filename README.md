@@ -7,9 +7,10 @@ metafora **Radar & Penjaga Gedung**, kota mini 3D **Three.js**, beginner-friendl
 
 Live: https://alvinagustiar.github.io/presentasiion/
 
-Visual generate (palet Warm Bright Blue): `assets/hero.webp` (slide 1, kota mini radar),
-`assets/gate.webp` (slide 2, gerbang vs lorong CCTV), `assets/signature.webp` (slide 5, sidik jari).
-Strip palet tampil di slide 1.
+Visual: kota mini 3D Three.js berubah per slide mewakili pembahasan, panel terminal
+simulasi log IDS hidup, dan 12 aset generate pelengkap `assets/gen-*.webp` (hero-city,
+firewall-gate, cctv-corridor, sensor-ring, signature, anomaly, nids-hids, port-doors,
+false-alarm, ids-ips, siem, closing). Profesional tanpa emoji, tanpa strip palette.
 
 ## Pemateri
 1. Alfin Agustiar Pratama

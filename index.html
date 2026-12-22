@@ -5,437 +5,626 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<title>IDS — Intrusion Detection System | Keamanan Data &amp; Informasi</title>
-<meta name="description" content="Presentasi interaktif 12 slide Intrusion Detection System (IDS) untuk pemula: radar & penjaga gedung, kota mini 3D Three.js, simulasi port scan dan signature hit.">
+<title>IDS, Intrusion Detection System | Keamanan Data dan Informasi</title>
+<meta name="description" content="Presentasi interaktif 12 slide Intrusion Detection System (IDS): kota mini jaringan 3D, terminal log sensor, simulasi port scan dan signature hit.">
 <style>
-/* Pedoman Alvin (22 Des 2026): Warm Bright Blue, token persis dari master spec */
+/* Sistem visual: editorial terang. Warna bermakna tetap: biru trafik normal,
+   cyan sensor, oranye anomali, koral kritis. Tanpa strip warna, tanpa emoji. */
 :root{
-  --bg-canvas:#F4F8FB; --bg-surface:#FFFFFF; --bg-floor:#EBF2F7;
-  --text-primary:#0F2942; --text-muted:#47627A; --border-subtle:#DCE7F2;
-  --brand-primary:#1D63B8; --traffic-normal:#38A3E8; --sensor-radar:#0EA5E9;
-  --alert-anomaly:#F59E0B; --alert-critical:#E85D4A; --callout-warm:#FEF3C7;
-  --radius-card:16px; --radius-pill:999px;
-  --shadow-soft:0 10px 30px rgba(15,41,66,.08);
+  --paper:#F6F8FA; --surface:#FFFFFF; --ink:#12263A; --muted:#52687C;
+  --line:#D8E2EC; --line-strong:#B9CBDC;
+  --blue:#1D63B8; --normal:#2E7FC2; --sensor:#0E8AAD;
+  --anomaly:#C77400; --critical:#C6452F;
+  --term-bg:#0E2236; --term-ink:#C9DCEC;
+  --radius:10px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden}
-body{background:radial-gradient(900px 520px at 88% -10%,rgba(56,163,232,.28),transparent 60%),radial-gradient(760px 480px at -8% 108%,rgba(245,158,11,.20),transparent 60%),radial-gradient(640px 420px at 55% 115%,rgba(14,165,233,.18),transparent 60%),var(--bg-canvas);color:var(--text-primary);
-  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-#scene{position:fixed;inset:0;z-index:0;pointer-events:none}
-#scene canvas{display:block}
-#fallback{position:fixed;inset:0;z-index:0;display:none;pointer-events:none;
-  background:radial-gradient(ellipse at 70% 20%,#DCE7F2 0,transparent 55%),var(--bg-canvas)}
-#progress{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--brand-primary),var(--sensor-radar),var(--alert-anomaly),var(--alert-critical));z-index:8;pointer-events:none;transition:width .45s ease;width:0}
-header{position:fixed;top:0;left:0;right:0;z-index:6;pointer-events:none;display:flex;justify-content:space-between;align-items:center;
-  padding:16px 32px;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--text-muted)}
-header b{color:var(--brand-primary)}
-#modeBadge{pointer-events:auto;cursor:pointer;font:inherit;color:inherit;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-pill);
-  padding:6px 14px;box-shadow:var(--shadow-soft);letter-spacing:0}
-#modeBadge i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sensor-radar);margin-right:7px;animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-main{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:center;padding:66px 32px 96px}
-.slide{position:relative;display:none;width:100%;max-width:1220px;max-height:100%;overflow:auto;scrollbar-width:none;
-  background:rgba(255,255,255,.90);border:1px solid var(--border-subtle);border-radius:24px;
-  padding:clamp(26px,3.6vw,44px);box-shadow:var(--shadow-soft)}
-.slide::-webkit-scrollbar{display:none}
-.slide::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;border-radius:24px 24px 0 0;
-  background:linear-gradient(90deg,var(--brand-primary) 0 34%,var(--traffic-normal) 34% 58%,var(--sensor-radar) 58% 76%,var(--alert-anomaly) 76% 90%,var(--alert-critical) 90% 100%)}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);overflow:hidden;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sensor);outline-offset:2px}
 img{pointer-events:none;user-select:none}
-.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center}
-.hero h1{font-size:clamp(40px,5.2vw,66px)}
-.hero .lead{font-size:clamp(16px,1.7vw,20px)}
-.hero .names{margin-top:22px}
-.hero .btnrow{margin-top:22px}
-.hero-art img,.split-art img{width:100%;display:block;border-radius:20px;border:1px solid var(--border-subtle);
-  box-shadow:0 22px 48px rgba(29,99,184,.20)}
-.hero-art figcaption,.split-art figcaption{margin-top:10px;font-size:13.5px;color:var(--text-muted);font-weight:600}
-.palette{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
-.palette span{flex:1;min-width:86px;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800;line-height:1.35;box-shadow:var(--shadow-soft)}
-.palette small{display:block;font-weight:600;opacity:.85}
-.split{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;margin-top:18px}
-.split-art img{max-height:250px;object-fit:cover}
-.split-art.compact img{max-height:118px}
-@media (max-width:900px){.hero,.split{grid-template-columns:1fr}}
-.bigimg{width:100%;height:min(52vh,460px);object-fit:cover;display:block;border-radius:20px;border:1px solid var(--border-subtle);box-shadow:0 22px 48px rgba(29,99,184,.20)}
-.labels{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.labels span{font-weight:800;padding:10px 18px;border-radius:var(--radius-pill);background:#fff;border:1px solid var(--border-subtle);box-shadow:var(--shadow-soft)}
-.labels .b{border-left:8px solid var(--brand-primary)} .labels .s{border-left:8px solid var(--sensor-radar)}
-.labels .a{border-left:8px solid var(--alert-anomaly)} .labels .c{border-left:8px solid var(--alert-critical)}
-.flow.big .card{padding:34px 20px;text-align:center}
-.flow.big .icon{width:96px;height:96px;font-size:52px;border-radius:26px;margin:0 auto 16px}
-.flow.big h3{font-size:28px}
-.bars.tall{height:230px}
-.matrix{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
-.matrix div{border-radius:18px;padding:26px;font-size:21px;font-weight:800;line-height:1.4;box-shadow:var(--shadow-soft)}
-.matrix small{display:block;font-size:15px;font-weight:600;opacity:.85;margin-top:4px}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-.vs .panel{border-radius:20px;padding:28px;box-shadow:var(--shadow-soft);border:1px solid var(--border-subtle);background:#fff}
-.vs .panel h3{font-size:26px;margin-bottom:12px}
-.vs .panel li{list-style:none;font-size:18px;padding:7px 0;color:#27465F}
-.vs .panel.sel{outline:3px solid var(--sensor-radar)}
-.slide.glass{background:rgba(255,255,255,.62)}
-.oneline{font-size:clamp(18px,2vw,23px);font-weight:700;color:#27465F;margin-top:14px}
-@media (max-width:900px){.vs,.matrix{grid-template-columns:1fr}.bigimg{height:38vh}}
-.slide.active{display:block;animation:in .5s ease both}
-.slide.demo{background:rgba(255,255,255,.76)}
-@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.kicker{display:inline-block;color:#fff;background:linear-gradient(90deg,var(--brand-primary),var(--sensor-radar));border:1px solid transparent;box-shadow:0 8px 20px rgba(29,99,184,.25);
-  font-weight:700;font-size:13px;padding:6px 14px;border-radius:var(--radius-pill);margin-bottom:18px}
-.kicker.warn{color:#92400E;background:var(--callout-warm);border-color:#FDE68A}
-.kicker.crit{color:#9C2B1B;background:#FDECE8;border-color:#F6C6BC}
-h1{font-size:clamp(44px,7.4vw,88px);line-height:.99;letter-spacing:-.035em;font-weight:800}
-h2{font-size:clamp(30px,4vw,46px);line-height:1.07;letter-spacing:-.028em;font-weight:800;margin-bottom:16px}
-.hl{background:linear-gradient(92deg,var(--brand-primary),var(--sensor-radar) 70%);-webkit-background-clip:text;background-clip:text;color:transparent} .hl-sky{color:var(--sensor-radar)}
-.hl-amber{color:var(--alert-anomaly)} .hl-coral{color:var(--alert-critical)}
-.lead{font-size:clamp(16px,1.8vw,20px);line-height:1.58;color:#27465F;max-width:820px}
-.muted{color:var(--text-muted);line-height:1.62}
-.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.names span{border:1px solid var(--border-subtle);border-left:6px solid var(--sensor-radar);border-radius:var(--radius-pill);padding:10px 18px;
-  background:var(--bg-surface);font-weight:600;box-shadow:var(--shadow-soft)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
-.card{border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:24px;background:var(--bg-surface);
-  box-shadow:var(--shadow-soft);transition:transform .22s ease,border-color .22s ease;text-align:left;font:inherit;color:inherit;width:100%}
-button.card{cursor:pointer}
-.card:hover{transform:translateY(-2px);border-color:var(--traffic-normal)}
-.card:active{transform:translateY(0)}
-.card .icon{font-size:28px;margin-bottom:14px;width:58px;height:58px;display:flex;align-items:center;justify-content:center;
-  border-radius:16px;background:linear-gradient(140deg,#E3F0FC,#CDE7FB);box-shadow:inset 0 0 0 1px var(--border-subtle)}
-.grid .card:nth-child(2) .icon,.flow .card:nth-child(3) .icon{background:linear-gradient(140deg,#FEF3C7,#FDE68A)}
-.grid .card:nth-child(3) .icon,.flow .card:nth-child(5) .icon{background:linear-gradient(140deg,#FDECE8,#F6C6BC)}
-.card h3{font-size:20px;margin-bottom:8px;letter-spacing:-.01em}
-.card p{color:var(--text-muted);line-height:1.62}
-.card.sel{border-color:var(--brand-primary);outline:2px solid var(--traffic-normal)}
-.slide.active .card{animation:rise .55s ease both}
-.slide.active .card:nth-child(2){animation-delay:.08s}
-.slide.active .card:nth-child(3){animation-delay:.16s}
-.slide.active .card:nth-child(4){animation-delay:.24s}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.callout{margin-top:24px;background:var(--callout-warm);border:1px solid #FDE68A;border-radius:var(--radius-card);
-  padding:18px 22px;font-size:17px;line-height:1.6}
-.callout b{color:#92400E}
-.flow{display:flex;align-items:stretch;gap:12px;margin-top:28px;flex-wrap:wrap}
-.flow .card{flex:1;min-width:200px}
-.arrow{align-self:center;font-size:26px;color:var(--traffic-normal);font-weight:800}
-.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);
-  font:inherit;font-weight:700;font-size:16px;padding:13px 24px;border-radius:var(--radius-pill);cursor:pointer;
-  box-shadow:var(--shadow-soft);transition:transform .18s ease,background .18s ease,color .18s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn.primary{background:linear-gradient(92deg,var(--brand-primary),var(--sensor-radar));border-color:transparent;color:#fff;box-shadow:0 12px 26px rgba(29,99,184,.32)}
-.btn.amber{background:var(--alert-anomaly);border-color:var(--alert-anomaly);color:#3A2703}
-.btn.coral{background:var(--alert-critical);border-color:var(--alert-critical);color:#fff}
-.btn.on{background:var(--brand-primary);color:#fff;border-color:var(--brand-primary)}
-table{width:100%;border-collapse:collapse;margin-top:24px;font-size:16.5px;background:var(--bg-surface);
-  border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden}
-th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--border-subtle);line-height:1.5}
-th{background:linear-gradient(90deg,var(--brand-primary),var(--sensor-radar));color:#fff}
-tr:last-child td{border-bottom:none}
-td.hit{background:#EFF6FE;font-weight:700}
-.log{margin-top:22px;background:#0F2942;color:#DCE7F2;border-radius:var(--radius-card);padding:18px 22px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;line-height:1.75;min-height:118px}
-.log .ok{color:#7DD3FC}.log .warn{color:#FBBF24}.log .crit{color:#FCA5A5}
-input[type=range]{width:100%;accent-color:var(--brand-primary);height:36px;cursor:pointer}
-.sliderbox{margin-top:26px;border:1px solid var(--border-subtle);border-radius:var(--radius-card);
-  background:var(--bg-surface);padding:22px 24px;box-shadow:var(--shadow-soft)}
-.sliderbox .val{font-size:30px;font-weight:800;color:var(--brand-primary)}
-.bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:18px}
-.bars div{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--sensor-radar),var(--brand-primary));transition:height .3s ease,background .3s ease;min-height:8px}
-.bars div.over{background:var(--alert-anomaly)}
-#notes{position:fixed;left:32px;right:32px;bottom:92px;z-index:7;display:none;
-  background:var(--text-primary);color:#fff;border-radius:var(--radius-card);padding:16px 22px;
-  font-size:16px;line-height:1.6;box-shadow:var(--shadow-soft)}
-#notes b{color:#7DD3FC}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:6;pointer-events:none;display:flex;justify-content:space-between;align-items:center;padding:18px 32px}
-nav .btn{padding:12px 22px;pointer-events:auto}
-#counter{pointer-events:none}
-#counter{font-weight:800;color:var(--text-muted);background:rgba(255,255,255,.9);
-  border:1px solid var(--border-subtle);padding:8px 16px;border-radius:var(--radius-pill)}
-#toc{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;
-  background:rgba(15,41,66,.45);backdrop-filter:blur(4px)}
+
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--blue);z-index:30;transition:width .4s ease;width:8.33%}
+header{position:fixed;top:0;left:0;right:0;height:58px;z-index:20;display:flex;align-items:center;
+  justify-content:space-between;padding:0 40px;border-bottom:1px solid var(--line);background:var(--paper)}
+.brand{display:flex;align-items:baseline;gap:14px}
+.brand b{font-size:19px;letter-spacing:.02em}
+.brand span{font-size:13px;color:var(--muted);letter-spacing:.04em}
+#status{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--muted);
+  border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:8px 14px}
+#status i{width:9px;height:9px;border-radius:50%;background:var(--sensor);flex:none}
+#status.warn i{background:var(--anomaly)} #status.crit i{background:var(--critical)}
+
+main{position:relative;height:100%;padding:58px 0 66px;display:grid;grid-template-columns:minmax(380px,34%) 1fr}
+.slide{display:none;height:100%;min-height:0}
+.slide.active{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+
+/* Kolom teks editorial */
+.text{height:100%;padding:44px 44px 28px 56px;display:flex;flex-direction:column;overflow:hidden}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);
+  display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.kicker::after{content:"";height:1px;background:var(--line-strong);flex:1}
+.kicker.warn{color:var(--anomaly)} .kicker.crit{color:var(--critical)}
+h1{font-size:clamp(44px,4.6vw,68px);line-height:1.02;letter-spacing:-.03em;font-weight:800}
+h2{font-size:clamp(34px,3.1vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:800}
+h1 .accent,h2 .accent{color:var(--blue)}
+h2 .accent-warn{color:var(--anomaly)} h2 .accent-crit{color:var(--critical)} h2 .accent-sensor{color:var(--sensor)}
+.lead{margin-top:20px;font-size:19px;line-height:1.55;color:#2C4459;max-width:30ch}
+.oneline{margin-top:18px;font-size:17px;line-height:1.55;color:#2C4459;font-weight:600}
+.text .spacer{flex:1}
+.names{margin-top:34px;border-top:1px solid var(--line)}
+.names li{list-style:none;padding:11px 2px;border-bottom:1px solid var(--line);font-size:16.5px;font-weight:600;
+  display:flex;justify-content:space-between;align-items:baseline}
+.names li small{color:var(--muted);font-weight:500;font-size:13px;letter-spacing:.05em}
+
+/* Kontrol */
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{border:1px solid var(--line-strong);background:var(--surface);font-weight:650;font-size:15.5px;
+  padding:12px 20px;border-radius:var(--radius);transition:border-color .15s,background .15s,color .15s,transform .15s}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#18569F;color:#fff}
+.btn.amber{background:var(--anomaly);border-color:var(--anomaly);color:#fff}
+.btn.coral{background:var(--critical);border-color:var(--critical);color:#fff}
+.btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.segment{display:flex;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;margin-top:28px;background:var(--surface)}
+.segment button{flex:1;padding:13px 10px;font-weight:650;font-size:15.5px;color:var(--muted);transition:background .15s,color .15s}
+.segment button+button{border-left:1px solid var(--line)}
+.segment button.on{background:var(--ink);color:#fff}
+.statusbox{margin-top:22px;border-left:3px solid var(--line-strong);padding:4px 0 4px 18px}
+.statusbox b{display:block;font-size:19px;margin-bottom:5px}
+.statusbox p{color:var(--muted);line-height:1.55;font-size:16px}
+.statusbox.live{border-left-color:var(--sensor)}
+
+/* Daftar tahap / langkah bernomor */
+.steps{margin-top:30px;border-top:1px solid var(--line)}
+.step{display:flex;gap:18px;width:100%;text-align:left;padding:17px 6px;border-bottom:1px solid var(--line);
+  align-items:baseline;transition:background .15s}
+.step .no{font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.08em;flex:none;width:30px}
+.step b{font-size:20px;letter-spacing:-.01em}
+.step small{display:block;color:var(--muted);font-size:15px;margin-top:2px;line-height:1.45}
+.step.sel{background:var(--surface);box-shadow:inset 3px 0 0 var(--blue)}
+.step.sel .no{color:var(--blue)}
+div.step{cursor:default}
+
+/* Label bagian visual */
+.legend{margin-top:30px;border-top:1px solid var(--line)}
+.legend li{list-style:none;display:flex;align-items:baseline;gap:13px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.legend .dot{width:11px;height:11px;border-radius:50%;flex:none;position:relative;top:1px}
+.legend b{font-size:17.5px;min-width:128px}
+.legend span{color:var(--muted);font-size:15.5px;line-height:1.45}
+
+/* Slider dan grafik batang */
+.sliderbox{margin-top:28px}
+.sliderbox .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.sliderbox label{font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.sliderbox .val{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--blue)}
+.sliderbox .val.warn{color:var(--anomaly)}
+input[type=range]{width:100%;accent-color:var(--blue);height:34px;cursor:pointer}
+.bars{display:flex;align-items:flex-end;gap:7px;height:168px;margin-top:14px;
+  border-bottom:2px solid var(--line-strong);position:relative}
+.bars div{flex:1;background:var(--normal);border-radius:3px 3px 0 0;transition:height .3s,background .3s;min-height:6px}
+.bars div.over{background:var(--anomaly)}
+.bars .thline{position:absolute;left:0;right:0;border-top:2px dashed var(--critical);pointer-events:none;transition:bottom .2s}
+.bars .thline span{position:absolute;right:0;top:-22px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--critical)}
+
+/* Panel perbandingan */
+.vs{margin-top:26px;display:grid;gap:12px}
+.vs .panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:18px 20px;transition:border-color .2s,box-shadow .2s}
+.vs .panel.sel{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
+.vs .panel.sel-warn{border-color:var(--anomaly);box-shadow:inset 3px 0 0 var(--anomaly)}
+.vs h3{font-size:19px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:baseline}
+.vs h3 small{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.vs li{list-style:none;color:#2C4459;font-size:15.5px;line-height:1.5;padding:3px 0 3px 18px;position:relative}
+.vs li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:2px;background:var(--line-strong)}
+
+/* Pintu port */
+.doors{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:26px}
+.door{aspect-ratio:.78;border:2px solid var(--line-strong);border-radius:6px 6px 3px 3px;background:#EAF1F7;
+  position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;
+  font-weight:750;font-size:15px;color:var(--muted);transition:background .3s,border-color .3s,color .3s}
+.door::after{content:"";position:absolute;right:8px;top:46%;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.door.tried{background:#FBEED3;border-color:var(--anomaly);color:#7A4A00}
+.door.open{background:#F9E0D9;border-color:var(--critical);color:#8C2D1D}
+.door.open::after{background:var(--critical)}
+
+/* Matriks hasil deteksi */
+.matrix{margin-top:26px;display:grid;grid-template-columns:86px 1fr 1fr;gap:9px;align-items:stretch}
+.matrix .ax{display:flex;align-items:center;font-size:13px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted);line-height:1.35}
+.matrix .cell{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);
+  padding:15px 16px;font-size:17.5px;font-weight:750;line-height:1.3;transition:opacity .25s,border-color .25s,box-shadow .25s}
+.matrix .cell small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:3px}
+.matrix .cell.dim{opacity:.42}
+.matrix .cell.hot{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.cell.tp{color:var(--blue)} .cell.fn{color:var(--critical)} .cell.fp{color:var(--anomaly)} .cell.tn{color:var(--muted)}
+
+/* Panggung visual kanan */
+.stage-col{padding:28px 40px 24px 8px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.stage{position:relative;flex:1;min-height:0;background:#DFEBF4;border:1px solid var(--line);
+  border-radius:14px;overflow:hidden}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block}
+#fallback{position:absolute;inset:0;display:none;background:#EAF2F8}
+.stage-tag{position:absolute;top:16px;left:18px;z-index:4;font-size:12px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.88);border:1px solid var(--line);
+  padding:6px 11px;border-radius:6px}
+.vlabel{position:absolute;z-index:4;transform:translate(-50%,-100%);font-size:12.5px;font-weight:750;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.94);border:1px solid var(--line-strong);
+  padding:5px 10px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.vlabel::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;background:var(--line-strong)}
+.vlabel small{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.gen{position:absolute;left:18px;bottom:18px;z-index:5;width:252px;border:4px solid #fff;border-radius:8px;
+  box-shadow:0 14px 34px rgba(18,38,58,.28);overflow:hidden;background:#fff}
+.gen img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gen.second{left:284px;width:212px}
+.gen figcaption{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);padding:7px 10px 8px;background:#fff}
+
+/* Terminal log IDS */
+.terminal{flex:none;height:172px;background:var(--term-bg);border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column;color:var(--term-ink)}
+.term-head{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid rgba(201,220,236,.16);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#8FB0C9}
+.term-head b{color:#E6F1F9;font-weight:650}
+.term-head .right{margin-left:auto;letter-spacing:.08em}
+.term-body{flex:1;overflow:hidden;padding:11px 18px 13px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.72}
+.term-body .line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-body .ts{color:#6E8FA9}
+.sev{font-weight:700}
+.sev.info{color:#7FC4E8}.sev.warn{color:#F2B04E}.sev.crit{color:#F08A72}.sev.ok{color:#8FD0A8}
+.cursor{display:inline-block;width:8px;height:15px;background:#7FC4E8;vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Navigasi bawah, notes, daftar slide */
+nav{position:fixed;left:0;right:0;bottom:0;height:66px;z-index:20;display:flex;align-items:center;
+  justify-content:space-between;padding:0 40px;border-top:1px solid var(--line);background:var(--paper)}
+nav .btn{padding:10px 18px;font-size:15px}
+#counter{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-align:center}
+#counter b{color:var(--ink)}
+.keys{font-size:12.5px;color:var(--muted);letter-spacing:.03em}
+#notes{position:fixed;left:56px;right:40px;bottom:82px;z-index:25;display:none;background:var(--ink);color:#EAF2F8;
+  border-radius:var(--radius);padding:18px 22px;font-size:16px;line-height:1.62;box-shadow:0 18px 44px rgba(18,38,58,.3)}
+#notes b{color:#7FC4E8}
+#toc{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(18,38,58,.5)}
 #toc.open{display:flex}
-#toc .box{background:var(--bg-surface);border-radius:24px;padding:32px;max-width:640px;width:calc(100% - 48px);
-  max-height:86vh;overflow:auto;box-shadow:var(--shadow-soft)}
-#toc h3{font-size:24px;margin-bottom:16px}
-#toc button{display:block;width:100%;text-align:left;border:1px solid var(--border-subtle);background:var(--bg-surface);
-  border-radius:12px;padding:12px 16px;margin-bottom:8px;font:inherit;font-weight:600;cursor:pointer;color:var(--text-primary)}
-#toc button:hover{border-color:var(--traffic-normal);transform:translateY(-1px)}
+#toc .box{background:var(--surface);border-radius:14px;padding:30px 32px;width:min(620px,calc(100% - 48px));max-height:86vh;overflow:auto}
+#toc h3{font-size:22px;margin-bottom:6px;letter-spacing:-.01em}
+#toc .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+#tocList button{display:flex;gap:16px;width:100%;text-align:left;padding:11px 10px;border-top:1px solid var(--line);
+  font-weight:600;font-size:16px;align-items:baseline}
+#tocList button span{color:var(--muted);font-size:13px;font-weight:800;width:26px;flex:none}
+#tocList button:hover{color:var(--blue)}
+#tocList button.cur{color:var(--blue)}
 body.hideui header,body.hideui nav,body.hideui #progress,body.hideui #notes{display:none}
-body.hideui main{padding:24px}
-@media (max-width:640px){header,nav{padding:14px 16px}main{padding:60px 16px 88px}.arrow{display:none}}
-/* Revisi anatomy visual 22 Des: visual melambangkan pembahasan, bukan daur ulang */
-#gateImg{transition:filter .5s ease}
-#gateImg.dark{filter:grayscale(.85) brightness(.55)}
-.road{position:relative;margin-top:22px;background:linear-gradient(180deg,#EAF3FA,#fff);border:1px solid var(--border-subtle);border-radius:20px;padding:44px 28px 30px;box-shadow:var(--shadow-soft);overflow:hidden}
-.road .lane{position:absolute;left:6%;right:6%;top:58%;height:10px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--traffic-normal) 0 34px,transparent 34px 58px);opacity:.55}
-.road .stops{position:relative;display:flex;justify-content:space-between;align-items:flex-end;text-align:center}
-.road .stop{width:24%}
-.road .stop .glyph{font-size:74px;line-height:1.1}
-.road .stop b{display:block;font-size:20px;margin-top:8px}
-.road .stop small{color:var(--text-muted);font-weight:600}
-.road .ring{width:118px;height:118px;margin:0 auto;border:6px solid var(--sensor-radar);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;background:rgba(14,165,233,.10);animation:ringpulse 2.2s infinite}
-@keyframes ringpulse{0%,100%{box-shadow:0 0 0 0 rgba(14,165,233,.35)}50%{box-shadow:0 0 0 22px rgba(14,165,233,0)}}
-.packet{position:absolute;top:calc(58% - 7px);width:24px;height:24px;border-radius:50%;background:var(--traffic-normal);box-shadow:0 4px 12px rgba(56,163,232,.55);animation:travel 4.5s linear infinite}
-.packet.p2{animation-delay:1.5s}.packet.p3{animation-delay:3s;background:var(--alert-anomaly)}
-@keyframes travel{from{left:7%}to{left:90%}}
-.doors{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.door{aspect-ratio:.72;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#DCE7F2,#B9CFE4);border:3px solid #9DBBD6;position:relative;transition:all .35s ease;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-weight:800;color:#47627A}
-.door::after{content:"";position:absolute;right:10px;top:48%;width:11px;height:11px;border-radius:50%;background:#47627A}
-.door.tried{background:linear-gradient(180deg,#FEF3C7,#FDE68A);border-color:var(--alert-anomaly);transform:translateY(-4px)}
-.door.open{background:linear-gradient(180deg,#FDECE8,#F6C6BC);border-color:var(--alert-critical);color:#9C2B1B}
-.mini-visual{font-size:64px;line-height:1.15;margin:6px 0 10px}
-.pulse-line{width:100%;height:74px}
-.matrix-wrap{margin-top:20px}
-.matrix-axis{display:grid;grid-template-columns:110px 1fr 1fr;gap:14px;align-items:stretch}
-.matrix-axis .ax{display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--text-muted);text-align:center}
-.matrix-axis .cell{border-radius:18px;padding:24px;font-size:21px;font-weight:800;line-height:1.4;box-shadow:var(--shadow-soft);transition:all .35s ease}
-.matrix-axis .cell small{display:block;font-size:15px;font-weight:600;opacity:.85;margin-top:4px}
-.matrix-axis .cell.dim{opacity:.38;transform:scale(.985)}
-.matrix-axis .cell.hot{outline:4px solid currentColor;transform:scale(1.02)}
+body.hideui main{padding:0}
+@media (prefers-reduced-motion:reduce){.slide.active{animation:none}.cursor{animation:none}}
+@media (max-width:980px){
+  main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .text{padding:26px 28px 8px;overflow:visible}
+  .stage-col{padding:14px 28px 18px}
+  .keys{display:none}
+  header,nav{padding:0 20px}
+}
 </style>
 </head>
 <body>
-<div id="fallback"></div>
-<div id="scene" aria-hidden="true"></div>
 <div id="progress"></div>
-<header><span><b>IDS</b> · KEAMANAN DATA &amp; INFORMASI</span><button type="button" id="modeBadge" title="Klik untuk ganti mode 1-4"><i></i><span id="modeText">Mode 1 · Trafik normal</span></button></header>
-
+<header>
+  <div class="brand"><b>IDS</b><span>Intrusion Detection System</span></div>
+  <div id="status" role="status"><i></i><span id="statusText">Sensor aktif, trafik normal</span></div>
+</header>
 <main id="deck">
 
-<section class="slide active" data-mode="1" data-note="Hari ini saya memaparkan IDS: sensor yang mengawasi lalu lintas jaringan dan membunyikan alarm saat ada yang mencurigakan. Firewall itu penjaga gerbang; IDS itu radar + CCTV di dalamnya. Visual: kota mini jaringan, gerbang firewall di kiri, ring radar IDS di tengah, server di kanan. Oranye = anomali, koral = ancaman kritis.">
-  <div class="hero">
-   <div>
-  <span class="kicker">Keamanan Data &amp; Informasi</span>
-  <h1>Radar di Dalam<br>Jaringan: <span class="hl">IDS</span></h1>
-  <p class="lead" style="margin-top:18px">Sensor pengawas jaringan. Penyusup lewat, alarm bunyi.</p>
-  <div class="names"><span>Alfin Agustiar Pratama</span><span>Ahlul Nazar Rajab Pulloh</span><span>Ahmad Rasidi</span></div>
-  <div class="btnrow">
-    <button class="btn primary" data-jump="2">Konsep →</button>
-    <button class="btn" data-jump="4">Deteksi →</button>
-    <button class="btn" data-jump="8">Demo →</button>
-  </div>
-   </div>
-   <figure class="hero-art">
-     <img src="assets/hero.webp" alt="Diorama kota mini jaringan: gerbang firewall, menara radar IDS di tengah, paket biru mengalir, paket anomali oranye dan ancaman koral tertangkap ring radar, gedung server di kanan">
-   </figure>
-  </div>
-  <div class="palette" aria-label="Bahasa warna deck">
-    <span style="background:#38A3E8;color:#fff">Biru<small>trafik normal</small></span>
-    <span style="background:#0EA5E9;color:#fff">Cyan<small>sensor / radar</small></span>
-    <span style="background:#F59E0B;color:#3A2703">Oranye<small>anomali</small></span>
-    <span style="background:#E85D4A;color:#fff">Koral<small>serangan kritis</small></span>
-  </div>
-</section>
-
-<section class="slide" data-mode="1" data-note="Firewall menyaring siapa yang boleh masuk di gerbang. Tapi kalau penyusup sudah lolos, atau ancaman datang dari dalam, tanpa IDS geraknya tak terlihat: port scan dan penyusupan berjalan tanpa alarm. Dengan sensor IDS, tiap paket di lorong terbaca dan pola serangan jadi alarm + bukti log. Analogi: firewall = satpam di gerbang, IDS = CCTV + alarm di tiap lorong.">
-  <span class="kicker">02 · Mengapa IDS?</span>
-  <h2>Gerbang terkunci, lorongnya <span class="hl">gelap</span></h2>
-  <img class="bigimg dark" id="gateImg" style="margin-top:18px" src="assets/gate.webp" alt="Gerbang firewall biru di kiri, lorong gedung dengan CCTV dan sensor radar mengawasi paket data, satu paket anomali oranye terdeteksi">
-  <div class="btnrow" style="align-items:center">
-    <button class="btn on" id="baBefore">Firewall saja</button>
-    <button class="btn" id="baAfter">Firewall + IDS</button>
-    <span class="oneline" style="margin:0"><span id="baIcon2">🌑</span> <span id="baTitle2">Lorong tanpa CCTV</span> — <span id="baText2" style="font-weight:600">penyusup di dalam tak terlihat.</span></span>
-  </div>
-</section>
-
-<section class="slide" data-mode="1" data-note="Tiga tahap kerja IDS. Capture: menyalin dan membaca paket yang melintas. Analyze: membandingkan paket dengan signature dan baseline perilaku normal. Alert: mencatat bukti dan memberi peringatan ke admin. IDS bersifat passive: fokus mendeteksi dan mencatat, bukan langsung memutus koneksi.">
-  <span class="kicker">03 · Cara Kerja</span>
-  <h2>Tangkap. Analisis. <span class="hl">Alarm.</span></h2>
-  <div class="flow big">
-    <button class="card stage sel" data-stage="0"><div class="icon">📡</div><h3>Capture</h3><p>salin paket lewat</p></button>
-    <div class="arrow">→</div>
-    <button class="card stage" data-stage="1"><div class="icon">🔍</div><h3>Analyze</h3><p>bandingkan pola</p></button>
-    <div class="arrow">→</div>
-    <button class="card stage" data-stage="2"><div class="icon">🚨</div><h3>Alert</h3><p>catat + peringatkan</p></button>
-  </div>
-  <div class="log" id="stageLog"></div>
-</section>
-
-<section class="slide demo glass" data-mode="1" data-note="Ini diorama jaringan kita di latar belakang (Three.js Mode 1). Paket normal biru terang berjalan dari gerbang firewall, melewati ring radar IDS, menuju server. Tekan tombol 1 kapan pun untuk kembali ke mode trafik normal ini.">
-  <span class="kicker">04 · Alur Trafik</span>
-  <h2>Paket biru <span class="hl-sky">mengalir</span> melewati radar</h2>
-  <div class="road" role="img" aria-label="Diagram alur: paket biru berjalan dari gerbang firewall, melewati ring sensor IDS, sampai ke gedung server">
-    <div class="lane"></div><div class="packet"></div><div class="packet p2"></div><div class="packet p3"></div>
-    <div class="stops">
-      <div class="stop"><div class="glyph">🚪</div><b>Gerbang</b><small>firewall menyaring</small></div>
-      <div class="stop"><div class="ring">📡</div><b>Ring Sensor</b><small>IDS membaca tiap paket</small></div>
-      <div class="stop"><div class="glyph">🖥️</div><b>Server</b><small>tujuan paket</small></div>
+<section class="slide active" data-note="Hari ini saya memaparkan IDS: sensor yang mengawasi lalu lintas jaringan dan membunyikan alarm saat ada yang mencurigakan. Firewall itu penjaga gerbang; IDS itu radar + CCTV di dalamnya. Visual: kota mini jaringan, gerbang firewall di kiri, ring radar IDS di tengah, server di kanan. Oranye = anomali, koral = ancaman kritis.">
+  <div class="text">
+    <p class="kicker">Keamanan Data dan Informasi</p>
+    <h1>Radar di dalam jaringan: <span class="accent">IDS</span></h1>
+    <p class="lead">Sensor pengawas jaringan. Penyusup lewat, alarm bunyi.</p>
+    <ul class="names">
+      <li>Alfin Agustiar Pratama <small>01</small></li>
+      <li>Ahlul Nazar Rajab Pulloh <small>02</small></li>
+      <li>Ahmad Rasidi <small>03</small></li>
+    </ul>
+    <div class="spacer"></div>
+    <div class="btnrow">
+      <button class="btn primary" data-jump="2">Mulai dari cara kerja</button>
+      <button class="btn" data-jump="8">Langsung ke demo</button>
     </div>
   </div>
-  <p class="oneline">Paket oranye ikut terbaca — di situlah alarm lahir.</p>
 </section>
 
-<section class="slide" data-mode="3" data-note="Signature-based: setiap serangan yang sudah dikenal punya pola khas (signature) di database aturan. Paket masuk dibandingkan satu-satu; cocok = alarm. Cepat dan presisi untuk ancaman yang polanya sudah dikenal, seperti mencocokkan sidik jari di TKP dengan database kepolisian. Kelemahannya: buta terhadap serangan baru yang belum tercatat.">
-  <span class="kicker crit">05 · Signature-Based</span>
-  <h2>Cocokkan <span class="hl-coral">sidik jari</span> serangan</h2>
-  <div class="split">
-    <div>
-      <div class="btnrow" style="margin-top:0"><button class="btn coral" id="matchBtn">▶ Cocokkan paket mencurigakan</button></div>
-      <div class="log" id="matchLog"><span class="ok">[sensor]</span> menunggu paket… 48.210 signature aktif.</div>
-      <p class="oneline">Pola dikenal → cocok → alarm.</p>
+<section class="slide" data-note="Firewall menyaring siapa yang boleh masuk di gerbang. Tapi kalau penyusup sudah lolos, atau ancaman datang dari dalam, tanpa IDS geraknya tak terlihat: port scan dan penyusupan berjalan tanpa alarm. Dengan sensor IDS, tiap paket di lorong terbaca dan pola serangan jadi alarm + bukti log. Analogi: firewall = satpam di gerbang, IDS = CCTV + alarm di tiap lorong.">
+  <div class="text">
+    <p class="kicker">02 · Mengapa IDS</p>
+    <h2>Gerbang terkunci, lorongnya <span class="accent">gelap</span></h2>
+    <div class="segment" role="group" aria-label="Bandingkan firewall saja dan firewall dengan IDS">
+      <button id="baBefore" class="on">Firewall saja</button>
+      <button id="baAfter">Firewall + IDS</button>
     </div>
-    <figure class="split-art"><img style="max-height:440px;height:440px;object-fit:cover" src="assets/signature.webp" alt="Sidik jari koral hasil pindaian radar biru dicocokkan ke deretan kartu database, kartu yang cocok menyala koral di samping lampu alarm oranye"></figure>
+    <div class="statusbox" id="baBox">
+      <b id="baTitle">Lorong tanpa CCTV</b>
+      <p id="baText">Penyusup yang sudah di dalam bergerak tanpa terlihat. Tidak ada alarm, tidak ada bukti.</p>
+    </div>
+    <div class="spacer"></div>
+    <p class="oneline">Firewall menjaga pintu. IDS mengawasi isi gedung.</p>
   </div>
 </section>
 
-<section class="slide" data-mode="2" data-note="Anomaly-based: IDS mempelajari baseline trafik normal. Lonjakan yang melewati ambang (threshold) berubah oranye dan memicu alarm, walau polanya belum dikenal. Geser slider: ambang terlalu tinggi membuat serangan lolos (false negative), ambang terlalu rendah menandai trafik ramai yang wajar (false positive).">
-  <span class="kicker warn">06 · Anomaly-Based</span>
-  <h2>Yang <span class="hl-amber">menyimpang</span> dari kebiasaan</h2>
-  <div class="sliderbox">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-      <b style="font-size:19px">Ambang alarm</b><span class="val" id="thVal">70%</span>
+<section class="slide" data-note="Tiga tahap kerja IDS. Capture: menyalin dan membaca paket yang melintas. Analyze: membandingkan paket dengan signature dan baseline perilaku normal. Alert: mencatat bukti dan memberi peringatan ke admin. IDS bersifat passive: fokus mendeteksi dan mencatat, bukan langsung memutus koneksi.">
+  <div class="text">
+    <p class="kicker">03 · Cara Kerja</p>
+    <h2>Tangkap. Analisis. <span class="accent">Alarm.</span></h2>
+    <div class="steps">
+      <button class="step stage sel" data-stage="0"><span class="no">01</span><span><b>Capture</b><small>Menyalin paket yang melintas di jalur</small></span></button>
+      <button class="step stage" data-stage="1"><span class="no">02</span><span><b>Analyze</b><small>Membandingkan pola dengan signature dan baseline</small></span></button>
+      <button class="step stage" data-stage="2"><span class="no">03</span><span><b>Alert</b><small>Mencatat bukti, memperingatkan admin</small></span></button>
     </div>
-    <input type="range" id="thSlider" min="20" max="100" value="70" aria-label="Ambang alarm">
-    <div class="bars tall" id="bars"></div>
+    <div class="spacer"></div>
+    <p class="oneline">Pasif: mendeteksi dan mencatat, bukan memutus koneksi.</p>
+  </div>
+</section>
+
+<section class="slide" data-note="Ini diorama jaringan kita di panggung kanan (Three.js). Paket normal biru berjalan dari gerbang firewall, melewati ring radar IDS, menuju server. Satu paket oranye ikut terbaca sensor, di situlah alarm lahir.">
+  <div class="text">
+    <p class="kicker">04 · Alur Trafik</p>
+    <h2>Paket mengalir melewati <span class="accent-sensor">radar</span></h2>
+    <ul class="legend">
+      <li><span class="dot" style="background:var(--blue)"></span><b>Gerbang</b><span>Firewall menyaring yang masuk</span></li>
+      <li><span class="dot" style="background:var(--sensor)"></span><b>Ring sensor</b><span>IDS membaca tiap paket yang lewat</span></li>
+      <li><span class="dot" style="background:var(--normal)"></span><b>Server</b><span>Tujuan akhir paket</span></li>
+      <li><span class="dot" style="background:var(--anomaly)"></span><b>Paket oranye</b><span>Menyimpang, ikut terbaca, jadi alarm</span></li>
+    </ul>
+    <div class="spacer"></div>
+    <p class="oneline">Tidak ada paket yang lewat tanpa terbaca.</p>
+  </div>
+</section>
+
+<section class="slide" data-note="Signature-based: setiap serangan yang sudah dikenal punya pola khas (signature) di database aturan. Paket masuk dibandingkan satu-satu; cocok = alarm. Cepat dan presisi untuk ancaman yang polanya sudah dikenal, seperti mencocokkan sidik jari di TKP dengan database kepolisian. Kelemahannya: buta terhadap serangan baru yang belum tercatat.">
+  <div class="text">
+    <p class="kicker crit">05 · Signature-Based</p>
+    <h2>Cocokkan <span class="accent-crit">sidik jari</span> serangan</h2>
+    <p class="lead">Pola serangan yang dikenal tersimpan sebagai signature. Paket dibandingkan satu per satu.</p>
+    <div class="btnrow">
+      <button class="btn coral" id="matchBtn">Cocokkan paket mencurigakan</button>
+    </div>
+    <div class="statusbox" id="matchBox">
+      <b id="matchTitle">Database siap</b>
+      <p id="matchText">48.210 signature aktif menunggu paket berikutnya.</p>
+    </div>
+    <div class="spacer"></div>
+    <p class="oneline">Pola dikenal, cocok, alarm. Serangan baru belum tercatat: buta.</p>
+  </div>
+</section>
+
+<section class="slide" data-note="Anomaly-based: IDS mempelajari baseline trafik normal. Lonjakan yang melewati ambang (threshold) berubah oranye dan memicu alarm, walau polanya belum dikenal. Geser slider: ambang terlalu tinggi membuat serangan lolos (false negative), ambang terlalu rendah menandai trafik ramai yang wajar (false positive).">
+  <div class="text">
+    <p class="kicker warn">06 · Anomaly-Based</p>
+    <h2>Yang <span class="accent-warn">menyimpang</span> dari kebiasaan</h2>
+    <div class="sliderbox">
+      <div class="row"><label for="thSlider">Ambang alarm</label><span class="val warn" id="thVal">70%</span></div>
+      <input type="range" id="thSlider" min="20" max="100" value="70">
+      <div class="bars" id="bars"><div class="thline" id="thLine"><span>AMBANG</span></div></div>
+    </div>
     <p class="oneline" id="thMsg"></p>
+    <div class="spacer"></div>
+    <p class="oneline" style="color:var(--muted);font-weight:500">Baseline dipelajari dari trafik normal. Lonjakan melewati ambang jadi alarm, walau polanya belum dikenal.</p>
   </div>
 </section>
 
-<section class="slide" data-mode="1" data-note="Perbandingan dua metode. Signature: sangat cepat dan presisi, tapi buta terhadap zero-day dan perlu update database. Anomaly: bisa menangkap zero-day dari penyimpangan perilaku, tapi perlu baseline dan tuning berat, rawan false positive. Keduanya saling melengkapi; jarang dipakai salah satu saja.">
-  <span class="kicker">07 · Dua Metode</span>
-  <h2>Saling <span class="hl">menutup celah</span></h2>
-  <div class="btnrow">
-    <button class="btn on" id="scKnown">Known Exploit</button>
-    <button class="btn" id="scZero">Zero-Day Probe</button>
-  </div>
-  <div class="vs">
-    <div class="panel" id="panelSig"><div class="mini-visual">🖐️🔍</div><h3>Signature</h3><ul>
-      <li>⚡ Sangat cepat</li><li>🎯 Presisi, pola dikenal</li><li>🙈 Buta zero-day</li></ul></div>
-    <div class="panel" id="panelAno"><svg class="pulse-line" viewBox="0 0 300 74" aria-hidden="true"><polyline points="0,52 40,50 70,54 100,48 130,52 160,50 185,52 205,10 225,62 245,18 265,52 300,50" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Anomaly</h3><ul>
-      <li>👀 Tangkap yang baru</li><li>🧠 Belajar baseline</li><li>🔔 Rawan alarm palsu</li></ul></div>
-  </div>
-  <p class="oneline" id="scMsg"></p>
-</section>
-
-<section class="slide" data-mode="4" data-note="NIDS (Network IDS): sensor di jalur utama jaringan, melihat trafik antar-perangkat sekaligus, satu sensor untuk banyak host. HIDS (Host IDS): agen terpasang di dalam server, melihat file, proses, dan log di mesin itu, termasuk yang tak terlihat dari jaringan. Kamera latar Mode 4 zoom ke node server.">
-  <span class="kicker">08 · NIDS vs HIDS</span>
-  <h2>Sensor di <span class="hl">jalur</span>, atau di <span class="hl-sky">mesin</span>?</h2>
-  <img class="bigimg" style="margin-top:18px" src="assets/nids-hids.webp" alt="Kiri: menara radar NIDS mengawasi jalan jaringan antar gedung. Kanan: chip sensor HIDS di dalam gedung server mengawasi file dan proses.">
-  <div class="labels">
-    <span class="s">🌐 NIDS — antar-perangkat</span>
-    <span class="b">🖥️ HIDS — di dalam server</span>
+<section class="slide" data-note="Perbandingan dua metode. Signature: sangat cepat dan presisi, tapi buta terhadap zero-day dan perlu update database. Anomaly: bisa menangkap zero-day dari penyimpangan perilaku, tapi perlu baseline dan tuning berat, rawan false positive. Keduanya saling melengkapi; jarang dipakai salah satu saja.">
+  <div class="text">
+    <p class="kicker">07 · Dua Metode</p>
+    <h2>Saling <span class="accent">menutup celah</span></h2>
+    <div class="segment" role="group" aria-label="Pilih skenario serangan">
+      <button id="scKnown" class="on">Known exploit</button>
+      <button id="scZero">Zero-day probe</button>
+    </div>
+    <div class="vs">
+      <div class="panel sel" id="panelSig">
+        <h3>Signature <small>Pola dikenal</small></h3>
+        <ul><li>Sangat cepat, presisi</li><li>Buta terhadap zero-day</li><li>Database wajib diperbarui</li></ul>
+      </div>
+      <div class="panel" id="panelAno">
+        <h3>Anomaly <small>Perilaku menyimpang</small></h3>
+        <ul><li>Menangkap yang baru</li><li>Belajar dari baseline</li><li>Rawan alarm palsu</li></ul>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <p class="oneline" id="scMsg"></p>
   </div>
 </section>
 
-<section class="slide demo glass" data-mode="2" data-note="Live demo di kota mini latar belakang. Mode 2 port scan: satu alamat menyentuh 40 port dalam 3 detik, jauh di atas baseline, alarm anomali bertahap. Mode 3 signature hit: payload cocok pola reverse-shell, intrusi kritis, admin dipanggil. Tombol H menyembunyikan HUD.">
-  <span class="kicker warn">09 · Live Demo</span>
-  <h2>Lihat alarmnya <span class="hl-amber">bekerja</span></h2>
-  <div class="btnrow">
-    <button class="btn amber" id="demoScan">▶ Port Scan</button>
-    <button class="btn coral" id="demoHit">▶ Signature Hit</button>
-    <button class="btn" id="demoReset">↺ Normal</button>
+<section class="slide" data-note="NIDS (Network IDS): sensor di jalur utama jaringan, melihat trafik antar-perangkat sekaligus, satu sensor untuk banyak host. HIDS (Host IDS): agen terpasang di dalam server, melihat file, proses, dan log di mesin itu, termasuk yang tak terlihat dari jaringan. Kamera panggung zoom ke node server saat HIDS dipilih.">
+  <div class="text">
+    <p class="kicker">08 · NIDS vs HIDS</p>
+    <h2>Sensor di <span class="accent">jalur</span>, atau di <span class="accent-sensor">mesin</span>?</h2>
+    <div class="steps">
+      <button class="step pos sel" data-pos="nids"><span class="no">N</span><span><b>NIDS, di jalur utama</b><small>Satu sensor melihat trafik antar-perangkat sekaligus</small></span></button>
+      <button class="step pos" data-pos="hids"><span class="no">H</span><span><b>HIDS, di dalam server</b><small>Agen melihat file, proses, dan log di mesin itu</small></span></button>
+    </div>
+    <div class="spacer"></div>
+    <p class="oneline">Jalur terlihat dari luar. Isi mesin hanya dari dalam.</p>
   </div>
-  <div class="split" style="align-items:start">
-    <div class="log" id="demoLog" style="margin-top:0"><span class="ok">[ids]</span> sensor aktif · memantau jalur utama…</div>
-    <div>
-      <div class="doors" id="doors" role="img" aria-label="Sepuluh pintu port: port scan mencoba semuanya berurutan, pintu terbuka menyala koral"></div>
-      <p class="oneline" style="font-size:17px">Port scan = orang asing mencoba semua pintu.</p>
+</section>
+
+<section class="slide" data-note="Live demo di kota mini panggung kanan. Port scan: satu alamat menyentuh 40 port dalam 3 detik, jauh di atas baseline, alarm anomali bertahap. Signature hit: payload cocok pola reverse-shell, intrusi kritis, admin dipanggil. Tombol H menyembunyikan HUD.">
+  <div class="text">
+    <p class="kicker warn">09 · Live Demo</p>
+    <h2>Lihat alarmnya <span class="accent-warn">bekerja</span></h2>
+    <div class="btnrow">
+      <button class="btn amber" id="demoScan">Jalankan port scan</button>
+      <button class="btn coral" id="demoHit">Jalankan signature hit</button>
+      <button class="btn" id="demoReset">Kembali normal</button>
+    </div>
+    <div class="doors" id="doors" role="img" aria-label="Sepuluh pintu port. Port scan mencoba semuanya berurutan, pintu terbuka menyala koral."></div>
+    <div class="spacer"></div>
+    <p class="oneline">Port scan itu orang asing mencoba semua pintu, satu per satu.</p>
+  </div>
+</section>
+
+<section class="slide" data-note="Empat hasil deteksi. True positive: serangan tertangkap. False positive: alarm palsu pada trafik normal. False negative: serangan lolos diam-diam, paling berbahaya. True negative: normal dan diam. Geser sensitivitas: terlalu longgar false negative naik; terlalu peka alarm palsu membanjir dan analis kelelahan (alert fatigue). Tuning menjaga titik seimbang.">
+  <div class="text">
+    <p class="kicker">10 · Tuning</p>
+    <h2>Terlalu peka pun <span class="accent">bermasalah</span></h2>
+    <div class="matrix">
+      <div class="ax"></div><div class="ax">Alarm bunyi</div><div class="ax">Alarm diam</div>
+      <div class="ax">Serangan</div>
+      <div class="cell tp" id="cellTP">Tertangkap<small>true positive</small></div>
+      <div class="cell fn" id="cellFN">Lolos<small>false negative, paling bahaya</small></div>
+      <div class="ax">Normal</div>
+      <div class="cell fp" id="cellFP">Alarm palsu<small>false positive</small></div>
+      <div class="cell tn" id="cellTN">Aman<small>true negative</small></div>
+    </div>
+    <div class="sliderbox">
+      <div class="row"><label for="sensSlider">Sensitivitas</label><span class="val" id="sensVal">50%</span></div>
+      <input type="range" id="sensSlider" min="0" max="100" value="50">
+    </div>
+    <p class="oneline" id="sensMsg" style="margin-top:2px"></p>
+  </div>
+</section>
+
+<section class="slide" data-note="Nilai IDS maksimal saat terhubung ke korelasi log dan respons. Sensor IDS mendeteksi dan mencatat bukti, log/SIEM mengumpulkan dan mengorelasikan dari banyak sumber, analis melakukan triage, IPS bisa memblokir otomatis. Bedanya: IDS alert only, koneksi tidak diputus; IPS auto-block, cepat tapi salah blokir bisa mengganggu layanan sah.">
+  <div class="text">
+    <p class="kicker">11 · IDS, IPS, SIEM</p>
+    <h2>Dari alarm jadi <span class="accent">respons</span></h2>
+    <div class="steps">
+      <div class="step"><span class="no">01</span><span><b>Sensor IDS</b><small>Mendeteksi, mencatat bukti</small></span></div>
+      <div class="step"><span class="no">02</span><span><b>SIEM</b><small>Mengorelasikan log dari banyak sumber</small></span></div>
+      <div class="step"><span class="no">03</span><span><b>Analis / IPS</b><small>Triage, atau blokir otomatis</small></span></div>
+    </div>
+    <div class="segment" role="group" aria-label="Pilih mode respons">
+      <button id="intAlert" class="on">Alert only (IDS)</button>
+      <button id="intBlock">Auto-block (IPS)</button>
+    </div>
+    <p class="oneline" id="intMsg"></p>
+  </div>
+</section>
+
+<section class="slide" data-note="Tiga takeaway: IDS adalah mata di dalam jaringan, firewall menjaga gerbang. Dua metode satu tim: signature presisi untuk yang dikenal, anomaly menangkap yang menyimpang. Tuning adalah kunci keseimbangan. Langkah lanjut: praktik tool nyata seperti Snort atau Suricata di lab. Terima kasih, sesi tanya jawab dibuka.">
+  <div class="text">
+    <p class="kicker">12 · Kesimpulan</p>
+    <h2>Tiga hal <span class="accent">dibawa pulang</span></h2>
+    <div class="steps">
+      <div class="step"><span class="no">01</span><span><b>Mata di dalam jaringan</b><small>Gerbang dan lorong itu dua hal berbeda</small></span></div>
+      <div class="step"><span class="no">02</span><span><b>Dua metode, satu tim</b><small>Signature untuk yang dikenal, anomaly untuk yang menyimpang</small></span></div>
+      <div class="step"><span class="no">03</span><span><b>Tuning adalah kunci</b><small>Peka menangkap serangan, tidak berisik alarm palsu</small></span></div>
+    </div>
+    <div class="spacer"></div>
+    <p class="oneline" style="font-size:22px">Terima kasih. Tanya jawab dibuka.</p>
+    <div class="btnrow">
+      <button class="btn primary" data-jump="0">Kembali ke judul</button>
+      <button class="btn" data-jump="8">Ulangi demo</button>
     </div>
   </div>
 </section>
 
-<section class="slide" data-mode="1" data-note="Empat hasil deteksi. True positive: serangan tertangkap. False positive: alarm palsu pada trafik normal. False negative: serangan lolos diam-diam, paling berbahaya. True negative: normal dan diam. Geser sensitivitas: terlalu longgar false negative naik; terlalu peka alarm palsu membanjir dan analis kelelahan (alert fatigue). Tuning menjaga titik seimbang.">
-  <span class="kicker">10 · Tuning</span>
-  <h2>Terlalu peka pun <span class="hl">bermasalah</span></h2>
-  <div class="matrix-wrap"><div class="matrix-axis">
-    <div class="ax"></div><div class="ax">🔔 Alarm bunyi</div><div class="ax">🔕 Alarm diam</div>
-    <div class="ax">🦹 Serangan</div>
-    <div class="cell" id="cellTP" style="background:#E3F0FC;color:#1D63B8">✅ Tertangkap<small>true positive</small></div>
-    <div class="cell" id="cellFN" style="background:#FDECE8;color:#9C2B1B">❌ Lolos!<small>false negative · paling bahaya</small></div>
-    <div class="ax">🧑 Normal</div>
-    <div class="cell" id="cellFP" style="background:#FEF3C7;color:#92400E">⚠️ Alarm palsu<small>false positive · kucing lewat</small></div>
-    <div class="cell" id="cellTN" style="background:#EBF2F7;color:#47627A">😌 Aman<small>true negative</small></div>
-  </div></div>
-  <div class="sliderbox" style="margin-top:16px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-      <b style="font-size:19px">Sensitivitas</b><span class="val" id="sensVal">50%</span>
-    </div>
-    <input type="range" id="sensSlider" min="0" max="100" value="50" aria-label="Sensitivitas sensor">
-    <p class="oneline" id="sensMsg" style="margin-top:4px"></p>
+<aside class="stage-col" aria-label="Panggung visual dan terminal log IDS">
+  <div class="stage" id="stage">
+    <div id="fallback"></div>
+    <div id="scene" aria-hidden="true"></div>
+    <div class="stage-tag" id="stageTag">Kota mini jaringan</div>
+    <div id="vlabels"></div>
+    <figure class="gen" data-gen="0" hidden><img src="assets/gen-hero-city.webp" alt="Ilustrasi kota mini jaringan dengan menara radar IDS" onerror="this.closest('figure').remove()"><figcaption>Kota mini jaringan</figcaption></figure>
+    <figure class="gen" data-gen="1" hidden><img src="assets/gen-firewall-gate.webp" alt="Ilustrasi gerbang firewall" onerror="this.closest('figure').remove()"><figcaption>Gerbang firewall</figcaption></figure>
+    <figure class="gen" data-gen="2" hidden><img src="assets/gen-cctv-corridor.webp" alt="Ilustrasi lorong dengan CCTV dan sensor" onerror="this.closest('figure').remove()"><figcaption>Lorong terpantau sensor</figcaption></figure>
+    <figure class="gen" data-gen="3" hidden><img src="assets/gen-sensor-ring.webp" alt="Ilustrasi ring sensor IDS" onerror="this.closest('figure').remove()"><figcaption>Ring sensor</figcaption></figure>
+    <figure class="gen" data-gen="4" hidden><img src="assets/gen-signature.webp" alt="Ilustrasi pencocokan sidik jari serangan" onerror="this.closest('figure').remove()"><figcaption>Pencocokan signature</figcaption></figure>
+    <figure class="gen" data-gen="5" hidden><img src="assets/gen-anomaly.webp" alt="Ilustrasi lonjakan anomali trafik" onerror="this.closest('figure').remove()"><figcaption>Lonjakan anomali</figcaption></figure>
+    <figure class="gen" data-gen="7" hidden><img src="assets/gen-nids-hids.webp" alt="Ilustrasi sensor NIDS di jalur dan HIDS di server" onerror="this.closest('figure').remove()"><figcaption>NIDS dan HIDS</figcaption></figure>
+    <figure class="gen" data-gen="8" hidden><img src="assets/gen-port-doors.webp" alt="Ilustrasi deretan pintu port" onerror="this.closest('figure').remove()"><figcaption>Pintu-pintu port</figcaption></figure>
+    <figure class="gen" data-gen="9" hidden><img src="assets/gen-false-alarm.webp" alt="Ilustrasi alarm palsu" onerror="this.closest('figure').remove()"><figcaption>Alarm palsu</figcaption></figure>
+    <figure class="gen" data-gen="10" hidden><img src="assets/gen-ids-ips.webp" alt="Ilustrasi IDS memberi alarm dan IPS menutup gerbang" onerror="this.closest('figure').remove()"><figcaption>IDS dan IPS</figcaption></figure>
+    <figure class="gen second" data-gen="10" hidden><img src="assets/gen-siem.webp" alt="Ilustrasi pusat korelasi log SIEM" onerror="this.closest('figure').remove()"><figcaption>Korelasi SIEM</figcaption></figure>
+    <figure class="gen" data-gen="11" hidden><img src="assets/gen-closing.webp" alt="Ilustrasi kota jaringan dengan semua pos sensor menyala" onerror="this.closest('figure').remove()"><figcaption>Semua pos menyala</figcaption></figure>
   </div>
-</section>
-
-<section class="slide" data-mode="1" data-note="Nilai IDS maksimal saat terhubung ke korelasi log dan respons. Sensor IDS mendeteksi dan mencatat bukti, log/SIEM mengumpulkan dan mengorelasikan dari banyak sumber, analis melakukan triage, IPS bisa memblokir otomatis. Bedanya: IDS alert only, koneksi tidak diputus; IPS auto-block, cepat tapi salah blokir bisa mengganggu layanan sah.">
-  <span class="kicker">11 · IDS · IPS · SIEM</span>
-  <h2>Dari alarm jadi <span class="hl">respons</span></h2>
-  <div class="flow big">
-    <div class="card"><div class="icon">📡</div><h3>Sensor</h3><p>deteksi + bukti</p></div>
-    <div class="arrow">→</div>
-    <div class="card"><div class="icon">🗂️</div><h3>SIEM</h3><p>korelasi log</p></div>
-    <div class="arrow">→</div>
-    <div class="card"><div class="icon">🛡️</div><h3>IPS</h3><p>blokir / triage</p></div>
+  <div class="terminal" aria-label="Terminal log sensor IDS">
+    <div class="term-head"><b>ids-sensor-01</b><span>/var/log/suricata/fast.log</span><span class="right" id="termMode">MODE: NORMAL</span></div>
+    <div class="term-body" id="termBody"></div>
   </div>
-  <div class="btnrow">
-    <button class="btn on" id="intAlert">Alert Only (IDS)</button>
-    <button class="btn" id="intBlock">Auto-Block (IPS)</button>
-  </div>
-  <div class="log" id="intLog"></div>
-</section>
-
-<section class="slide" data-mode="1" data-note="Tiga takeaway: IDS adalah mata di dalam jaringan, firewall menjaga gerbang. Dua metode satu tim: signature presisi untuk yang dikenal, anomaly menangkap yang menyimpang. Tuning adalah kunci keseimbangan. Langkah lanjut: praktik tool nyata seperti Snort atau Suricata di lab. Terima kasih, sesi tanya jawab dibuka.">
-  <span class="kicker">12 · Kesimpulan</span>
-  <h2>Tiga hal <span class="hl">dibawa pulang</span></h2>
-  <div class="flow big">
-    <div class="card"><div class="icon">📡</div><h3>Mata di dalam</h3><p>gerbang ≠ lorong</p></div>
-    <div class="card"><div class="icon">🧩</div><h3>Dua metode, satu tim</h3><p>dikenal + menyimpang</p></div>
-    <div class="card"><div class="icon">⚖️</div><h3>Tuning kunci</h3><p>peka, tapi tak berisik</p></div>
-  </div>
-  <p class="oneline" style="font-size:26px;margin-top:26px">Terima kasih — <span class="hl">tanya jawab dibuka</span> 🙋</p>
-  <div class="btnrow">
-    <button class="btn primary" id="resetCam">↺ Reset kamera</button>
-    <button class="btn" data-jump="0">Ke judul</button>
-  </div>
-</section>
-
+</aside>
 </main>
 
 <div id="notes"></div>
 <nav>
-  <button class="btn" id="prevBtn">← Sebelumnya</button>
-  <span id="counter">1 / 12</span>
-  <button class="btn primary" id="nextBtn">Berikutnya →</button>
+  <button class="btn" id="prevBtn">Sebelumnya</button>
+  <div>
+    <div id="counter"><b>1</b> / 12</div>
+    <div class="keys">Panah: navigasi · N: notes · O: daftar slide · H: sembunyi HUD · F: fullscreen</div>
+  </div>
+  <button class="btn primary" id="nextBtn">Berikutnya</button>
 </nav>
-
-<div id="toc"><div class="box"><h3>Daftar Slide</h3><div id="tocList"></div>
-<p class="muted" style="margin-top:10px">Klik judul untuk lompat · Esc untuk tutup</p></div></div>
+<div id="toc" role="dialog" aria-label="Daftar slide"><div class="box">
+  <h3>Daftar slide</h3><p class="sub">Klik judul untuk lompat. Esc untuk tutup.</p>
+  <div id="tocList"></div>
+</div></div>
 
 <script>
 (function(){
 "use strict";
+var S={slide:0,fwOn:false,stage:0,scenario:"known",pos:"nids",demo:"normal",
+       threshold:70,sens:50,block:false,matched:false};
+window.__ids=S;
 var slides=[].slice.call(document.querySelectorAll(".slide"));
-var cur=0, mode=1;
-var modeNames={1:"Mode 1 · Trafik normal",2:"Mode 2 · Port scan / anomali",3:"Mode 3 · Signature hit",4:"Mode 4 · Zoom ke server (HIDS)"};
-var counter=document.getElementById("counter"),progress=document.getElementById("progress"),
-    notes=document.getElementById("notes"),modeText=document.getElementById("modeText");
-var titles=["Judul & Peta Materi","Mengapa IDS Dibutuhkan?","Definisi & Peran Inti IDS","Anatomi Alur Trafik",
+var titles=["Judul dan Peta Materi","Mengapa IDS Dibutuhkan?","Definisi dan Peran Inti IDS","Anatomi Alur Trafik",
 "Signature-Based Detection","Anomaly-Based Detection","Perbandingan Cepat Dua Metode","NIDS vs HIDS",
-"Live Demo Simulasi Serangan","False Positive, False Negative & Tuning","Integrasi: IDS, IPS & SIEM","Kesimpulan & Rencana Lanjutan"];
+"Live Demo Simulasi Serangan","False Positive, False Negative dan Tuning","Integrasi: IDS, IPS dan SIEM","Kesimpulan dan Rencana Lanjutan"];
+var stageTags=["Kota mini jaringan","Gerbang firewall dan lorong","Tiga pos: capture, analyze, alert",
+"Ring sensor di jalur utama","Arsip signature","Baseline dan ambang alarm","Dua menara deteksi",
+"Pos jalur vs agen di mesin","Deretan pintu port","Blip alarm di kota","Gerbang IPS dan hub SIEM","Semua pos menyala"];
+var vlabels=[
+ [[16,34,"Firewall","gerbang"],[50,26,"Menara radar IDS","sensor"],[84,34,"Server","tujuan paket"]],
+ [[18,36,"Gerbang firewall","menyaring"],[55,30,"Lorong","di dalam gedung"],[84,36,"Server",""]],
+ [[24,36,"Capture","salin paket"],[50,30,"Analyze","bandingkan pola"],[76,36,"Alert","catat bukti"]],
+ [[16,38,"Gerbang",""],[50,28,"Ring sensor","membaca tiap paket"],[84,38,"Server",""]],
+ [[50,26,"Arsip signature","48.210 pola"],[72,44,"Kartu cocok","alarm"]],
+ [[50,24,"Kolom trafik","per menit"],[78,40,"Bidang ambang","garis alarm"]],
+ [[30,28,"Signature","pola dikenal"],[70,28,"Anomaly","perilaku menyimpang"]],
+ [[34,28,"NIDS","pos di jalur"],[80,34,"HIDS","agen di server"]],
+ [[50,28,"Pintu port","21 sampai 8080"],[22,48,"Pemindai","satu alamat asing"]],
+ [[50,26,"Sensor","sensitivitas diatur"],[76,44,"Blip alarm","palsu atau asli"]],
+ [[30,28,"Hub SIEM","korelasi log"],[66,36,"Gerbang IPS","menutup saat blokir"],[86,40,"Server",""]],
+ [[18,34,"Firewall",""],[50,24,"Radar IDS",""],[84,34,"Server",""]]
+];
+var counter=document.getElementById("counter"),progress=document.getElementById("progress"),
+    notes=document.getElementById("notes"),statusEl=document.getElementById("status"),
+    statusText=document.getElementById("statusText"),stageTag=document.getElementById("stageTag"),
+    vlabelBox=document.getElementById("vlabels"),termBody=document.getElementById("termBody"),
+    termMode=document.getElementById("termMode");
 
-function show(i){
-  cur=Math.max(0,Math.min(slides.length-1,i));
-  slides.forEach(function(s,k){s.classList.toggle("active",k===cur);});
-  counter.textContent=(cur+1)+" / "+slides.length;
-  progress.style.width=((cur+1)/slides.length*100)+"%";
-  notes.innerHTML="<b>Catatan pemateri:</b> "+slides[cur].dataset.note;
-  setMode(parseInt(slides[cur].dataset.mode,10)||1);
+function setStatus(kind,text){
+  statusEl.className=kind==="warn"?"warn":kind==="crit"?"crit":"";
+  statusText.textContent=text;
+  termMode.textContent="MODE: "+(kind==="crit"?"SIGNATURE HIT":kind==="warn"?"ANOMALI":"NORMAL");
 }
-function setMode(m){mode=m;window.__idsMode=m;modeText.textContent=modeNames[m];}
-document.getElementById("modeBadge").onclick=function(){setMode(mode%4+1);};
-document.getElementById("nextBtn").onclick=function(){show(cur+1);};
-document.getElementById("prevBtn").onclick=function(){show(cur-1);};
+
+/* Terminal log sensor: baris baru berkala, isi mengikuti slide dan demo */
+var pools=[
+ [["info","sensor eth0 mirror aktif, 1.284 pkt/dtk, baseline stabil"],
+  ["ok","heartbeat ok, 48.210 signature termuat"],
+  ["info","trafik normal dari 192.168.10.0/24 menuju server"]],
+ [["info","firewall: 312 koneksi diizinkan, 17 ditolak di gerbang"],
+  ["warn","aktivitas di lorong dalam tidak terpantau sensor"],
+  ["info","menunggu sensor IDS diaktifkan"]],
+ [["info","[capture] salinan paket diteruskan ke mesin analisis"],
+  ["info","[analyze] membandingkan paket dengan signature dan baseline"],
+  ["warn","[alert] 1 pola mencurigakan, bukti dicatat"]],
+ [["info","paket 192.168.10.14:52341 -> server:443, normal"],
+  ["info","paket melewati ring sensor, terbaca utuh"],
+  ["warn","paket oranye menyimpang dari baseline, ditandai"]],
+ [["info","mencocokkan payload ke 48.210 signature"],
+  ["info","tidak ada kecocokan pada 1.284 paket terakhir"],
+  ["warn","payload dari 198.51.100.23:4444 perlu dicocokkan"]],
+ [["info","baseline trafik 42 pkt/dtk, deviasi dalam batas"],
+  ["warn","lonjakan 88% melewati ambang, alarm anomali"],
+  ["info","baseline diperbarui dari trafik 24 jam terakhir"]],
+ [["info","mesin signature: latensi cocok 0,4 ms per paket"],
+  ["info","mesin anomaly: skor deviasi dihitung per aliran"],
+  ["ok","dua mesin berjalan paralel pada sensor yang sama"]],
+ [["info","NIDS jalur utama: 3 segmen terpantau"],
+  ["info","HIDS server-01: integritas file sistem utuh"],
+  ["ok","agen HIDS melapor tiap 60 detik"]],
+ [["info","memantau jalur utama, menunggu demo dijalankan"],
+  ["info","baseline port per alamat: 2 port per menit"],
+  ["ok","sensor siap, aturan port scan aktif"]],
+ [["info","statistik 1 jam: 41 alarm, 3 terkonfirmasi"],
+  ["warn","alarm palsu naik, analis mulai lelah (alert fatigue)"],
+  ["info","tuning sensitivitas disarankan pada jendela maintenance"]],
+ [["info","log sensor diteruskan ke SIEM, korelasi berjalan"],
+  ["info","SIEM: 3 sumber log terhubung ke satu insiden"],
+  ["ok","tiket triage dibuat untuk analis"]],
+ [["ok","semua pos sensor menyala, kota terpantau"],
+  ["info","ringkasan sesi: 2 alarm, 0 intrusi lolos"],
+  ["info","langkah lanjut: lab Snort atau Suricata"]]
+];
+var demoPools={
+ scan:[["warn","203.0.113.7 menyentuh port 21, 22, 23 dalam 1 detik"],
+       ["warn","203.0.113.7 menyentuh 40 port dalam 3 detik, jauh di atas baseline"],
+       ["crit","ALERT dugaan port scan dari 203.0.113.7, bukti dicatat"]],
+ hit:[["warn","payload dari 198.51.100.23 cocok dengan pola berbahaya"],
+      ["crit","SIGNATURE HIT SID 2024897, pola reverse-shell, intrusi kritis"],
+      ["crit","admin dipanggil, paket disimpan sebagai bukti"]]
+};
+var poolIdx=0;
+function ts(){
+  var d=new Date(),p=function(n){return (n<10?"0":"")+n;};
+  return p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+}
+function tlog(sev,text){
+  var cur=termBody.querySelector(".cursor-line");
+  if(cur)cur.remove();
+  var div=document.createElement("div");div.className="line";
+  var label=sev==="crit"?"CRIT":sev==="warn"?"WARN":sev==="ok"?"OK  ":"INFO";
+  div.innerHTML='<span class="ts">'+ts()+'</span> <span class="sev '+sev+'">['+label+']</span> ';
+  div.appendChild(document.createTextNode(text));
+  termBody.appendChild(div);
+  var c=document.createElement("div");c.className="line cursor-line";
+  c.innerHTML='<span class="ts">'+ts()+'</span> <span class="cursor"></span>';
+  termBody.appendChild(c);
+  while(termBody.children.length>7)termBody.firstChild.remove();
+}
+function tick(){
+  if(document.hidden)return;
+  var pool=(S.demo!=="normal"&&S.slide===8)?demoPools[S.demo]:pools[S.slide];
+  var item=pool[poolIdx%pool.length];poolIdx++;
+  tlog(item[0],item[1]);
+}
+setInterval(tick,2600);
+
+function renderLabels(){
+  vlabelBox.innerHTML="";
+  vlabels[S.slide].forEach(function(l){
+    var d=document.createElement("div");d.className="vlabel";
+    d.style.left=l[0]+"%";d.style.top=l[1]+"%";
+    d.textContent=l[2];
+    if(l[3]){var s=document.createElement("small");s.textContent=l[3];d.appendChild(s);}
+    vlabelBox.appendChild(d);
+  });
+  stageTag.textContent=stageTags[S.slide];
+  [].forEach.call(document.querySelectorAll(".gen"),function(g){
+    g.hidden=parseInt(g.dataset.gen,10)!==S.slide;
+  });
+}
+function show(i){
+  S.slide=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach(function(s,k){s.classList.toggle("active",k===S.slide);});
+  counter.innerHTML="<b>"+(S.slide+1)+"</b> / "+slides.length+" &nbsp;·&nbsp; "+titles[S.slide];
+  progress.style.width=((S.slide+1)/slides.length*100)+"%";
+  notes.innerHTML="<b>Catatan pemateri:</b> "+slides[S.slide].dataset.note;
+  renderLabels();
+  [].forEach.call(tocList.children,function(b,k){b.classList.toggle("cur",k===S.slide);});
+  if(S.slide===1&&!S.fwOn)setStatus("warn","Tanpa IDS, lorong gelap");
+  else if(S.slide===8&&S.demo!=="normal")setStatus(S.demo==="hit"?"crit":"warn",S.demo==="hit"?"Signature hit: intrusi kritis":"Anomali: dugaan port scan");
+  else if(S.slide===10&&S.block)setStatus("crit","IPS: gerbang menutup, koneksi diputus");
+  else setStatus("ok","Sensor aktif, trafik normal");
+  poolIdx=0;tick();
+  if(window.__idsApply)window.__idsApply();
+}
+document.getElementById("nextBtn").onclick=function(){show(S.slide+1);};
+document.getElementById("prevBtn").onclick=function(){show(S.slide-1);};
 [].forEach.call(document.querySelectorAll("[data-jump]"),function(b){
   b.onclick=function(){show(parseInt(b.dataset.jump,10));};
 });
 var toc=document.getElementById("toc"),tocList=document.getElementById("tocList");
 titles.forEach(function(t,i){
-  var b=document.createElement("button");b.textContent=(i+1)+". "+t;
-  b.onclick=function(){toc.classList.remove("open");show(i);};tocList.appendChild(b);
+  var b=document.createElement("button");
+  b.innerHTML="<span>"+(i+1<10?"0":"")+(i+1)+"</span>";
+  b.appendChild(document.createTextNode(t));
+  b.onclick=function(){toc.classList.remove("open");show(i);};
+  tocList.appendChild(b);
 });
 toc.addEventListener("click",function(e){if(e.target===toc)toc.classList.remove("open");});
 document.addEventListener("keydown",function(e){
-  if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();show(cur+1);}
-  else if(e.key==="ArrowLeft")show(cur-1);
-  else if(e.key>="1"&&e.key<="4")setMode(parseInt(e.key,10));
+  if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();show(S.slide+1);}
+  else if(e.key==="ArrowLeft")show(S.slide-1);
+  else if(e.key==="Home")show(0);
+  else if(e.key==="End")show(slides.length-1);
   else if(e.key==="h"||e.key==="H")document.body.classList.toggle("hideui");
   else if(e.key==="n"||e.key==="N")notes.style.display=notes.style.display==="block"?"none":"block";
   else if(e.key==="o"||e.key==="O")toc.classList.toggle("open");
@@ -449,249 +638,517 @@ var tx=null;
 document.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;},{passive:true});
 document.addEventListener("touchend",function(e){
   if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;
-  if(dx<-60)show(cur+1);else if(dx>60)show(cur-1);
+  if(dx<-60)show(S.slide+1);else if(dx>60)show(S.slide-1);
 },{passive:true});
 
-/* Slide 2: before/after */
+/* Slide 2: toggle firewall / IDS */
 var baB=document.getElementById("baBefore"),baA=document.getElementById("baAfter");
 function ba(after){
+  S.fwOn=after;
   baB.classList.toggle("on",!after);baA.classList.toggle("on",after);
-  document.getElementById("gateImg").classList.toggle("dark",!after);
-  document.getElementById("baIcon2").textContent=after?"📡":"🌑";
-  document.getElementById("baTitle2").textContent=after?"Lorong terpantau radar":"Lorong tanpa CCTV";
-  document.getElementById("baText2").textContent=after
-    ?"tiap paket terbaca, serangan jadi alarm."
-    :"penyusup di dalam tak terlihat.";
+  document.getElementById("baBox").classList.toggle("live",after);
+  document.getElementById("baTitle").textContent=after?"Lorong terpantau radar":"Lorong tanpa CCTV";
+  document.getElementById("baText").textContent=after
+    ?"Tiap paket di lorong terbaca sensor. Gerakan penyusup jadi alarm dan bukti log."
+    :"Penyusup yang sudah di dalam bergerak tanpa terlihat. Tidak ada alarm, tidak ada bukti.";
+  setStatus(after?"ok":"warn",after?"Sensor aktif, lorong terpantau":"Tanpa IDS, lorong gelap");
+  tlog(after?"ok":"warn",after?"sensor IDS aktif di lorong, kubah radar menyala":"sensor IDS mati, lorong tidak terpantau");
+  if(window.__idsApply)window.__idsApply();
 }
 baB.onclick=function(){ba(false);};baA.onclick=function(){ba(true);};
 
-/* Slide 3: stages */
-var stageLogs=[
- '<span class="ok">[capture]</span> eth0 mirror · 1.284 pkt/dtk · salinan trafik diteruskan ke mesin analisis',
- '<span class="ok">[analyze]</span> membandingkan 1.284 pkt dengan signature + baseline perilaku… 1 pola mencurigakan',
- '<span class="crit">[alert]</span> SID 2001219 · port scan terdeteksi dari 203.0.113.7 · bukti tersimpan, admin diberi tahu'];
-var stageLog=document.getElementById("stageLog");stageLog.innerHTML=stageLogs[0];
+/* Slide 3: tahap capture, analyze, alert */
+var stageLines=[
+ ["info","[capture] eth0 mirror, 1.284 pkt/dtk, salinan diteruskan ke analisis"],
+ ["info","[analyze] membandingkan 1.284 pkt dengan signature dan baseline, 1 mencurigakan"],
+ ["crit","[alert] SID 2001219 port scan dari 203.0.113.7, bukti tersimpan, admin diberi tahu"]];
 [].forEach.call(document.querySelectorAll(".stage"),function(b){
   b.onclick=function(){
+    S.stage=parseInt(b.dataset.stage,10);
     [].forEach.call(document.querySelectorAll(".stage"),function(x){x.classList.remove("sel");});
-    b.classList.add("sel");stageLog.innerHTML=stageLogs[parseInt(b.dataset.stage,10)];
+    b.classList.add("sel");
+    tlog(stageLines[S.stage][0],stageLines[S.stage][1]);
+    setStatus(S.stage===2?"crit":"ok",S.stage===2?"Alarm: port scan terdeteksi":"Tahap "+["capture","analyze","alert"][S.stage]+" berjalan");
+    if(window.__idsApply)window.__idsApply();
   };
 });
 
-/* Slide 5: click-to-match */
+/* Slide 5: pencocokan signature */
 document.getElementById("matchBtn").onclick=function(){
-  var log=document.getElementById("matchLog");setMode(3);
-  log.innerHTML='<span class="warn">[paket]</span> payload mencurigakan masuk dari 198.51.100.23:4444… mencocokkan ke database…';
+  S.matched=false;
+  document.getElementById("matchTitle").textContent="Mencocokkan";
+  document.getElementById("matchText").textContent="Payload dari 198.51.100.23:4444 dibandingkan ke database signature.";
+  tlog("warn","payload mencurigakan masuk dari 198.51.100.23:4444, mencocokkan");
+  if(window.__idsApply)window.__idsApply();
   setTimeout(function(){
-    log.innerHTML+='<br><span class="crit">[MATCH]</span> SID 2024897 · pola reverse-shell dikenal · <b>ALARM: signature hit!</b> paket dicatat sebagai bukti.';
-  },900);
+    S.matched=true;
+    document.getElementById("matchTitle").textContent="Cocok: SID 2024897";
+    document.getElementById("matchText").textContent="Pola reverse-shell dikenal. Alarm berbunyi, paket dicatat sebagai bukti.";
+    document.getElementById("matchBox").classList.add("live");
+    setStatus("crit","Signature hit: reverse-shell");
+    tlog("crit","MATCH SID 2024897 pola reverse-shell, ALARM signature hit");
+    if(window.__idsApply)window.__idsApply();
+  },1100);
 };
 
-/* Slide 6: threshold bars */
+/* Slide 6: ambang anomali */
 var traffic=[34,42,38,55,47,60,52,88,96,64,45,40];
 var barsEl=document.getElementById("bars"),barDivs=[];
 traffic.forEach(function(v){
-  var d=document.createElement("div");d.style.height=v+"%";barsEl.appendChild(d);barDivs.push(d);
+  var d=document.createElement("div");d.style.height=v+"%";
+  barsEl.insertBefore(d,document.getElementById("thLine"));barDivs.push(d);
 });
 var thSlider=document.getElementById("thSlider");
 function thUpdate(){
-  var th=parseInt(thSlider.value,10),over=0;
+  var th=parseInt(thSlider.value,10);S.threshold=th;
   document.getElementById("thVal").textContent=th+"%";
+  document.getElementById("thLine").style.bottom=th+"%";
+  var over=0;
   traffic.forEach(function(v,i){
     var o=v>th;barDivs[i].classList.toggle("over",o);if(o)over++;
   });
   document.getElementById("thMsg").textContent=over===0
-    ?"⚠️ Terlalu tinggi — serangan ikut lolos."
-    :"🔔 "+over+" lonjakan → alarm anomali."+(th<45?" Tapi trafik wajar ikut tertandai.":"");
+    ?"Ambang terlalu tinggi: lonjakan serangan ikut lolos tanpa alarm."
+    :over+" lonjakan melewati ambang, alarm anomali berbunyi."+(th<45?" Tapi trafik ramai yang wajar ikut tertandai.":"");
+  if(window.__idsApply)window.__idsApply();
 }
 thSlider.addEventListener("input",thUpdate);thUpdate();
 
-/* Slide 7: scenario highlight */
-var scK=document.getElementById("scKnown"),scZ=document.getElementById("scZero"),scMsg=document.getElementById("scMsg");
-function scenario(zero){
+/* Slide 7: skenario known vs zero-day */
+var scK=document.getElementById("scKnown"),scZ=document.getElementById("scZero");
+function scenario(zero,silent){
+  S.scenario=zero?"zero":"known";
   scK.classList.toggle("on",!zero);scZ.classList.toggle("on",zero);
-  document.getElementById("panelSig").classList.toggle("sel",!zero);
-  document.getElementById("panelAno").classList.toggle("sel",zero);
-  scMsg.innerHTML=zero
-    ?"Zero-day belum punya pola → <span class='hl-amber'><b>anomaly</b></span> yang menangkap."
-    :"Pola sudah dikenal → <span class='hl-coral'><b>signature</b></span>, cocok = alarm.";
+  document.getElementById("panelSig").className="panel"+(zero?"":" sel");
+  document.getElementById("panelAno").className="panel"+(zero?" sel-warn":"");
+  document.getElementById("scMsg").textContent=zero
+    ?"Zero-day belum punya pola. Anomaly yang menangkap, dari penyimpangan perilaku."
+    :"Pola sudah dikenal. Signature yang menangkap, cocok langsung alarm.";
+  if(!silent)tlog(zero?"warn":"info",zero?"skenario zero-day probe, signature tidak punya pola, anomaly siaga"
+                               :"skenario known exploit, signature siap mencocokkan");
+  if(window.__idsApply)window.__idsApply();
 }
-scK.onclick=function(){scenario(false);};scZ.onclick=function(){scenario(true);};scenario(false);
+scK.onclick=function(){scenario(false);};scZ.onclick=function(){scenario(true);};
 
-/* Slide 9: demo */
-var demoLog=document.getElementById("demoLog");
+/* Slide 8: posisi sensor */
+[].forEach.call(document.querySelectorAll(".pos"),function(b){
+  b.onclick=function(){
+    S.pos=b.dataset.pos;
+    [].forEach.call(document.querySelectorAll(".pos"),function(x){x.classList.remove("sel");});
+    b.classList.add("sel");
+    tlog("info",S.pos==="hids"?"kamera ke server: agen HIDS memeriksa file dan proses"
+                               :"kamera ke jalur: NIDS melihat trafik antar-perangkat");
+    if(window.__idsApply)window.__idsApply();
+  };
+});
+
+/* Slide 9: demo port scan dan signature hit */
 var doorsEl=document.getElementById("doors"),doorEls=[];
+window.__doorState=[];
 [21,22,23,25,53,80,110,443,3306,8080].forEach(function(port){
   var d=document.createElement("div");d.className="door";d.textContent=port;
-  doorsEl.appendChild(d);doorEls.push(d);
+  doorsEl.appendChild(d);doorEls.push(d);window.__doorState.push(0);
 });
-function doorsReset(){doorEls.forEach(function(d){d.className="door";});}
-function dlog(html){demoLog.innerHTML+=html;demoLog.scrollTop=demoLog.scrollHeight;}
+function doorsReset(){
+  doorEls.forEach(function(d,i){d.className="door";window.__doorState[i]=0;});
+}
+function setDoor(i,state){
+  window.__doorState[i]=state;
+  doorEls[i].className="door"+(state===2?" open":state===1?" tried":"");
+}
 document.getElementById("demoScan").onclick=function(){
-  setMode(2);doorsReset();demoLog.innerHTML='<span class="ok">[ids]</span> memantau jalur utama…';
+  S.demo="scan";doorsReset();poolIdx=0;
+  setStatus("warn","Anomali: dugaan port scan");
+  tlog("warn","demo dimulai: satu alamat asing menyentuh pintu port berurutan");
   doorEls.forEach(function(d,i){setTimeout(function(){
-    d.classList.add("tried");
-    if(i===5||i===7)d.classList.add("open");
-  },350+i*260);});
-  setTimeout(function(){dlog('<br><span class="warn">[anomali]</span> 203.0.113.7 menyentuh 40 port dalam 3 detik — jauh di atas baseline.');},700);
-  setTimeout(function(){dlog('<br><span class="warn">[alert]</span> dugaan <b>port scan</b> · alarm anomali bertahap · bukti dicatat.');},1500);
+    setDoor(i,(i===5||i===7)?2:1);
+    if(window.__idsApply)window.__idsApply();
+  },320+i*280);});
+  setTimeout(function(){tlog("warn","203.0.113.7 menyentuh 40 port dalam 3 detik, jauh di atas baseline");},900);
+  setTimeout(function(){tlog("crit","ALERT dugaan port scan, alarm anomali bertahap, bukti dicatat");},1900);
+  if(window.__idsApply)window.__idsApply();
 };
 document.getElementById("demoHit").onclick=function(){
-  setMode(3);doorsReset();doorEls[7].classList.add("open");
-  demoLog.innerHTML='<span class="ok">[ids]</span> memantau jalur utama…';
-  setTimeout(function(){dlog('<br><span class="warn">[paket]</span> payload dari 198.51.100.23 cocok dengan pola berbahaya…');},700);
-  setTimeout(function(){dlog('<br><span class="crit">[alert]</span> <b>SIGNATURE HIT</b> SID 2024897 · intrusi kritis · admin dipanggil sekarang.');},1500);
+  S.demo="hit";doorsReset();poolIdx=0;setDoor(7,2);
+  setStatus("crit","Signature hit: intrusi kritis");
+  tlog("warn","demo dimulai: payload berbahaya masuk lewat port 443");
+  setTimeout(function(){tlog("crit","SIGNATURE HIT SID 2024897, intrusi kritis, admin dipanggil sekarang");},1000);
+  if(window.__idsApply)window.__idsApply();
 };
 document.getElementById("demoReset").onclick=function(){
-  setMode(1);doorsReset();demoLog.innerHTML='<span class="ok">[ids]</span> trafik kembali normal · sensor tetap memantau…';
+  S.demo="normal";doorsReset();poolIdx=0;
+  setStatus("ok","Sensor aktif, trafik normal");
+  tlog("ok","trafik kembali normal, sensor tetap memantau");
+  if(window.__idsApply)window.__idsApply();
 };
 
-/* Slide 10: sensitivity */
+/* Slide 10: sensitivitas */
 var sens=document.getElementById("sensSlider");
 function sensUpdate(){
-  var v=parseInt(sens.value,10);
+  var v=parseInt(sens.value,10);S.sens=v;
   document.getElementById("sensVal").textContent=v+"%";
   document.getElementById("sensMsg").textContent=
-    v<30?"⚠️ Terlalu longgar — serangan lolos diam-diam.":
-    v>75?"🔔 Terlalu peka — alarm palsu membanjir.":
-    "✅ Seimbang — tertangkap, tak berisik.";
+    v<30?"Terlalu longgar: serangan lolos diam-diam, false negative naik.":
+    v>75?"Terlalu peka: alarm palsu membanjir, analis kelelahan.":
+    "Seimbang: serangan tertangkap, alarm tidak berisik.";
   var hot=v<30?"cellFN":(v>75?"cellFP":"cellTP");
   ["cellTP","cellFP","cellFN","cellTN"].forEach(function(id){
     var el=document.getElementById(id);
     el.classList.toggle("hot",id===hot);
     el.classList.toggle("dim",id!==hot&&id!=="cellTN");
   });
+  if(window.__idsApply)window.__idsApply();
 }
 sens.addEventListener("input",sensUpdate);sensUpdate();
 
-/* Slide 11: IDS vs IPS */
-var intA=document.getElementById("intAlert"),intB=document.getElementById("intBlock"),intLog=document.getElementById("intLog");
+/* Slide 11: alert only vs auto-block */
+var intA=document.getElementById("intAlert"),intB=document.getElementById("intBlock");
 function integrate(block){
+  S.block=block;
   intA.classList.toggle("on",!block);intB.classList.toggle("on",block);
-  intLog.innerHTML=block
-    ?'<span class="crit">[ips]</span> signature hit → koneksi <b>langsung diputus otomatis</b>. Cepat, tapi salah blokir bisa mengganggu layanan sah.'
-    :'<span class="warn">[ids]</span> signature hit → alarm + bukti ke SIEM, <b>koneksi tidak diputus</b>. Analis yang memutuskan langkah berikutnya.';
+  document.getElementById("intMsg").textContent=block
+    ?"IPS memutus koneksi otomatis. Cepat, tapi salah blokir mengganggu layanan sah."
+    :"IDS memberi alarm dan bukti ke SIEM. Koneksi tidak diputus, analis yang memutuskan.";
+  setStatus(block?"crit":"warn",block?"IPS: gerbang menutup, koneksi diputus":"IDS: alarm saja, koneksi jalan");
+  tlog(block?"crit":"warn",block?"[ips] signature hit, koneksi langsung diputus otomatis"
+                                 :"[ids] signature hit, alarm dan bukti ke SIEM, koneksi tidak diputus");
+  if(window.__idsApply)window.__idsApply();
 }
-intA.onclick=function(){integrate(false);};intB.onclick=function(){integrate(true);};integrate(false);
+intA.onclick=function(){integrate(false);};intB.onclick=function(){integrate(true);};
 
-document.getElementById("resetCam").onclick=function(){setMode(1);};
-show(0);
+/* Inisialisasi, dukung ?slide=N untuk QA dan tautan langsung */
+var q=new URLSearchParams(location.search);
+var startSlide=parseInt(q.get("slide")||"1",10)-1;
+tlog("ok","sensor ids-sensor-01 mulai, 48.210 signature termuat");
+scenario(false,true);
+document.getElementById("intMsg").textContent=
+  "IDS memberi alarm dan bukti ke SIEM. Koneksi tidak diputus, analis yang memutuskan.";
+show(isNaN(startSlide)?0:startSlide);
+if(q.get("notes")==="1")notes.style.display="block";
 })();
+</script>
 
-/* Three.js: kota mini diorama (radar & penjaga gedung) — dimuat async, UI tidak menunggu CDN */
+<script>
+/* Kota mini jaringan Three.js. Satu dunia visual, sudut pandang dan objek
+   fokus berubah per slide mengikuti pembahasan. Dimuat async dari CDN,
+   UI dan terminal tidak menunggu. */
 (function(){
+"use strict";
 function initThree(){
-var camPos={x:0,y:8.2,z:16.2};
 try{
   if(typeof THREE==="undefined")throw new Error("three unavailable");
-  var wrap=document.getElementById("scene");
+  var S=window.__ids;
+  var wrap=document.getElementById("scene"),stage=document.getElementById("stage");
   var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-  renderer.setSize(window.innerWidth,window.innerHeight);
   wrap.appendChild(renderer.domElement);
   var scene=new THREE.Scene();
-  scene.fog=new THREE.Fog(0xF4F8FB,26,52);
-  var camera=new THREE.PerspectiveCamera(46,window.innerWidth/window.innerHeight,.1,120);
-  scene.add(new THREE.AmbientLight(0xffffff,.85));
-  var sun=new THREE.DirectionalLight(0xffffff,.75);sun.position.set(8,16,8);scene.add(sun);
+  scene.fog=new THREE.Fog(0xDFEBF4,34,64);
+  var camera=new THREE.PerspectiveCamera(44,1.6,.1,140);
+  scene.add(new THREE.AmbientLight(0xffffff,.92));
+  var sun=new THREE.DirectionalLight(0xffffff,.72);sun.position.set(9,17,9);scene.add(sun);
+  var fill=new THREE.DirectionalLight(0xDCEBF7,.3);fill.position.set(-10,8,-6);scene.add(fill);
 
-  var floor=new THREE.Mesh(new THREE.BoxGeometry(30,.6,20),
-    new THREE.MeshLambertMaterial({color:0xEBF2F7}));
-  floor.position.y=-.3;scene.add(floor);
-  var grid=new THREE.GridHelper(28,28,0xDCE7F2,0xDCE7F2);
+  function mat(c){return new THREE.MeshLambertMaterial({color:c});}
+  function box(w,h,d,c,x,y,z,parent){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));
+    m.position.set(x,y,z);(parent||scene).add(m);return m;
+  }
+  var C={ink:0x12263A,blue:0x1D63B8,normal:0x2E7FC2,sensor:0x0E8AAD,
+         anomaly:0xD9820B,critical:0xC6452F,white:0xFFFFFF,pale:0xD9EAF9,mid:0xA9CBE8};
+
+  /* Tanah, jalan, gedung kota */
+  box(32,.6,21,0xE3EDF5,0,-.3,0);
+  var grid=new THREE.GridHelper(30,30,0xC9DCEC,0xC9DCEC);
   grid.position.y=.02;grid.scale.z=.68;scene.add(grid);
-
-  var road=new THREE.Mesh(new THREE.BoxGeometry(27,.08,2.6),
-    new THREE.MeshLambertMaterial({color:0xDCE7F2}));
-  road.position.y=.05;scene.add(road);
-
-  var bColors=[0xFFFFFF,0xC7DFF5,0x9CC8EE,0xFFFFFF,0xD9EAF9];
-  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
-  for(var i=0;i<34;i++){
-    var w=1.2+rnd()*1.8,h=1+rnd()*4.2,d=1.2+rnd()*1.8;
-    var x=-13+rnd()*26,z=(rnd()<.5?-1:1)*(3.2+rnd()*5.4);
-    var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
-      new THREE.MeshLambertMaterial({color:bColors[i%bColors.length]}));
-    b.position.set(x,h/2,z);scene.add(b);
-    var roof=new THREE.Mesh(new THREE.BoxGeometry(w+.08,.1,d+.08),
-      new THREE.MeshLambertMaterial({color:0x1D63B8}));
-    roof.position.set(x,h+.05,z);scene.add(roof);
-  }
-  var gateMat=new THREE.MeshLambertMaterial({color:0x1D63B8});
-  [-1.7,1.7].forEach(function(z){
-    var post=new THREE.Mesh(new THREE.BoxGeometry(.5,3.4,.5),gateMat);
-    post.position.set(-11,1.7,z);scene.add(post);
-  });
-  var beam=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,3.9),gateMat);
-  beam.position.set(-11,3.5,0);scene.add(beam);
-
-  var tower=new THREE.Mesh(new THREE.CylinderGeometry(.28,.42,3.6,10),
-    new THREE.MeshLambertMaterial({color:0xFFFFFF}));
-  tower.position.set(0,1.8,-3.4);scene.add(tower);
-  var radarBall=new THREE.Mesh(new THREE.SphereGeometry(.62,20,16),
-    new THREE.MeshLambertMaterial({color:0x0EA5E9}));
-  radarBall.position.set(0,4,-3.4);scene.add(radarBall);
-  var dome=new THREE.Mesh(new THREE.SphereGeometry(5.4,28,14,0,Math.PI*2,0,Math.PI/2),
-    new THREE.MeshBasicMaterial({color:0x0EA5E9,transparent:true,opacity:.10,side:THREE.DoubleSide}));
-  dome.position.set(0,0,-1);scene.add(dome);
-  var ring=new THREE.Mesh(new THREE.RingGeometry(.96,1,64),
-    new THREE.MeshBasicMaterial({color:0x0EA5E9,transparent:true,opacity:.65,side:THREE.DoubleSide}));
-  ring.rotation.x=-Math.PI/2;ring.position.set(0,.09,-1);scene.add(ring);
-
-  var server=new THREE.Mesh(new THREE.BoxGeometry(2.6,4.6,2.6),
-    new THREE.MeshLambertMaterial({color:0x1D63B8}));
-  server.position.set(10.6,2.3,-3.6);scene.add(server);
-  for(var s=0;s<4;s++){
-    var strip=new THREE.Mesh(new THREE.BoxGeometry(2.66,.14,2.66),
-      new THREE.MeshBasicMaterial({color:0x38A3E8}));
-    strip.position.set(10.6,.9+s*1.05,-3.6);scene.add(strip);
+  box(29,.09,2.7,0xB9D2E8,0,.05,0);
+  for(var dash=-13;dash<=13;dash+=2)box(1,.03,.16,C.white,dash,.11,0);
+  var seed=11;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  var bColors=[C.white,C.pale,C.mid,C.white,0xC7DFF5];
+  for(var i=0;i<40;i++){
+    var front=rnd()<.38;
+    var w=.9+rnd()*1.1,h=front?.5+rnd()*.9:.8+rnd()*2.6,d=.9+rnd()*1.1;
+    var x=-14.5+rnd()*29,z=front?(4.6+rnd()*4.6):-(4.8+rnd()*4.8);
+    if(Math.abs(x)<3&&z<0)continue;
+    box(w,h,d,bColors[i%bColors.length],x,h/2,z);
+    box(w+.08,.1,d+.08,0x8FB6D9,x,h+.05,z);
   }
 
+  /* Gerbang firewall */
+  var gate=new THREE.Group();scene.add(gate);
+  box(.55,3.6,.55,C.blue,-11,1.8,-1.8,gate);
+  box(.55,3.6,.55,C.blue,-11,1.8,1.8,gate);
+  box(.55,.55,4.2,C.blue,-11,3.7,0,gate);
+  var gateLight=new THREE.Mesh(new THREE.SphereGeometry(.24,14,12),
+    new THREE.MeshBasicMaterial({color:C.sensor}));
+  gateLight.position.set(-11,4.25,0);gate.add(gateLight);
+
+  /* Menara radar IDS, kubah, ring sensor */
+  var tower=new THREE.Mesh(new THREE.CylinderGeometry(.3,.46,3.8,12),mat(C.white));
+  tower.position.set(0,1.9,-3.6);scene.add(tower);
+  box(1.5,.5,1.5,C.pale,0,.25,-3.6);
+  var radarBall=new THREE.Mesh(new THREE.SphereGeometry(.66,22,18),mat(C.sensor));
+  radarBall.position.set(0,4.25,-3.6);scene.add(radarBall);
+  var dome=new THREE.Mesh(new THREE.SphereGeometry(5.6,30,15,0,Math.PI*2,0,Math.PI/2),
+    new THREE.MeshBasicMaterial({color:C.sensor,transparent:true,opacity:.055,side:THREE.DoubleSide,depthWrite:false}));
+  dome.position.set(0,0,0);scene.add(dome);
+  var ring=new THREE.Mesh(new THREE.RingGeometry(.95,1,72),
+    new THREE.MeshBasicMaterial({color:C.sensor,transparent:true,opacity:.6,side:THREE.DoubleSide,depthWrite:false}));
+  ring.rotation.x=-Math.PI/2;ring.position.set(0,.1,0);scene.add(ring);
+  var ringFixed=new THREE.Mesh(new THREE.TorusGeometry(2.5,.07,10,64),mat(C.sensor));
+  ringFixed.rotation.x=Math.PI/2;ringFixed.position.set(0,.16,0);scene.add(ringFixed);
+
+  /* Gedung server */
+  var server=new THREE.Group();scene.add(server);
+  box(2.7,4.8,2.7,C.blue,10.8,2.4,-3.8,server);
+  for(var s2=0;s2<4;s2++)box(2.76,.15,2.76,C.normal,10.8,.95+s2*1.08,-3.8,server);
+  box(3,.18,3,C.ink,10.8,4.9,-3.8,server);
+
+  /* Paket data di jalan */
   var packets=[];
-  for(var p=0;p<26;p++){
-    var pk=new THREE.Mesh(new THREE.SphereGeometry(.27,14,12),
-      new THREE.MeshBasicMaterial({color:0x38A3E8}));
-    pk.position.set(-13+rnd()*26,.45,(rnd()-.5)*1.7);
-    pk.userData={speed:.028+rnd()*.035};
+  for(var p=0;p<24;p++){
+    var pk=new THREE.Mesh(new THREE.SphereGeometry(.28,14,12),
+      new THREE.MeshBasicMaterial({color:C.normal}));
+    pk.position.set(-14+rnd()*28,.48,(rnd()-.5)*1.7);
+    pk.userData={speed:.03+rnd()*.034,lane:pk.position.z};
     scene.add(pk);packets.push(pk);
   }
 
+  /* Slide 3: tiga pos gerbang capture, analyze, alert */
+  var arches=new THREE.Group();scene.add(arches);
+  var archMats=[];
+  [[-6.5,C.blue],[0,C.sensor],[6.5,C.critical]].forEach(function(a){
+    var m=mat(a[1]);archMats.push(m);
+    [-1.7,1.7].forEach(function(z){
+      var post=new THREE.Mesh(new THREE.BoxGeometry(.42,3.1,.42),m);
+      post.position.set(a[0],1.55,z);arches.add(post);
+    });
+    var beam=new THREE.Mesh(new THREE.BoxGeometry(.42,.42,3.9),m);
+    beam.position.set(a[0],3.25,0);arches.add(beam);
+  });
+
+  /* Slide 5: arsip kartu signature dan cincin sidik jari */
+  var archive=new THREE.Group();scene.add(archive);
+  var cards=[];
+  for(var ci=0;ci<7;ci++){
+    var card=box(1.15,2.5,.16,ci===4?C.pale:C.white,-6.6+ci*2.2,1.45,-4.9,archive);
+    box(1.15,.34,.18,C.blue,-6.6+ci*2.2,2.55,-4.9,archive);
+    cards.push(card);
+  }
+  var finger=new THREE.Group();archive.add(finger);
+  [1.5,1.05,.62].forEach(function(r){
+    var t=new THREE.Mesh(new THREE.TorusGeometry(r,.09,10,48),mat(C.critical));
+    t.rotation.x=Math.PI/2;t.position.set(2.2,.14,-1.9);finger.add(t);
+  });
+
+  /* Slide 6: kolom trafik 3D dan bidang ambang */
+  var barsGroup=new THREE.Group();scene.add(barsGroup);
+  var traffic=[34,42,38,55,47,60,52,88,96,64,45,40],barMeshes=[];
+  traffic.forEach(function(v,i){
+    var h=v/100*4.6;
+    var b=box(.82,h,.82,C.normal,-7.7+i*1.4,h/2,-4.6,barsGroup);
+    barMeshes.push(b);
+  });
+  var thPlane=new THREE.Mesh(new THREE.BoxGeometry(17,.06,1.7),
+    new THREE.MeshBasicMaterial({color:C.critical,transparent:true,opacity:.55}));
+  thPlane.position.set(0,3.2,-4.6);barsGroup.add(thPlane);
+
+  /* Slide 7: dua menara deteksi */
+  var twins=new THREE.Group();scene.add(twins);
+  function miniTower(x,color){
+    var g=new THREE.Group();g.position.x=x;twins.add(g);
+    var t=new THREE.Mesh(new THREE.CylinderGeometry(.34,.52,3.4,12),mat(C.white));
+    t.position.set(0,1.7,-4.2);g.add(t);
+    var ball=new THREE.Mesh(new THREE.SphereGeometry(.72,22,18),mat(color));
+    ball.position.set(0,3.95,-4.2);g.add(ball);
+    var r=new THREE.Mesh(new THREE.TorusGeometry(1.9,.07,10,56),mat(color));
+    r.rotation.x=Math.PI/2;r.position.set(0,.16,-2.2);g.add(r);
+    return ball;
+  }
+  var twinSig=miniTower(-4.6,C.critical),twinAno=miniTower(4.6,C.anomaly);
+
+  /* Slide 8: chip HIDS di muka server */
+  var chip=new THREE.Group();scene.add(chip);
+  box(1.5,1.5,.22,C.ink,10.8,2.5,-2.32,chip);
+  box(.85,.85,.26,C.sensor,10.8,2.5,-2.32,chip);
+  for(var pin=-2;pin<=2;pin++){
+    box(.14,.5,.14,C.mid,10.8+pin*.32,3.48,-2.32,chip);
+    box(.14,.5,.14,C.mid,10.8+pin*.32,1.52,-2.32,chip);
+  }
+
+  /* Slide 9: deretan pintu port 3D */
+  var doorsGroup=new THREE.Group();scene.add(doorsGroup);
+  var doorMeshes=[];
+  for(var di=0;di<10;di++){
+    var dm=box(1.25,2.6,.24,0xA9CBE8,-8.1+di*1.8,1.3,-4.7,doorsGroup);
+    box(1.35,.16,.3,C.blue,-8.1+di*1.8,2.68,-4.7,doorsGroup);
+    var knob=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),mat(C.ink));
+    knob.position.set(-7.68+di*1.8,1.3,-4.52);doorsGroup.add(knob);
+    doorMeshes.push(dm);
+  }
+  var scanBeam=new THREE.Mesh(new THREE.BoxGeometry(.14,3.1,.14),
+    new THREE.MeshBasicMaterial({color:C.anomaly,transparent:true,opacity:.85}));
+  scanBeam.position.set(-8.1,1.55,-4.2);doorsGroup.add(scanBeam);
+
+  /* Slide 10: blip alarm tersebar */
+  var blips=new THREE.Group();scene.add(blips);
+  var blipMeshes=[];
+  for(var bi=0;bi<42;bi++){
+    var bl=new THREE.Mesh(new THREE.SphereGeometry(bi===0?.34:.2,12,10),
+      new THREE.MeshBasicMaterial({color:bi===0?C.critical:C.anomaly}));
+    bl.position.set(-12+rnd()*24,1.4+rnd()*3.4,-6.5+rnd()*11);
+    if(Math.abs(bl.position.z)<1.8)bl.position.z+=3;
+    blips.add(bl);blipMeshes.push(bl);
+  }
+
+  /* Slide 11: hub SIEM, garis korelasi, palang IPS */
+  var siemGroup=new THREE.Group();scene.add(siemGroup);
+  box(2.4,5.6,2.4,C.ink,2.8,2.8,-6.2,siemGroup);
+  for(var sw=0;sw<5;sw++)box(2.46,.14,2.46,C.sensor,2.8,.9+sw*1.05,-6.2,siemGroup);
+  var antenna=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.7,8),mat(C.ink));
+  antenna.position.set(2.8,6.45,-6.2);siemGroup.add(antenna);
+  var siemBall=new THREE.Mesh(new THREE.SphereGeometry(.3,14,12),
+    new THREE.MeshBasicMaterial({color:C.sensor}));
+  siemBall.position.set(2.8,7.4,-6.2);siemGroup.add(siemBall);
+  function link(a,b){
+    var geo=new THREE.BufferGeometry().setFromPoints(
+      [new THREE.Vector3(a[0],a[1],a[2]),new THREE.Vector3(b[0],b[1],b[2])]);
+    siemGroup.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color:C.sensor,transparent:true,opacity:.65})));
+  }
+  link([2.8,6.2,-6.2],[0,4.4,-3.6]);
+  link([2.8,6.2,-6.2],[10.8,5,-3.8]);
+  link([2.8,6.2,-6.2],[-11,4.1,0]);
+  var ipsPost=box(.5,3,.5,C.critical,6.2,1.5,1.9,siemGroup);
+  var armPivot=new THREE.Group();armPivot.position.set(6.2,2.8,1.9);siemGroup.add(armPivot);
+  var arm=box(.22,.22,4.1,C.critical,0,0,-2.05,armPivot);
+  box(.24,.24,.8,C.white,0,0,-1.1,armPivot);
+  box(.24,.24,.8,C.white,0,0,-2.9,armPivot);
+
+  /* Slide 12: pos sensor di empat sudut */
+  var posts=new THREE.Group();scene.add(posts);
+  [[-12,-6],[12,-6],[-12,5.6],[12,5.6]].forEach(function(pt){
+    var t=new THREE.Mesh(new THREE.CylinderGeometry(.16,.24,2.4,10),mat(C.white));
+    t.position.set(pt[0],1.2,pt[1]);posts.add(t);
+    var b=new THREE.Mesh(new THREE.SphereGeometry(.4,16,12),
+      new THREE.MeshBasicMaterial({color:C.sensor}));
+    b.position.set(pt[0],2.75,pt[1]);posts.add(b);
+  });
+
+  var camTargets=[
+    {p:[0,10,20.5],l:[0,1,-1]},{p:[-4.5,7.6,18],l:[-3,1.2,-1]},
+    {p:[0,8.6,19.5],l:[0,1.1,-1]},{p:[0,6.8,16.5],l:[0,.9,0]},
+    {p:[1.5,7.4,17.5],l:[1,1.2,-2.4]},{p:[0,8,18.5],l:[0,1.4,-2.6]},
+    {p:[0,8.2,19],l:[0,1.3,-2.4]},{p:[2,8.8,19.5],l:[2.4,1.4,-2.4]},
+    {p:[0,7.8,18.5],l:[0,1.2,-2.4]},{p:[0,10.2,20.5],l:[0,1.2,-1]},
+    {p:[2.5,8.4,19.5],l:[2.6,1.6,-2.6]},{p:[0,10.6,21.5],l:[0,1,-1]}];
+  var camPos={x:0,y:10,z:20.5},lookPos={x:0,y:1.2,z:-1};
   var mx=0,my=0;
   document.addEventListener("mousemove",function(e){
     mx=(e.clientX/window.innerWidth-.5)*2;my=(e.clientY/window.innerHeight-.5)*2;
   });
-  window.addEventListener("resize",function(){
-    camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth,window.innerHeight);
-  });
+  function resize(){
+    var w=stage.clientWidth||800,h=stage.clientHeight||500;
+    renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize",resize);resize();
 
-  var camByMode={1:{x:0,y:8.2,z:16.2},2:{x:-4,y:7,z:15},3:{x:3.5,y:6.5,z:14},4:{x:7.6,y:4.6,z:6.5}};
-  var lookByMode={1:{x:0,y:1,z:0},2:{x:-3,y:1,z:0},3:{x:2,y:1,z:0},4:{x:10.6,y:2.2,z:-3.6}};
+  window.__idsApply=function(){
+    var sl=S.slide;
+    arches.visible=sl===2;
+    archive.visible=sl===4;
+    barsGroup.visible=sl===5;
+    twins.visible=sl===6;
+    chip.visible=sl===7;
+    doorsGroup.visible=sl===8;
+    blips.visible=sl===9;
+    siemGroup.visible=sl===10;
+    posts.visible=sl===11;
+    tower.visible=sl!==6;radarBall.visible=sl!==6;
+    var sensorOn=!(sl===1&&!S.fwOn);
+    dome.visible=sensorOn&&sl!==6;
+    ring.visible=sensorOn;
+    ringFixed.visible=sensorOn&&sl!==6;
+    gateLight.material.color.setHex(sl===1&&!S.fwOn?C.anomaly:C.sensor);
+    archMats.forEach(function(m,i){
+      m.color.setHex(i===S.stage?[C.blue,C.sensor,C.critical][i]:0xB9CBDC);
+    });
+    cards.forEach(function(c,i){
+      c.material.color.setHex(i===4?(S.matched?C.critical:0xF2C14E):C.white);
+    });
+    traffic.forEach(function(v,i){
+      barMeshes[i].material.color.setHex(v>S.threshold?C.anomaly:C.normal);
+    });
+    thPlane.position.y=S.threshold/100*4.6;
+    twinSig.scale.setScalar(S.scenario==="known"?1.3:.85);
+    twinAno.scale.setScalar(S.scenario==="zero"?1.3:.85);
+    doorMeshes.forEach(function(d,i){
+      var st=(window.__doorState||[])[i]||0;
+      d.material.color.setHex(st===2?C.critical:st===1?0xF2C14E:0xA9CBE8);
+    });
+    var blipCount=Math.round(2+S.sens/100*40);
+    blipMeshes.forEach(function(b,i){b.visible=i<blipCount;});
+  };
+  window.__idsApply();
+
   var t=0;
   (function animate(){
     requestAnimationFrame(animate);t+=.016;
-    var ct=camByMode[window.__idsMode||1],lt=lookByMode[window.__idsMode||1];
-    camPos.x+=(ct.x+mx*1.6-camPos.x)*.045;
-    camPos.y+=(ct.y-my*1.1-camPos.y)*.045;
-    camPos.z+=(ct.z-camPos.z)*.045;
+    var sl=S.slide,target=camTargets[sl];
+    if(sl===7&&S.pos==="hids")target={p:[7.4,4.4,4.6],l:[10.8,2.5,-3.4]};
+    camPos.x+=(target.p[0]+mx*1.3-camPos.x)*.045;
+    camPos.y+=(target.p[1]-my*.9-camPos.y)*.045;
+    camPos.z+=(target.p[2]-camPos.z)*.045;
+    lookPos.x+=(target.l[0]-lookPos.x)*.06;
+    lookPos.y+=(target.l[1]-lookPos.y)*.06;
+    lookPos.z+=(target.l[2]-lookPos.z)*.06;
     camera.position.set(camPos.x,camPos.y,camPos.z);
-    camera.lookAt(lt.x,lt.y,lt.z);
-    var rp=(t%.9)/.9;
-    ring.scale.setScalar(1+rp*7.5);
-    ring.material.opacity=.65*(1-rp);
-    ring.material.color.setHex((window.__idsMode||1)===2?0xF59E0B:(window.__idsMode||1)===3?0xE85D4A:0x0EA5E9);
-    dome.material.color.setHex((window.__idsMode||1)===3?0xE85D4A:(window.__idsMode||1)===2?0xF59E0B:0x0EA5E9);
-    radarBall.material.color.setHex((window.__idsMode||1)===3?0xE85D4A:(window.__idsMode||1)===2?0xF59E0B:0x0EA5E9);
-    radarBall.position.y=4+Math.sin(t*2)*.12;
+    camera.lookAt(lookPos.x,lookPos.y,lookPos.z);
+
+    var alert=(S.demo==="hit"&&sl===8)||(sl===4&&S.matched)||(sl===2&&S.stage===2)||(sl===10&&S.block);
+    var warn=(S.demo==="scan"&&sl===8)||sl===5||(sl===1&&!S.fwOn)||(sl===6&&S.scenario==="zero");
+    var ringColor=alert?C.critical:warn?C.anomaly:C.sensor;
+    var rp=(t%.95)/.95;
+    ring.scale.setScalar(1+rp*7.2);
+    ring.material.opacity=.55*(1-rp);
+    ring.material.color.setHex(ringColor);
+    dome.material.color.setHex(ringColor);
+    dome.material.opacity=alert?.13:.055;
+    radarBall.material.color.setHex(ringColor);
+    radarBall.position.y=4.25+Math.sin(t*2)*.11;
+    gateLight.scale.setScalar(1+Math.sin(t*4)*.18);
+    finger.scale.setScalar(S.matched?1+Math.sin(t*5)*.07:1);
+    if(cards[4])cards[4].position.y=1.45+(S.matched?Math.sin(t*5)*.09:0);
+    twinSig.position.y=3.95+Math.sin(t*2.2)*.1;
+    twinAno.position.y=3.95+Math.cos(t*2.2)*.1;
+    scanBeam.visible=S.demo==="scan";
+    if(S.demo==="scan")scanBeam.position.x=-8.1+((t*2.4)%1)*16.2;
+    blipMeshes.forEach(function(b,i){
+      if(b.visible)b.scale.setScalar(1+Math.sin(t*4+i*1.7)*.35);
+    });
+    siemBall.scale.setScalar(1+Math.sin(t*4)*.3);
+    var armTarget=S.block?0:-1.15;
+    armPivot.rotation.x+=(armTarget-armPivot.rotation.x)*.06;
+
     packets.forEach(function(pk,i){
-      pk.position.x+=pk.userData.speed*((window.__idsMode||1)===2?1.7:1);
-      if(pk.position.x>13.5)pk.position.x=-13.5;
-      pk.position.y=.45+Math.sin(t*3+i)*.07;
-      var c=0x38A3E8;
-      if((window.__idsMode||1)===2&&i%3===0)c=0xF59E0B;
-      if((window.__idsMode||1)===3&&i%5===0)c=0xE85D4A;
+      var speed=pk.userData.speed;
+      if(S.demo==="scan"&&sl===8)speed*=1.8;
+      if(sl===10&&S.block&&pk.position.x>4.4&&pk.position.x<6.2&&i%4===0)speed=0;
+      pk.position.x+=speed;
+      if(pk.position.x>14.5)pk.position.x=-14.5;
+      pk.position.y=.48+Math.sin(t*3+i)*.06;
+      var c=C.normal;
+      if(sl===1&&!S.fwOn&&i%4===0)c=C.anomaly;
+      if(sl===3&&i%6===0)c=C.anomaly;
+      if(sl===4&&i%5===0)c=S.matched?C.critical:C.anomaly;
+      if(sl===5&&i%4===0)c=C.anomaly;
+      if(sl===6&&S.scenario==="zero"&&i%4===0)c=C.anomaly;
+      if(sl===8&&S.demo==="scan"&&i%3===0)c=C.anomaly;
+      if(sl===8&&S.demo==="hit"&&i%5===0)c=C.critical;
+      if(sl===9&&i%7===0)c=C.critical;
+      if(sl===10&&i%4===0)c=C.critical;
       pk.material.color.setHex(c);
-      pk.scale.setScalar(Math.abs(pk.position.x)<5.4?1.35:1);
+      var inRing=Math.abs(pk.position.x)<5.4;
+      pk.scale.setScalar(inRing&&c!==C.normal?1.55:inRing?1.25:1);
     });
     renderer.render(scene,camera);
   })();
@@ -700,11 +1157,16 @@ try{
   document.getElementById("scene").style.display="none";
 }
 }
-var s=document.createElement("script");
-s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-s.onload=initThree;
-s.onerror=function(){document.getElementById("fallback").style.display="block";};
-document.head.appendChild(s);
+var cdns=["https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+          "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
+          "https://unpkg.com/three@0.128.0/build/three.min.js"];
+(function loadThree(i){
+  if(i>=cdns.length){document.getElementById("fallback").style.display="block";return;}
+  var s=document.createElement("script");
+  s.src=cdns[i];s.onload=initThree;
+  s.onerror=function(){loadThree(i+1);};
+  document.head.appendChild(s);
+})(0);
 })();
 </script>
 </body>
