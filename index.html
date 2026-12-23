@@ -20,6 +20,7 @@ body.no-webgl .stage3d{display:none}
 .copy{position:absolute;left:52px;top:46px;width:min(470px,36vw);z-index:5}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#2FD4C4;margin-bottom:14px}
 h1,h2{font-size:clamp(38px,3.9vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.points{margin:18px 0 0 26px;font-size:clamp(19px,1.6vw,23px);line-height:1.55;font-weight:700;color:#EAF3FF;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .lead{margin-top:16px;font-size:clamp(18px,1.45vw,21px);line-height:1.45;font-weight:500;color:#EAF3FF;max-width:32ch;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 /* dock interaktif: satu-satunya elemen aksi di tengah slide, jelas berlabel */
 .dock{position:absolute;left:50%;transform:translateX(-50%);bottom:104px;z-index:8;display:flex;align-items:center;gap:18px;background:rgba(3,10,22,.94);border:2px solid #FFD23F;border-radius:16px;padding:14px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55);max-width:min(920px,94vw)}
@@ -30,12 +31,12 @@ button.act{min-height:56px;font:inherit;font-weight:800;font-size:17.5px;padding
 button.act+button.act{border-left:2px solid rgba(255,255,255,.85)}
 button.act:hover{background:rgba(255,255,255,.18)}
 button.act:active{transform:translateY(1px)}
-button.act.on{background:#2FD4C4;color:#04222A}
+button.act.on{background:#FFD23F;color:#071426}
 .sliderWrap{display:flex;align-items:center;gap:14px;flex:none}
 .sliderWrap .end{font-size:14px;font-weight:700;color:#CFE3F7;white-space:nowrap}
 input[type=range]{-webkit-appearance:none;appearance:none;width:260px;height:10px;border-radius:99px;background:linear-gradient(90deg,#2FD4C4,#FFD23F,#FF7A5C);cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;border:5px solid #071426;box-shadow:0 0 0 2.5px #fff,0 6px 16px rgba(0,0,0,.5);cursor:grab}
-input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid #071426;box-shadow:0 0 0 2.5px #fff;cursor:grab}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#FFD23F;border:5px solid #071426;box-shadow:0 0 0 2.5px #fff,0 6px 16px rgba(0,0,0,.5);cursor:grab}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#FFD23F;border:5px solid #071426;box-shadow:0 0 0 2.5px #fff;cursor:grab}
 button:focus-visible,input[type=range]:focus-visible{outline:4px solid #FFD23F;outline-offset:3px}
 /* terminal hanya slide demo */
 .term{position:absolute;right:36px;width:min(560px,46vw);bottom:196px;z-index:6;background:#02060F;border:2px solid rgba(47,212,196,.9);border-radius:12px;padding:14px 18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;line-height:1.55;color:#E6F4FF;min-height:132px}
@@ -45,14 +46,14 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:20;height:80px;display:flex;a
 nav .navbtn{min-height:54px;font:inherit;font-weight:800;font-size:17px;padding:12px 24px;border-radius:12px;border:2.5px solid #fff;background:#fff;color:#071426;cursor:pointer;flex:none}
 nav .navbtn:hover{background:#2FD4C4;border-color:#2FD4C4}
 nav .navbtn:disabled{background:transparent;color:rgba(255,255,255,.38);border-color:rgba(255,255,255,.3);cursor:not-allowed}
-nav .util{min-height:48px;font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;flex:none}
-nav .util:hover{border-color:#fff;background:rgba(255,255,255,.14)}
+.closeBtn{float:right;margin-left:16px}
+nav .util,.closeBtn{min-height:48px;font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:10px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;flex:none}
+nav .util:hover,.closeBtn:hover{border-color:#fff;background:rgba(255,255,255,.14)}
 nav .spacer{flex:1}
 #dots{display:flex;gap:8px;align-items:center}
 #dots button{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:transparent;cursor:pointer;padding:0}
 #dots button.on{background:#2FD4C4;border-color:#2FD4C4;transform:scale(1.25)}
 #count{font-weight:800;font-size:16px;min-width:64px;text-align:center}
-#bar{position:fixed;top:0;left:0;height:4px;background:#2FD4C4;z-index:30;transition:width .3s}
 #notes{position:fixed;left:28px;right:28px;bottom:96px;z-index:25;display:none;background:#02060F;border:3px solid #FFD23F;color:#fff;border-radius:14px;padding:18px 22px;font-size:18.5px;line-height:1.5}
 #overview{position:fixed;inset:0;z-index:40;display:none;background:#071426;padding:40px;overflow:auto}
 #overview h3{font-size:32px;margin-bottom:22px}
@@ -66,31 +67,31 @@ nav .spacer{flex:1}
 @media(max-width:900px){.copy{left:22px;top:24px;width:min(430px,78vw)}h1,h2{font-size:32px}.lead{font-size:16.5px}
  .dock{flex-wrap:wrap;justify-content:center;bottom:92px}.dock .verdict{max-width:88vw;text-align:center}
  input[type=range]{width:200px}.term{left:16px;right:16px;width:auto;bottom:auto;top:210px;font-size:13px;min-height:0}
- nav{gap:10px;padding:0 14px}nav .util{display:none}#dots{display:none}nav .navbtn{padding:10px 16px;font-size:15.5px}}
-@media(prefers-reduced-motion:reduce){.slide.active .copy{animation:none}#bar{transition:none}}
+ nav{gap:10px;padding:0 14px}.closeBtn{float:right;margin-left:16px}
+nav .util,.closeBtn{display:none}#dots{display:none}nav .navbtn{padding:10px 16px;font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){.slide.active .copy{animation:none}}
 </style></head><body>
-<div id="bar"></div>
 <main id="deck"></main>
-<div id="notes" role="note" aria-label="Catatan pemateri"></div>
-<div id="overview" role="dialog" aria-label="Daftar slide"><h3>Daftar slide</h3><div class="grid" id="ovgrid"></div></div>
+<div id="notes" role="note" aria-label="Catatan pemateri"><button class="util closeBtn" id="closeNotes" aria-label="Tutup catatan">Tutup</button><span id="notesText"></span></div>
+<div id="overview" role="dialog" aria-label="Daftar slide"><button class="util closeBtn" id="closeOverview" aria-label="Tutup daftar slide">Tutup</button><h3>Daftar slide</h3><div class="grid" id="ovgrid"></div></div>
 <nav aria-label="Navigasi slide"><button class="navbtn" id="prev" aria-label="Slide sebelumnya">&#8592; Sebelumnya</button><div class="spacer"></div><div id="dots" aria-label="Pilih slide"></div><div id="count" aria-live="polite"></div><div class="spacer"></div><button class="util" id="btnOverview" aria-label="Daftar slide (O)">Daftar slide</button><button class="util" id="btnNotes" aria-label="Catatan pemateri (N)">Catatan</button><button class="util" id="btnFull" aria-label="Layar penuh (F)">Layar penuh</button><button class="navbtn" id="next" aria-label="Slide berikutnya">Berikutnya &#8594;</button></nav>
 <script>
 const S=[
 {img:"assets/fallback-01.webp",k:"Intrusion Detection System",t:"CCTV jaringan yang selalu siaga",lead:"IDS mengawasi lalu lintas jaringan dan membunyikan alarm saat ada yang mencurigakan.",chips:["Sensor","Alarm","Bukti log"],note:"Hari ini saya memaparkan IDS: sensor yang mengawasi lalu lintas jaringan dan membunyikan alarm saat ada yang mencurigakan. Firewall itu penjaga gerbang; IDS itu CCTV dan alarm di dalamnya."},
-{img:"assets/fallback-02.webp",k:"Kenapa IDS dibutuhkan",t:"Gerbang terkunci, lorong gelap",lead:"Tanpa IDS, penyusup yang lolos gerbang bergerak tanpa terlihat.",chips:["Firewall: memblokir","IDS: melihat + alarm"],btns:[["Tanpa IDS","tanpa"],["Dengan IDS","dengan"]],verdict:"Klik mode, lihat bedanya di lorong.",note:"Firewall menyaring siapa yang boleh masuk di gerbang. Tapi kalau penyusup sudah lolos, atau ancaman datang dari dalam, tanpa IDS geraknya tak terlihat. Dengan sensor IDS, tiap paket terbaca dan pola serangan jadi alarm plus bukti log."},
-{img:"assets/fallback-03.webp",k:"Cara kerja IDS",t:"Tangkap. Analisis. Alarm.",lead:"Tiga tahap, berurutan, untuk setiap paket yang melintas.",chips:["1 Capture","2 Analyze","3 Alert"],note:"Capture: menyalin dan membaca paket. Analyze: membandingkan dengan signature dan baseline normal. Alert: mencatat bukti dan memberi peringatan ke admin. IDS bersifat passive: mendeteksi dan mencatat, bukan langsung memutus koneksi."},
-{img:"assets/fallback-04.webp",k:"Alur trafik",t:"Semua paket lewat sensor",lead:"Salinan semua paket dibaca sensor lewat SPAN/TAP, trafik asli tetap jalan.",chips:["Paket normal","Paket mencurigakan","Server"],note:"Paket berjalan dari gerbang firewall, melewati portal sensor IDS, menuju server. Sensor membaca salinan trafik, misalnya dari port SPAN atau TAP, tanpa menghentikan alurnya."},
-{img:"assets/fallback-05.webp",k:"Metode 1: Signature-based",t:"Cocokkan sidik jari serangan",lead:"Pola serangan yang dikenal dicocokkan; cocok, alarm berbunyi.",chips:["Cepat","Presisi","Buta serangan baru"],note:"Setiap serangan yang sudah dikenal punya pola khas di database aturan. Paket dibandingkan satu-satu; cocok berarti alarm. Cepat dan presisi untuk ancaman yang dikenal, seperti mencocokkan sidik jari dengan database. Kelemahannya: buta terhadap serangan baru yang belum tercatat."},
-{img:"assets/fallback-06.webp",k:"Metode 2: Anomaly-based",t:"Yang menyimpang dari kebiasaan",lead:"Lonjakan yang menyimpang dari trafik normal memicu alarm.",slider:["Ambang rendah","Ambang tinggi","Geser ambang deteksi anomali"],verdict:"Geser ambangnya, garis merah di monitor ikut bergerak.",note:"Anomaly-based mempelajari baseline trafik normal. Lonjakan melewati threshold memicu alarm walau polanya belum dikenal. Ambang terlalu tinggi: serangan lolos. Ambang terlalu rendah: trafik ramai yang wajar ikut ditandai."},
-{img:"assets/fallback-07.webp",k:"Dua metode",t:"Saling menutup celah",lead:"Signature untuk yang dikenal, anomaly untuk yang menyimpang.",chips:["Signature: dikenal","Anomaly: menyimpang"],note:"Signature sangat cepat dan presisi, tapi buta zero-day dan perlu update database. Anomaly bisa menangkap zero-day dari penyimpangan perilaku, tapi perlu baseline dan tuning, rawan false positive. Keduanya saling melengkapi."},
-{img:"assets/fallback-08.webp",k:"Penempatan sensor",t:"Di jalur, atau di mesin?",lead:"NIDS di jalur jaringan, HIDS di dalam satu server.",chips:["NIDS: di jaringan","HIDS: di host"],note:"NIDS: sensor di jalur utama jaringan, melihat trafik antar-perangkat sekaligus. HIDS: agen di dalam server, melihat file, proses, dan log di mesin itu, termasuk yang tak terlihat dari jaringan."},
-{img:"assets/fallback-09.webp",k:"Demo",t:"Lihat alarmnya bekerja",lead:"Satu alamat mencoba semua pintu, sensor membunyikan alarm.",btns:[["Port scan","scan"],["Signature hit","hit"]],term:true,note:"Port scan: satu alamat menyentuh banyak port dalam hitungan detik, jauh di atas baseline, alarm anomali. Signature hit: payload cocok pola reverse-shell, intrusi kritis, admin dipanggil. Log di layar adalah simulasi untuk demo kelas."},
-{img:"assets/fallback-10.webp",k:"False positive dan tuning",t:"Terlalu peka pun bermasalah",lead:"Alarm palsu membuat analis lelah dan alarm sungguhan terabaikan.",slider:["Terlalu longgar","Terlalu peka","Geser sensitivitas alarm"],verdict:"Geser sensitivitasnya, kenop dan bel ikut berubah.",table:true,note:"True positive: serangan tertangkap. False positive: alarm palsu pada trafik normal. False negative: serangan lolos diam-diam, paling berbahaya. True negative: normal dan diam. Tuning menjaga titik seimbang agar analis tidak kelelahan oleh alarm palsu."},
-{img:"assets/fallback-11.webp",k:"Dari alarm jadi respons",t:"IDS memberi tahu, IPS menghentikan",lead:"IDS memberi alarm dan bukti, IPS yang memblokir.",chips:["IDS: alarm","SIEM: korelasi","IPS: blokir"],note:"Sensor IDS mendeteksi dan mencatat bukti, SIEM mengumpulkan dan mengorelasikan log dari banyak sumber, analis melakukan triage, IPS bisa memblokir otomatis. IDS alert only; IPS auto-block, cepat tapi salah blokir bisa mengganggu layanan sah."},
-{img:"assets/fallback-12.webp",k:"Kesimpulan",t:"Tiga hal dibawa pulang",lead:"CCTV di jaringan, dua metode satu tim, tuning kuncinya.",chips:["CCTV di jaringan","Signature + anomaly","Tuning"],note:"Tiga takeaway: IDS adalah CCTV di dalam jaringan, firewall menjaga gerbang. Dua metode satu tim: signature presisi untuk yang dikenal, anomaly menangkap yang menyimpang. Tuning adalah kunci keseimbangan. Langkah lanjut: praktik Snort atau Suricata di lab. Terima kasih, sesi tanya jawab dibuka."}
+{img:"assets/fallback-02.webp",k:"Kenapa IDS dibutuhkan",t:"Gerbang terkunci, lorong gelap",lead:"Firewall menjaga gerbang, tetapi penyusup yang lolos hanya terlihat bila IDS mengawasi lorongnya.",chips:["Firewall: memblokir","IDS: melihat + alarm"],btns:[["Tanpa IDS","tanpa"],["Dengan IDS","dengan"]],verdict:"Klik mode, lihat bedanya di lorong.",note:"Firewall menyaring siapa yang boleh masuk di gerbang. Tapi kalau penyusup sudah lolos, atau ancaman datang dari dalam, tanpa IDS geraknya tak terlihat. Dengan sensor IDS, tiap paket terbaca dan pola serangan jadi alarm plus bukti log."},
+{img:"assets/fallback-03.webp",k:"Cara kerja IDS",t:"Tangkap. Analisis. Alarm.",lead:"IDS menangkap dan menganalisis setiap paket, lalu membunyikan alarm tanpa memblokir trafik.",chips:["1 Capture","2 Analyze","3 Alert"],note:"Capture: menyalin dan membaca paket. Analyze: membandingkan dengan signature dan baseline normal. Alert: mencatat bukti dan memberi peringatan ke admin. IDS bersifat passive: mendeteksi dan mencatat, bukan langsung memutus koneksi."},
+{img:"assets/fallback-04.webp",k:"Alur trafik",t:"Semua paket lewat sensor",lead:"Sensor membaca salinan paket lewat SPAN/TAP tanpa menghentikan trafik asli.",chips:["Paket normal","Paket mencurigakan","Server"],note:"Paket berjalan dari gerbang firewall, melewati portal sensor IDS, menuju server. Sensor membaca salinan trafik, misalnya dari port SPAN atau TAP, tanpa menghentikan alurnya."},
+{img:"assets/fallback-05.webp",k:"Metode 1: Signature-based",t:"Cocokkan sidik jari serangan",lead:"Paket yang polanya cocok dengan serangan dikenal memicu alarm, tetapi serangan baru bisa lolos.",chips:["Cepat","Presisi","Buta serangan baru"],note:"Setiap serangan yang sudah dikenal punya pola khas di database aturan. Paket dibandingkan satu-satu; cocok berarti alarm. Cepat dan presisi untuk ancaman yang dikenal, seperti mencocokkan sidik jari dengan database. Kelemahannya: buta terhadap serangan baru yang belum tercatat."},
+{img:"assets/fallback-06.webp",k:"Metode 2: Anomaly-based",t:"Yang menyimpang dari kebiasaan",lead:"Lonjakan trafik yang melewati ambang normal memicu alarm, meski polanya belum dikenal.",slider:["Ambang rendah","Ambang tinggi","Geser ambang deteksi anomali"],verdict:"Geser ambangnya, garis merah di monitor ikut bergerak.",note:"Anomaly-based mempelajari baseline trafik normal. Lonjakan melewati threshold memicu alarm walau polanya belum dikenal. Ambang terlalu tinggi: serangan lolos. Ambang terlalu rendah: trafik ramai yang wajar ikut ditandai."},
+{img:"assets/fallback-07.webp",k:"Dua metode",t:"Saling menutup celah",lead:"Signature menangkap serangan dikenal dengan presisi, anomaly menangkap penyimpangan yang belum dikenal.",chips:["Signature: dikenal","Anomaly: menyimpang"],note:"Signature sangat cepat dan presisi, tapi buta zero-day dan perlu update database. Anomaly bisa menangkap zero-day dari penyimpangan perilaku, tapi perlu baseline dan tuning, rawan false positive. Keduanya saling melengkapi."},
+{img:"assets/fallback-08.webp",k:"Penempatan sensor",t:"Di jalur, atau di mesin?",lead:"NIDS mengawasi trafik antar-perangkat, HIDS mengawasi isi satu server dari dalam.",chips:["NIDS: di jaringan","HIDS: di host"],note:"NIDS: sensor di jalur utama jaringan, melihat trafik antar-perangkat sekaligus. HIDS: agen di dalam server, melihat file, proses, dan log di mesin itu, termasuk yang tak terlihat dari jaringan."},
+{img:"assets/fallback-09.webp",k:"Demo",t:"Lihat alarmnya bekerja",lead:"Satu alamat mencoba banyak pintu, lalu pola dan payload berbahaya memicu alarm.",btns:[["Port scan","scan"],["Signature hit","hit"]],term:true,note:"Port scan: satu alamat menyentuh banyak port dalam hitungan detik, jauh di atas baseline, alarm anomali. Signature hit: payload cocok pola reverse-shell, intrusi kritis, admin dipanggil. Log di layar adalah simulasi untuk demo kelas."},
+{img:"assets/fallback-10.webp",k:"False positive dan tuning",t:"Terlalu peka pun bermasalah",lead:"Alarm palsu yang terlalu sering membuat analis lelah dan alarm sungguhan terabaikan.",slider:["Terlalu longgar","Terlalu peka","Geser sensitivitas alarm"],verdict:"Geser sensitivitasnya, kenop dan bel ikut berubah.",table:true,note:"True positive: serangan tertangkap. False positive: alarm palsu pada trafik normal. False negative: serangan lolos diam-diam, paling berbahaya. True negative: normal dan diam. Tuning menjaga titik seimbang agar analis tidak kelelahan oleh alarm palsu."},
+{img:"assets/fallback-11.webp",k:"Dari alarm jadi respons",t:"IDS memberi tahu, IPS menghentikan",lead:"IDS mengirim bukti ke SIEM untuk dikorelasikan, sedangkan IPS dapat memblokir serangan otomatis.",chips:["IDS: alarm","SIEM: korelasi","IPS: blokir"],note:"Sensor IDS mendeteksi dan mencatat bukti, SIEM mengumpulkan dan mengorelasikan log dari banyak sumber, analis melakukan triage, IPS bisa memblokir otomatis. IDS alert only; IPS auto-block, cepat tapi salah blokir bisa mengganggu layanan sah."},
+{img:"assets/fallback-12.webp",k:"Kesimpulan",t:"Tiga hal dibawa pulang",lead:"",points:["CCTV di dalam jaringan","Signature + anomaly, satu tim","Tuning menjaga alarm dipercaya"],chips:["CCTV di jaringan","Signature + anomaly","Tuning"],note:"Tiga takeaway: IDS adalah CCTV di dalam jaringan, firewall menjaga gerbang. Dua metode satu tim: signature presisi untuk yang dikenal, anomaly menangkap yang menyimpang. Tuning adalah kunci keseimbangan. Langkah lanjut: praktik Snort atau Suricata di lab. Terima kasih, sesi tanya jawab dibuka."}
 ];
 window.__idsAct={mode:null,threshold:50,sensitivity:50,demo:null,demoStart:0};
-const deck=document.getElementById('deck'),notes=document.getElementById('notes'),count=document.getElementById('count'),bar=document.getElementById('bar');
+const deck=document.getElementById('deck'),notes=document.getElementById('notes'),count=document.getElementById('count');
 S.forEach((s,i)=>{
  const el=document.createElement('section');el.className='slide'+(i?'':' active');el.setAttribute('aria-label','Slide '+(i+1)+': '+s.t);
  let dock='';
@@ -102,16 +103,15 @@ S.forEach((s,i)=>{
  }
  el.innerHTML='<div class="visual"><img class="fallback" src="'+s.img+'" alt="Ilustrasi cadangan: '+s.t+'"><div class="stage3d"></div>'+(s.term?'<div class="term" id="term" aria-label="Terminal log simulasi demo IDS"></div>':'')+'</div>'
   +'<div class="scrim"></div>'
-  +'<div class="copy"><div class="kicker">'+s.k+'</div>'+(i?'<h2>':'<h1>')+s.t+(i?'</h2>':'</h1>')+'<p class="lead">'+s.lead+'</p></div>'
+  +'<div class="copy"><div class="kicker">'+s.k+'</div>'+(i?'<h2>':'<h1>')+s.t+(i?'</h2>':'</h1>')+(s.points?'<ol class="points">'+s.points.map(x=>'<li>'+x+'</li>').join('')+'</ol>':'<p class="lead">'+s.lead+'</p>')+'</div>'
   +dock;
  deck.appendChild(el);
 });
 const slides=[...deck.children];let cur=0;
 function show(i){cur=Math.max(0,Math.min(S.length-1,i));slides.forEach((el,j)=>el.classList.toggle('active',j===cur));
- count.textContent=(cur+1)+' / '+S.length;bar.style.width=((cur+1)/S.length*100)+'%';
- document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===S.length-1;
+ count.textContent=(cur+1)+' / '+S.length; document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===S.length-1;
  [...document.getElementById('dots').children].forEach((d,j)=>{d.classList.toggle('on',j===cur);d.setAttribute('aria-current',j===cur?'true':'false');});
- notes.innerHTML='<b>Catatan pemateri:</b> '+S[cur].note;
+ document.getElementById('notesText').innerHTML='<b>Catatan pemateri:</b> '+S[cur].note;
  if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
  if(window.__idsGoto)window.__idsGoto(cur);}
 document.getElementById('next').onclick=()=>show(cur+1);
@@ -120,6 +120,8 @@ const dotsEl=document.getElementById('dots');
 S.forEach((s,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','Ke slide '+(i+1)+': '+s.t);d.onclick=()=>show(i);dotsEl.appendChild(d);});
 document.getElementById('btnOverview').onclick=()=>{const o=document.getElementById('overview');o.style.display=o.style.display==='block'?'none':'block';};
 document.getElementById('btnNotes').onclick=()=>notes.style.display=notes.style.display==='block'?'none':'block';
+document.getElementById('closeNotes').onclick=()=>notes.style.display='none';
+document.getElementById('closeOverview').onclick=()=>document.getElementById('overview').style.display='none';
 document.getElementById('btnFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 addEventListener('keydown',e=>{
  const tag=(e.target&&e.target.tagName)||'';
